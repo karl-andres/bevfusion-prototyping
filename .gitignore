@@ -1,0 +1,16 @@
+# Datasets, checkpoints and anything large stay on the machine that runs the experiments.
+data/
+pretrained/
+*.pth
+*.pkl
+*.tgz
+*.zip
+*.onnx
+*.plan
+*.engine
+
+# Raw detection dumps are large; the metric summaries next to them are committed.
+results/**/results_nusc.json
+
+.DS_Store
+__pycache__/

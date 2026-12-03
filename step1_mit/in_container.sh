@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# Step 1, MIT BEVFusion: run the released checkpoints on nuScenes-mini and record evidence.
+# Runs INSIDE the bevfusion-mit:step1 container (started by step1_mit/run.sh).
+#   /data  persistent: checkpoints and dataset (not committed)
+#   /out   results/step1_mit in the repo (committed, small files only)
+#   /step  this directory, read-only
+
+set -u
+BEV=/opt/bevfusion
+OUT=/out
+DATA=/data
+NUSC="$DATA/nuscenes-mini"
+CKPT="$DATA/pretrained"
+S3=https://motional-nuscenes.s3.amazonaws.com/public/v1.0
+
+CFG_DET=configs/nuscenes/det/transfusion/secfpn/camera+lidar/swint_v0p075/convfuser.yaml
+CFG_SEG=configs/nuscenes/seg/fusion-bev256d2-lss.yaml
+CFG_LIDAR=configs/nuscenes/det/transfusion/secfpn/lidar/voxelnet_0p075.yaml
+
+# mpirun refuses to run as root unless told twice.
+export OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+
+mkdir -p "$OUT" "$CKPT" "$NUSC"
+STATUS="$OUT/status.tsv"
+printf 'stage\texit_code\tseconds\n' > "$STATUS"
+
+# stage <name> <function>: full output goes to $OUT/<name>.log, exit code to status.tsv.
+stage() {
+  local name="$1"; shift
+  local t0=$SECONDS
+  echo "=== [$name] start $(date -u +%H:%M:%SZ)"
+  ( set -e; "$@" ) > "$OUT/$name.log" 2>&1
+  local rc=$?
+  printf '%s\t%s\t%s\n' "$name" "$rc" "$((SECONDS - t0))" >> "$STATUS"
+  echo "=== [$name] exit=$rc after $((SECONDS - t0))s"
+  if [ "$rc" -ne 0 ]; then tail -n 30 "$OUT/$name.log"; fi
+  return "$rc"
+}
+
+env_info() {
+  nvidia-smi
+  python - <<'PY'
+import torch, mmcv, mmdet, numpy, numba, PIL
+print("torch", torch.__version__, "| built for CUDA", torch.version.cuda)
+print("cuda available:", torch.cuda.is_available())
+print("torch arch list:", torch.cuda.get_arch_list())
+if torch.cuda.is_available():
+    print("gpu:", torch.cuda.get_device_name(0), "| capability", torch.cuda.get_device_capability(0),
+          "| %.1f GB" % (torch.cuda.get_device_properties(0).total_memory / 2**30))
+    x = torch.randn(64, 64, device="cuda")
+    print("gpu matmul ok:", float((x @ x).sum()) == float((x @ x).sum()))
+print("mmcv", mmcv.__version__, "| mmdet", mmdet.__version__, "| numpy", numpy.__version__,
+      "| numba", numba.__version__, "| Pillow", PIL.__version__)
+import mmdet3d
+from mmdet3d.ops import bev_pool, Voxelization  # the custom CUDA ops BEVFusion depends on
+print("mmdet3d ops import: ok")
+PY
+  echo "bevfusion commit: $(cat "$BEV/COMMIT")"
+  echo "depth-input patch (both must read False):"
+  grep -nE "^\s+(height_expand|add_depth_features)=" "$BEV/mmdet3d/models/vtransforms/base.py"
+  pip freeze
+}
+
+fetch() {  # fetch <file> <url>: download once, atomically
+  if [ ! -s "$1" ]; then wget -nv -O "$1.part" "$2" && mv "$1.part" "$1"; fi
+}
+
+get_checkpoints() {
+  cd "$CKPT"
+  fetch bevfusion-det.pth  "https://www.dropbox.com/scl/fi/ulaz9z4wdwtypjhx7xdi3/bevfusion-det.pth?rlkey=ovusfi2rchjub5oafogou255v&dl=1"
+  fetch bevfusion-seg.pth  "https://www.dropbox.com/scl/fi/8lgd1hkod2a15mwry0fvd/bevfusion-seg.pth?rlkey=2tmgw7mcrlwy9qoqeui63tay9&dl=1"
+  fetch lidar-only-det.pth "https://www.dropbox.com/scl/fi/b1zvgrg9ucmv0wtx6pari/lidar-only-det.pth?rlkey=fw73bmdh57jxtudw6osloywah&dl=1"
+  ls -l
+  sha256sum bevfusion-det.pth bevfusion-seg.pth lidar-only-det.pth
+  # Hashes of the files as downloaded on 2026-12-03. A mismatch means the upstream file changed.
+  sha256sum -c - <<'SUMS'
+ee0a389213922343508db40dff0ec04767b36d8f512da34b093939c37aaf2122  bevfusion-det.pth
+4c049b596c23f81227ae139cac09914cc3a45474f4861134817233236d37c9ac  bevfusion-seg.pth
+SUMS
+}
+
+get_data() {
+  cd "$NUSC"
+  if [ ! -d v1.0-mini ] || [ ! -d samples ] || [ ! -d sweeps ]; then
+    fetch "$DATA/v1.0-mini.tgz" "$S3/v1.0-mini.tgz"
+    tar -xzf "$DATA/v1.0-mini.tgz" -C "$NUSC"
+    rm -f "$DATA/v1.0-mini.tgz"
+  fi
+  if [ ! -f maps/expansion/boston-seaport.json ]; then
+    fetch "$DATA/map-expansion.zip" "$S3/nuScenes-map-expansion-v1.3.zip"
+    unzip -q -o "$DATA/map-expansion.zip" -d "$NUSC/maps"
+    rm -f "$DATA/map-expansion.zip"
+  fi
+  ls "$NUSC" "$NUSC/maps"
+  echo "samples: $(find "$NUSC/samples" -type f | wc -l) files | sweeps: $(find "$NUSC/sweeps" -type f | wc -l) files"
+  du -sh "$NUSC"
+}
+
+make_infos() {
+  mkdir -p "$BEV/data"
+  ln -sfn "$NUSC" "$BEV/data/nuscenes"
+  cd "$BEV"
+  if [ ! -s data/nuscenes/nuscenes_infos_val.pkl ]; then
+    # Also builds the ground-truth database used only for training. If that part
+    # fails, evaluation can still run, so the check below is what decides.
+    python tools/create_data.py nuscenes --root-path ./data/nuscenes --out-dir ./data/nuscenes \
+      --extra-tag nuscenes --version v1.0-mini || echo "WARNING: create_data.py exited non-zero"
+  fi
+  ls -l data/nuscenes/*.pkl
+  test -s data/nuscenes/nuscenes_infos_val.pkl
+  python -c "
+import pickle
+d = pickle.load(open('data/nuscenes/nuscenes_infos_val.pkl', 'rb'))
+print('val infos:', len(d['infos']), 'samples | version', d['metadata']['version'])"
+}
+
+run_eval() {  # run_eval <name> <config> <checkpoint> <metric>
+  cd "$BEV"
+  torchpack dist-run -np 1 python tools/test.py "$2" "$3" --eval "$4" \
+    --eval-options "jsonfile_prefix=$OUT/$1"
+}
+
+viz() {
+  cd "$BEV"
+  rm -rf /tmp/viz
+  torchpack dist-run -np 1 python tools/visualize.py "$CFG_DET" --mode pred \
+    --checkpoint "$CKPT/bevfusion-det.pth" --bbox-score 0.3 --out-dir /tmp/viz/det
+  torchpack dist-run -np 1 python tools/visualize.py "$CFG_SEG" --mode pred \
+    --checkpoint "$CKPT/bevfusion-seg.pth" --out-dir /tmp/viz/seg
+  python /step/shrink_viz.py /tmp/viz "$OUT/viz"
+}
+
+stage 00_env         env_info        || { echo "Environment is broken; stopping."; exit 1; }
+stage 01_checkpoints get_checkpoints || { echo "Checkpoints missing; stopping."; exit 1; }
+stage 02_data        get_data        || { echo "Dataset missing; stopping."; exit 1; }
+stage 03_infos       make_infos      || { echo "Info files missing; stopping."; exit 1; }
+
+# The three evaluations are independent: one failing does not stop the others.
+stage 10_det_fusion run_eval 10_det_fusion "$CFG_DET"   "$CKPT/bevfusion-det.pth"  bbox
+stage 11_seg_fusion run_eval 11_seg_fusion "$CFG_SEG"   "$CKPT/bevfusion-seg.pth"  map
+stage 12_det_lidar  run_eval 12_det_lidar  "$CFG_LIDAR" "$CKPT/lidar-only-det.pth" bbox
+stage 20_viz viz
+
+python /step/summarize.py "$OUT" | tee "$OUT/summary.txt"
+chmod -R a+rwX "$OUT" 2>/dev/null
+echo
+echo "Done. Evidence is in results/step1_mit/. Commit and push that folder."
