@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Step 1, MIT BEVFusion: run the released checkpoints on nuScenes-mini and record evidence.
-# Runs INSIDE the bevfusion-mit:step1 container (started by step1_mit/run.sh).
+# Runs INSIDE the bevfusion-mit:step1 container (started by step1_mit/run.sh on
+# Linux or step1_mit/run.ps1 on Windows).
 #   /data  persistent: checkpoints and dataset (not committed)
 #   /out   results/step1_mit in the repo (committed, small files only)
-#   /step  this directory, read-only
+#   /step  this script and its helpers, copied into the image at build time
 
 set -u
 BEV=/opt/bevfusion
@@ -21,6 +22,8 @@ CFG_LIDAR=configs/nuscenes/det/transfusion/secfpn/lidar/voxelnet_0p075.yaml
 export OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 
 mkdir -p "$OUT" "$CKPT" "$NUSC"
+# Everything printed from here on is also kept in run.log.
+exec > >(tee "$OUT/run.log") 2>&1
 STATUS="$OUT/status.tsv"
 printf 'stage\texit_code\tseconds\n' > "$STATUS"
 

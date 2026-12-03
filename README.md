@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Ready to run |
-| 1A | MIT checkpoints on nuScenes-mini | Written. Hold until this row says ready: the package versions are still being test-built |
+| 1A | MIT checkpoints on nuScenes-mini | Ready, but run it only after the probe is pushed and reviewed: the GPU model decides whether this route works |
 | 1B | MIT checkpoints on full nuScenes validation | Written after 1A passes and the probe shows the free disk |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Written after the probe shows the GPU model |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -32,12 +32,29 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 
 ## What the GPU machine needs
 
-- Linux, or Windows with WSL2
-- An NVIDIA GPU with a working driver (`nvidia-smi` prints a table)
-- Docker, plus the NVIDIA Container Toolkit so containers can see the GPU
+- An NVIDIA GPU with a current driver (`nvidia-smi` prints a table)
+- Docker that can reach the GPU:
+  - Windows: Docker Desktop with the WSL 2 backend, running
+  - Linux: Docker plus the NVIDIA Container Toolkit
 - About 25 GB of free disk for step 1A
 
 ## Step 0: probe the machine
+
+Takes under a minute. Records the GPU model, memory, driver, OS, free disk and
+whether Docker can reach the GPU. It records no computer name, username or paths.
+
+Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/karl-andres/bevfusion-prototyping.git
+cd bevfusion-prototyping
+powershell -ExecutionPolicy Bypass -File scripts\00_probe.ps1
+git add results/00_probe
+git commit -m "probe"
+git push
+```
+
+Linux, or inside a WSL 2 shell:
 
 ```bash
 git clone https://github.com/karl-andres/bevfusion-prototyping.git
@@ -46,12 +63,23 @@ bash scripts/00_probe.sh
 git add results/00_probe && git commit -m "probe" && git push
 ```
 
-Takes under a minute. It records the GPU model, memory, driver, OS, free disk and
-whether Docker can reach the GPU. It records no hostname, username or paths.
+If the push does not work, paste the contents of `results/00_probe/probe.txt`
+to the team instead.
 
 ## Step 1A: MIT checkpoints on nuScenes-mini
 
-Not ready yet, see the status table. Run step 0 first.
+Wait for the probe to be reviewed first.
+
+Windows, in PowerShell, with Docker Desktop running:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File step1_mit\run.ps1
+git add results/step1_mit
+git commit -m "step 1A results"
+git push
+```
+
+Linux:
 
 ```bash
 bash step1_mit/run.sh
@@ -73,21 +101,34 @@ Everything lands in `results/step1_mit/`. `summary.txt` has the headline numbers
 If any stage fails, the script says which one and prints the end of its log. Push
 `results/step1_mit/` anyway.
 
-To keep the dataset on another disk: `DATA_DIR=/path/with/space bash step1_mit/run.sh`
+Where the data goes:
 
-## Two things already checked without a GPU
+- Windows: a Docker volume named `bevfusion-data`, inside Docker's own disk.
+  Remove it later with `docker volume rm bevfusion-data`.
+- Linux: `data/` in the repo, or wherever `DATA_DIR` points:
+  `DATA_DIR=/path/with/space bash step1_mit/run.sh`
+
+## What has been checked without a GPU
 
 - All download links answer, and the two fusion checkpoints match the hashes pinned
   in `step1_mit/in_container.sh`.
+- The pinned Python packages install and import together on Ubuntu 20.04 with
+  Python 3.8 (CPU build of PyTorch).
 - The MIT code at its last commit does not match its own released detection
   checkpoint: the code feeds 6 depth channels into a layer the checkpoint stores
   with 1 input channel. The Dockerfile applies the two-line fix. Without it the
-  detection model crashes on the first frame.
+  detection model fails on the first frame.
+- The PowerShell scripts parse without errors and the probe ran with stubbed Windows
+  calls under PowerShell 7 on Linux.
+
+Not checked anywhere yet: compiling the model's CUDA code, running any model, and
+either PowerShell script on real Windows.
 
 ## Layout
 
 ```
-scripts/00_probe.sh        machine facts
+scripts/00_probe.ps1       machine facts (Windows)
+scripts/00_probe.sh        machine facts (Linux)
 step1_mit/                 Dockerfile and scripts for step 1A
 judge/step1_criteria.md    what counts as a pass, fixed before the run
 results/                   evidence pushed back from the GPU machine

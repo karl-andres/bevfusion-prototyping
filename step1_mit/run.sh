@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Step 1, MIT BEVFusion: build the environment and evaluate the released checkpoints
-# on nuScenes-mini. Run on a Linux machine (or WSL2) with an NVIDIA GPU and Docker.
+# on nuScenes-mini. For Linux (or a WSL2 shell) with an NVIDIA GPU and Docker.
+# On Windows PowerShell use step1_mit\run.ps1 instead.
 #
 # Usage (from the repo root):
 #   bash step1_mit/run.sh
@@ -26,5 +27,4 @@ echo ">>> Running step 1 in the container"
 docker run --rm --gpus all --shm-size 16g \
   -v "$DATA_DIR":/data \
   -v "$OUT":/out \
-  -v "$ROOT/step1_mit":/step:ro \
-  "$IMAGE" bash /step/in_container.sh 2>&1 | tee "$OUT/run.log"
+  "$IMAGE" bash /step/in_container.sh

@@ -61,3 +61,8 @@ RUN python setup.py develop
 # Fails the build early if the Python stack does not import. The compiled CUDA
 # code is checked at run time in stage 00_env, where a GPU is present.
 RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imports ok')"
+
+# The run scripts live in the image, so nothing depends on how the host mounts or
+# line-ends them. sed strips Windows line endings in case git checked them out as CRLF.
+COPY in_container.sh summarize.py shrink_viz.py /step/
+RUN sed -i 's/\r$//' /step/*
