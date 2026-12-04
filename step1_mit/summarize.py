@@ -10,6 +10,7 @@ import ast
 import csv
 import json
 import os
+import re
 import sys
 
 out = sys.argv[1]
@@ -44,10 +45,11 @@ def last_metrics_dict(path):
             if not (line.startswith("{") and line.endswith("}")):
                 continue
             try:
-                d = ast.literal_eval(line)
+                # Classes absent from the split have nan errors; nan is not a literal.
+                d = ast.literal_eval(re.sub(r"\bnan\b", "None", line))
             except (ValueError, SyntaxError):
                 continue
-            if isinstance(d, dict) and d and all(isinstance(v, (int, float)) for v in d.values()):
+            if isinstance(d, dict) and d and all(v is None or isinstance(v, (int, float)) for v in d.values()):
                 found = d
     return found
 

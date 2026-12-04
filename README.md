@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | Run 2 (20:23) got through data preparation; the evaluations stopped on two more broken imports in the MIT code. Fixed. **`git pull` and run again**: it takes a few minutes now, everything is cached |
+| 1A | MIT checkpoints on nuScenes-mini | Run 3 (20:39): **both detection models ran and scored sensibly.** Map segmentation and the pictures stopped on two more MIT code bugs. Fixed. **`git pull` and run again** |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -87,6 +87,37 @@ A scan of every import in the MIT code against the packages installed in the
 container found no other missing package on the evaluation path.
 
 Still no model has run.
+
+## Step 1A, third run, 2026-12-03: detection works
+
+First models to run on the GPU. nuScenes-mini, 81 validation frames, RTX 4060
+Laptop 8 GB:
+
+| Model | mAP | NDS | Peak GPU memory | Stage time |
+|---|---|---|---|---|
+| Camera+lidar detection (`bevfusion-det.pth`) | 0.581 | 0.583 | 7575 MiB | 94 s |
+| Lidar-only detection (`lidar-only-det.pth`) | 0.541 | 0.565 | 5017 MiB | 63 s |
+
+Per class, camera+lidar: car 0.93, pedestrian 0.93, bus 0.99, traffic cone 0.91,
+truck 0.81, motorcycle 0.73, bicycle 0.53. Trailer, construction vehicle and barrier
+score 0.00 in both models, which is what pulls the averages down. The likely reason
+is that the two mini validation scenes contain none of them; that has not been
+checked against the annotations yet. These numbers are not comparable to the
+published full-validation ones.
+
+Peak memory is the whole GPU's usage sampled every 2 s, so it includes memory
+PyTorch reserved but may not have needed. Camera+lidar fits in 8 GB, with about
+600 MiB to spare.
+
+| Stage | Result |
+|---|---|
+| `11_seg_fusion` | **Failed** in data loading: `'dict' object has no attribute 'in_range_bev'`. The dataset passes raw radar records into a pipeline that never loads radar |
+| `20_viz` | **Failed**: `get_cam_feats() takes 3 positional arguments but 4 were given`. The evaluation script only avoids this because its half-precision wrapper drops surplus arguments |
+
+Both fixed in `step1_mit/patch_bevfusion.py`. `summary.txt` showed `null` for the
+detection scores because the score line contains `nan` for absent classes and the
+summary script could not read it; also fixed. The scores above come from
+`metrics_summary.json`.
 
 ## What the GPU machine needs
 
