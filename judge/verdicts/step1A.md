@@ -54,3 +54,21 @@ from 2 scenes are not comparable to the full validation set. That is step 1B.
    second in the unoptimised PyTorch path.
 9. No picture exists yet for either model. The seventh patch (`metas=None`), which
    should fix that, has not run on a GPU.
+
+## Addendum, run 5 (commit `f19a262`): pictures now exist
+
+Not judged. This is the script author's own reading, added after the verdict above.
+
+Run 5 used all seven patches. All eight stages exited 0, including `20_viz`, and
+the scores match run 4 (fusion detection 0.582 mAP / 0.584 NDS, map 0.719 mean IoU,
+lidar-only 0.541 / 0.565). `results/step1_mit/viz/` holds 20 downscaled pictures.
+Three were opened, all from frame `1538984243446332` (a car park in Singapore):
+
+- `det/camera-0`: boxes sit on the parked cars along both sides of the road, and a
+  differently coloured box sits on the truck parked ahead on the left.
+- `det/lidar`: boxes line up with the clusters of lidar points where parked cars
+  are, in rows on both sides of the vehicle.
+- `seg/map`: the predicted map shows a drivable lane with rows of car-park area
+  beside it and a walkway edge, which fits the same scene.
+
+That reading supports criterion 8. The other 17 pictures were not opened.

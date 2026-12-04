@@ -24,9 +24,9 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | **Passed** (run 4, judged in `judge/verdicts/step1A.md`). All three models run. Pictures still missing: one more `git pull` and run produces them |
+| 1A | MIT checkpoints on nuScenes-mini | **Passed** (judged on run 4, `judge/verdicts/step1A.md`). Run 5 added the pictures: all eight stages exit 0. Nothing more to do here |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
-| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
+| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready, never run. **Next for the GPU machine** |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
 | 2 | One model with detection and map heads | Blocked until step 1 passes |
 
