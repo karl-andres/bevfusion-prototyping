@@ -42,12 +42,16 @@ STATUS="$OUT/status.tsv"
 printf 'stage\texit_code\tseconds\n' > "$STATUS"
 
 # stage <name> <function>: full output goes to $OUT/<name>.log, exit code to status.tsv.
+# Never call this as `stage ... || something`: bash switches `set -e` off for
+# everything on the left of ||, including inside the function, so a command failing
+# in the middle of a stage would go unnoticed. Check $LAST_RC on the next line instead.
 stage() {
   local name="$1"; shift
   local t0=$SECONDS
   echo "=== [$name] start $(date -u +%H:%M:%SZ)"
   ( set -e; "$@" ) > "$OUT/$name.log" 2>&1
   local rc=$?
+  LAST_RC=$rc
   printf '%s\t%s\t%s\n' "$name" "$rc" "$((SECONDS - t0))" >> "$STATUS"
   echo "=== [$name] exit=$rc after $((SECONDS - t0))s"
   if [ "$rc" -ne 0 ]; then tail -n 30 "$OUT/$name.log"; fi
@@ -231,10 +235,14 @@ viz() {
   python /step/shrink_viz.py /tmp/viz "$OUT/viz"
 }
 
-stage 00_env         env_info        || { echo "Environment is broken; stopping."; exit 1; }
-stage 01_checkpoints get_checkpoints || { echo "Checkpoints missing; stopping."; exit 1; }
-stage 02_data        get_data        || { echo "Dataset missing; stopping."; exit 1; }
-stage 03_infos       make_infos      || { echo "Info files missing; stopping."; exit 1; }
+stage 00_env         env_info
+[ "$LAST_RC" -eq 0 ] || { echo "Environment is broken; stopping."; exit 1; }
+stage 01_checkpoints get_checkpoints
+[ "$LAST_RC" -eq 0 ] || { echo "Checkpoints missing; stopping."; exit 1; }
+stage 02_data        get_data
+[ "$LAST_RC" -eq 0 ] || { echo "Dataset missing; stopping."; exit 1; }
+stage 03_infos       make_infos
+[ "$LAST_RC" -eq 0 ] || { echo "Info files missing; stopping."; exit 1; }
 
 # The three evaluations are independent: one failing does not stop the others.
 stage 10_det_fusion run_eval 10_det_fusion "$CFG_DET"   "$CKPT/bevfusion-det.pth"  bbox

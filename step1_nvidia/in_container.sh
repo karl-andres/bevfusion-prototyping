@@ -23,12 +23,16 @@ exec > >(tee "$OUT/run.log") 2>&1
 STATUS="$OUT/status.tsv"
 printf 'stage\texit_code\tseconds\n' > "$STATUS"
 
+# Never call this as `stage ... || something`: bash switches `set -e` off for
+# everything on the left of ||, including inside the function, so a command failing
+# in the middle of a stage would go unnoticed. Check $LAST_RC on the next line instead.
 stage() {
   local name="$1"; shift
   local t0=$SECONDS
   echo "=== [$name] start $(date -u +%H:%M:%SZ)"
   ( set -e; "$@" ) > "$OUT/$name.log" 2>&1
   local rc=$?
+  LAST_RC=$rc
   printf '%s\t%s\t%s\n' "$name" "$rc" "$((SECONDS - t0))" >> "$STATUS"
   echo "=== [$name] exit=$rc after $((SECONDS - t0))s"
   if [ "$rc" -ne 0 ]; then tail -n 30 "$OUT/$name.log"; fi
@@ -86,7 +90,10 @@ configure() {
     *) echo "No prebuilt libspconv for CUDA major '$cuda_major'"; return 1 ;;
   esac
   sm="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -n 1 | tr -d '. \r')"
-  test -n "$trt_bin" && test -n "$trt_inc" && test -n "$trt_lib" && test -n "$sm"
+  if [ -z "$trt_bin" ] || [ -z "$trt_inc" ] || [ -z "$trt_lib" ] || [ -z "$sm" ]; then
+    echo "Could not locate TensorRT (bin='$trt_bin' inc='$trt_inc' lib='$trt_lib') or read the GPU generation ('$sm')"
+    return 1
+  fi
 
   sed -i \
     -e "s#^export TensorRT_Lib=.*#export TensorRT_Lib=$trt_lib#" \
@@ -152,10 +159,14 @@ run_variant() {  # run_variant <model> <precision>
   cp build/cuda-bevfusion.jpg "$OUT/cuda-bevfusion-$1-$2.jpg"
 }
 
-stage 00_env       env_info   || { echo "Environment is broken; stopping."; exit 1; }
-stage 01_models    get_models || { echo "Models missing; stopping."; exit 1; }
-stage 02_configure configure  || { echo "Configuration failed; stopping."; exit 1; }
-stage 03_build     build_app  || { echo "Build failed; stopping."; exit 1; }
+stage 00_env       env_info
+[ "$LAST_RC" -eq 0 ] || { echo "Environment is broken; stopping."; exit 1; }
+stage 01_models    get_models
+[ "$LAST_RC" -eq 0 ] || { echo "Models missing; stopping."; exit 1; }
+stage 02_configure configure
+[ "$LAST_RC" -eq 0 ] || { echo "Configuration failed; stopping."; exit 1; }
+stage 03_build     build_app
+[ "$LAST_RC" -eq 0 ] || { echo "Build failed; stopping."; exit 1; }
 
 # Variants are independent: one failing does not stop the others.
 n=10

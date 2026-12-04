@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | Ready to run. Needs commit `4f836f6` or later (the info-file fix), so `git pull` first |
+| 1A | MIT checkpoints on nuScenes-mini | First run (20:12) stopped at stage `03_infos` on an import error in the MIT code. Fixed. **`git pull` and run it again**: the image build and all downloads are reused |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -46,6 +46,30 @@ If a step 1A stage ends with `Killed` or exit code 137, the container ran out of
 RAM. Docker on Windows gets about half the machine's memory by default. To raise it,
 create `%UserProfile%\.wslconfig` containing the two lines `[wsl2]` and `memory=12GB`,
 run `wsl --shutdown`, start Docker Desktop again, and re-run.
+
+## Step 1A, first run, 2026-12-03
+
+What the pushed logs show:
+
+| Stage | Result |
+|---|---|
+| Docker image build | Worked. The model's CUDA code compiled in about 6 minutes |
+| `00_env` | PyTorch 1.10.1 (CUDA 11.3) sees the RTX 4060 Laptop and computes on it. The container has 7 GB of RAM |
+| `01_checkpoints` | All three downloaded; both fusion checkpoints match the pinned hashes |
+| `02_data` | nuScenes-mini and the map files downloaded, 5.6 GB, 16 minutes |
+| `03_infos` | **Failed**: `ImportError: cannot import name 'feature_decorator_ext'` |
+
+Cause: the MIT code imports a compiled radar-only module that its own `setup.py`
+never builds, so `import mmdet3d.ops` fails at the last commit. Fix:
+`step1_mit/patch_feature_decorator.py` replaces that import with a function that
+raises if anything calls it. Nothing in the lidar or camera models does.
+
+The same error appeared in `00_env.log`, yet that stage was recorded with exit
+code 0. That was a bug in this repo's run script: a command failing in the middle of
+one of the first four stages went unnoticed. Fixed in both run scripts. The first
+run's `00_env` exit code should not be trusted; its log is accurate.
+
+No model has run yet.
 
 ## What the GPU machine needs
 
@@ -189,6 +213,9 @@ likely cause, and the logs will show it.
   replaces it and was run against the real nuScenes-mini metadata (81 validation
   frames, 323 training frames, location present), with stand-ins for the parts
   that need compiled CUDA code.
+- `step1_mit/patch_feature_decorator.py` was run against the real MIT source file
+  and the result compiles as Python. Whether the rest of `mmdet3d` then imports
+  cleanly can only be seen on the GPU machine.
 - The MIT code at its last commit does not match its own released detection
   checkpoint: the code feeds 6 depth channels into a layer the checkpoint stores
   with 1 input channel. The Dockerfile applies the two-line fix. Without it the

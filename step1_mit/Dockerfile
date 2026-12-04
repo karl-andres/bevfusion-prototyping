@@ -62,6 +62,11 @@ RUN python setup.py develop
 # code is checked at run time in stage 00_env, where a GPU is present.
 RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imports ok')"
 
+# Applied after the compile on purpose: it changes Python source only, so the slow
+# compile layer above stays cached.
+COPY patch_feature_decorator.py /tmp/patch_feature_decorator.py
+RUN python /tmp/patch_feature_decorator.py /opt/bevfusion
+
 # The run scripts live in the image, so nothing depends on how the host mounts or
 # line-ends them. sed strips Windows line endings in case git checked them out as CRLF.
 COPY *.sh *.py /step/
