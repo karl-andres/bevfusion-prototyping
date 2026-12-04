@@ -1,23 +1,33 @@
-=== [00_env] start 01:19:19Z
-=== [00_env] exit=0 after 82s
-=== [01_checkpoints] start 01:20:41Z
-=== [01_checkpoints] exit=0 after 7s
-=== [02_data] start 01:20:48Z
+=== [00_env] start 01:33:45Z
+=== [00_env] exit=0 after 28s
+=== [01_checkpoints] start 01:34:13Z
+=== [01_checkpoints] exit=0 after 3s
+=== [02_data] start 01:34:16Z
 === [02_data] exit=0 after 1s
-=== [03_infos] start 01:20:49Z
-=== [03_infos] exit=0 after 150s
-=== [10_det_fusion] start 01:23:19Z
-=== [10_det_fusion] exit=1 after 8s
-Traceback (most recent call last):
-  File "tools/test.py", line 16, in <module>
-    from mmdet3d.models import build_model
-  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
-    from .backbones import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
-    from .radar_encoder import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
-    from flash_attn.flash_attention import FlashMHA
-ModuleNotFoundError: No module named 'flash_attn'
+=== [03_infos] start 01:34:17Z
+=== [03_infos] exit=0 after 0s
+=== [10_det_fusion] start 01:34:17Z
+=== [10_det_fusion] exit=0 after 94s
+=== [11_seg_fusion] start 01:35:51Z
+=== [11_seg_fusion] exit=1 after 55s
+AttributeError: Caught AttributeError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/worker.py", line 287, in _worker_loop
+    data = fetcher.fetch(index)
+  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/fetch.py", line 49, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/fetch.py", line 49, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/opt/bevfusion/mmdet3d/datasets/custom_3d.py", line 291, in __getitem__
+    return self.prepare_test_data(idx)
+  File "/opt/bevfusion/mmdet3d/datasets/custom_3d.py", line 182, in prepare_test_data
+    example = self.pipeline(input_dict)
+  File "/usr/local/lib/python3.8/dist-packages/mmdet/datasets/pipelines/compose.py", line 41, in __call__
+    data = t(data)
+  File "/opt/bevfusion/mmdet3d/datasets/pipelines/transforms_3d.py", line 610, in __call__
+    radar_mask = radar.in_range_bev([-55.0, -55.0, 55.0, 55.0])
+AttributeError: 'dict' object has no attribute 'in_range_bev'
+
 --------------------------------------------------------------------------
 Primary job  terminated normally, but 1 process returned
 a non-zero exit code. Per user-direction, the job has been aborted.
@@ -26,22 +36,33 @@ a non-zero exit code. Per user-direction, the job has been aborted.
 mpirun detected that one or more processes exited with non-zero status, thus causing
 the job to be terminated. The first process to do so was:
 
-  Process name: [[20251,1],0]
+  Process name: [[43414,1],0]
   Exit code:    1
 --------------------------------------------------------------------------
-peak GPU memory used during this stage (MiB): 0
-=== [11_seg_fusion] start 01:23:27Z
-=== [11_seg_fusion] exit=1 after 8s
-Traceback (most recent call last):
-  File "tools/test.py", line 16, in <module>
-    from mmdet3d.models import build_model
-  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
-    from .backbones import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
-    from .radar_encoder import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
-    from flash_attn.flash_attention import FlashMHA
-ModuleNotFoundError: No module named 'flash_attn'
+peak GPU memory used during this stage (MiB): 2435
+=== [12_det_lidar] start 01:36:46Z
+=== [12_det_lidar] exit=0 after 63s
+=== [20_viz] start 01:37:49Z
+=== [20_viz] exit=1 after 49s
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 253, in forward
+    outputs = self.forward_single(
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
+    return old_func(*args, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 301, in forward_single
+    feature = self.extract_camera_features(
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 133, in extract_camera_features
+    x = self.encoders["camera"]["vtransform"](
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/vtransforms/depth_lss.py", line 100, in forward
+    x = super().forward(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
+    return old_func(*args, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/vtransforms/base.py", line 349, in forward
+    x = self.get_cam_feats(img, depth, mats_dict)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
+    return old_func(*args, **kwargs)
+TypeError: get_cam_feats() takes 3 positional arguments but 4 were given
 --------------------------------------------------------------------------
 Primary job  terminated normally, but 1 process returned
 a non-zero exit code. Per user-direction, the job has been aborted.
@@ -50,60 +71,18 @@ a non-zero exit code. Per user-direction, the job has been aborted.
 mpirun detected that one or more processes exited with non-zero status, thus causing
 the job to be terminated. The first process to do so was:
 
-  Process name: [[20340,1],0]
-  Exit code:    1
---------------------------------------------------------------------------
-peak GPU memory used during this stage (MiB): 0
-=== [12_det_lidar] start 01:23:35Z
-=== [12_det_lidar] exit=1 after 7s
-Traceback (most recent call last):
-  File "tools/test.py", line 16, in <module>
-    from mmdet3d.models import build_model
-  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
-    from .backbones import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
-    from .radar_encoder import *
-  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
-    from flash_attn.flash_attention import FlashMHA
-ModuleNotFoundError: No module named 'flash_attn'
---------------------------------------------------------------------------
-Primary job  terminated normally, but 1 process returned
-a non-zero exit code. Per user-direction, the job has been aborted.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-mpirun detected that one or more processes exited with non-zero status, thus causing
-the job to be terminated. The first process to do so was:
-
-  Process name: [[20433,1],0]
-  Exit code:    1
---------------------------------------------------------------------------
-peak GPU memory used during this stage (MiB): 0
-=== [20_viz] start 01:23:42Z
-=== [20_viz] exit=1 after 4s
-Traceback (most recent call last):
-  File "tools/visualize.py", line 13, in <module>
-    from torchpack.utils.tqdm import tqdm
-ModuleNotFoundError: No module named 'torchpack.utils.tqdm'
---------------------------------------------------------------------------
-Primary job  terminated normally, but 1 process returned
-a non-zero exit code. Per user-direction, the job has been aborted.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-mpirun detected that one or more processes exited with non-zero status, thus causing
-the job to be terminated. The first process to do so was:
-
-  Process name: [[19464,1],0]
+  Process name: [[43920,1],0]
   Exit code:    1
 --------------------------------------------------------------------------
 stage             exit  seconds
-00_env            0     82
-01_checkpoints    0     7
+00_env            0     28
+01_checkpoints    0     3
 02_data           0     1
-03_infos          0     150
-10_det_fusion     1     8
-11_seg_fusion     1     8
-12_det_lidar      1     7
-20_viz            1     4
+03_infos          0     0
+10_det_fusion     0     94
+11_seg_fusion     1     55
+12_det_lidar      0     63
+20_viz            1     49
 
 dataset: nuScenes v1.0-mini (mini_val, 81 frames)
 eval           headline                                   published on full val (not comparable to mini)
@@ -111,4 +90,3 @@ eval           headline                                   published on full val 
 11_seg_fusion  null                                       {"map/mean/iou@max": 0.6295}
 12_det_lidar   null                                       {"object/map": 0.6468, "object/nds": 0.6928}
 
-Done. Commit and push the results folder this run wrote.

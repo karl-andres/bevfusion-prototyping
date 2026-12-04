@@ -2,7 +2,7 @@
   "dataset": "nuScenes v1.0-mini (mini_val, 81 frames)",
   "evals": {
     "10_det_fusion": {
-      "exit_code": 1,
+      "exit_code": 0,
       "headline": null,
       "metrics": null,
       "published_full_val": {
@@ -19,7 +19,7 @@
       }
     },
     "12_det_lidar": {
-      "exit_code": 1,
+      "exit_code": 0,
       "headline": null,
       "metrics": null,
       "published_full_val": {
@@ -31,11 +31,11 @@
   "stages": {
     "00_env": {
       "exit_code": 0,
-      "seconds": 82
+      "seconds": 28
     },
     "01_checkpoints": {
       "exit_code": 0,
-      "seconds": 7
+      "seconds": 3
     },
     "02_data": {
       "exit_code": 0,
@@ -43,23 +43,23 @@
     },
     "03_infos": {
       "exit_code": 0,
-      "seconds": 150
+      "seconds": 0
     },
     "10_det_fusion": {
-      "exit_code": 1,
-      "seconds": 8
+      "exit_code": 0,
+      "seconds": 94
     },
     "11_seg_fusion": {
       "exit_code": 1,
-      "seconds": 8
+      "seconds": 55
     },
     "12_det_lidar": {
-      "exit_code": 1,
-      "seconds": 7
+      "exit_code": 0,
+      "seconds": 63
     },
     "20_viz": {
       "exit_code": 1,
-      "seconds": 4
+      "seconds": 49
     }
   }
 }

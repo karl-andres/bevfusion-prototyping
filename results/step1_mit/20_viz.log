@@ -1,7 +1,40 @@
+/usr/local/lib/python3.8/dist-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+2026-12-04 01:37:58,909 - mmdet - INFO - load checkpoint from http path: https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth
+load checkpoint from local path: /data/pretrained/bevfusion-det.pth
+
 Traceback (most recent call last):
-  File "tools/visualize.py", line 13, in <module>
-    from torchpack.utils.tqdm import tqdm
-ModuleNotFoundError: No module named 'torchpack.utils.tqdm'
+  File "tools/visualize.py", line 166, in <module>
+    main()
+  File "tools/visualize.py", line 88, in main
+    outputs = model(**data)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/parallel/distributed.py", line 886, in forward
+    output = self.module(*inputs[0], **kwargs[0])
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
+    return old_func(*args, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 253, in forward
+    outputs = self.forward_single(
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
+    return old_func(*args, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 301, in forward_single
+    feature = self.extract_camera_features(
+  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 133, in extract_camera_features
+    x = self.encoders["camera"]["vtransform"](
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/vtransforms/depth_lss.py", line 100, in forward
+    x = super().forward(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
+    return old_func(*args, **kwargs)
+  File "/opt/bevfusion/mmdet3d/models/vtransforms/base.py", line 349, in forward
+    x = self.get_cam_feats(img, depth, mats_dict)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
+    return old_func(*args, **kwargs)
+TypeError: get_cam_feats() takes 3 positional arguments but 4 were given
 --------------------------------------------------------------------------
 Primary job  terminated normally, but 1 process returned
 a non-zero exit code. Per user-direction, the job has been aborted.
@@ -10,6 +43,6 @@ a non-zero exit code. Per user-direction, the job has been aborted.
 mpirun detected that one or more processes exited with non-zero status, thus causing
 the job to be terminated. The first process to do so was:
 
-  Process name: [[19464,1],0]
+  Process name: [[43920,1],0]
   Exit code:    1
 --------------------------------------------------------------------------
