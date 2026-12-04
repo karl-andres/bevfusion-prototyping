@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | Ready. **`git pull` first**: a fix for the info-file stage went in at 19:15. A run started before that will stop at stage `03_infos`; pull and run again, the build and downloads are reused |
+| 1A | MIT checkpoints on nuScenes-mini | Ready to run. Needs commit `4f836f6` or later (the info-file fix), so `git pull` first |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
