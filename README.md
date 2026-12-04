@@ -100,10 +100,12 @@ Laptop 8 GB:
 
 Per class, camera+lidar: car 0.93, pedestrian 0.93, bus 0.99, traffic cone 0.91,
 truck 0.81, motorcycle 0.73, bicycle 0.53. Trailer, construction vehicle and barrier
-score 0.00 in both models, which is what pulls the averages down. The likely reason
-is that the two mini validation scenes contain none of them; that has not been
-checked against the annotations yet. These numbers are not comparable to the
-published full-validation ones.
+score 0.00 in both models, which is what pulls the averages down: the two mini
+validation scenes contain no boxes of those three classes (counted from the
+annotations: car 2056, pedestrian 1260, motorcycle 233, truck 122, bicycle 44,
+bus 41, traffic cone 37, the other three 0). Averaged over the seven classes that
+are present, camera+lidar is 0.830 and lidar-only 0.773. None of these numbers is
+comparable to the published full-validation ones.
 
 Peak memory is the whole GPU's usage sampled every 2 s, so it includes memory
 PyTorch reserved but may not have needed. Camera+lidar fits in 8 GB, with about
