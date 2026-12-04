@@ -1,0 +1,1289 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v100900] [b34] # trtexec --onnx=model/resnet50int8/camera.vtransform.onnx --fp16 --inputIOFormats=fp16:chw --outputIOFormats=fp16:chw --saveEngine=model/resnet50int8/build/camera.vtransform.plan --memPoolSize=workspace:2048 --verbose --dumpLayerInfo --dumpProfile --separateProfileRun --profilingVerbosity=detailed --exportLayerInfo=model/resnet50int8/build/camera.vtransform.json
+[12/04/2026-21:15:17] [I] === Model Options ===
+[12/04/2026-21:15:17] [I] Format: ONNX
+[12/04/2026-21:15:17] [I] Model: model/resnet50int8/camera.vtransform.onnx
+[12/04/2026-21:15:17] [I] Output:
+[12/04/2026-21:15:17] [I] === Build Options ===
+[12/04/2026-21:15:17] [I] Memory Pools: workspace: 2048 MiB, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/04/2026-21:15:17] [I] avgTiming: 8
+[12/04/2026-21:15:17] [I] Precision: FP32+FP16
+[12/04/2026-21:15:17] [I] LayerPrecisions: 
+[12/04/2026-21:15:17] [I] Layer Device Types: 
+[12/04/2026-21:15:17] [I] Calibration: 
+[12/04/2026-21:15:17] [I] Refit: Disabled
+[12/04/2026-21:15:17] [I] Strip weights: Disabled
+[12/04/2026-21:15:17] [I] Version Compatible: Disabled
+[12/04/2026-21:15:17] [I] ONNX Plugin InstanceNorm: Disabled
+[12/04/2026-21:15:17] [I] TensorRT runtime: full
+[12/04/2026-21:15:17] [I] Lean DLL Path: 
+[12/04/2026-21:15:17] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/04/2026-21:15:17] [I] Exclude Lean Runtime: Disabled
+[12/04/2026-21:15:17] [I] Sparsity: Disabled
+[12/04/2026-21:15:17] [I] Safe mode: Disabled
+[12/04/2026-21:15:17] [I] Build DLA standalone loadable: Disabled
+[12/04/2026-21:15:17] [I] Allow GPU fallback for DLA: Disabled
+[12/04/2026-21:15:17] [I] DirectIO mode: Disabled
+[12/04/2026-21:15:17] [I] Restricted mode: Disabled
+[12/04/2026-21:15:17] [I] Skip inference: Disabled
+[12/04/2026-21:15:17] [I] Save engine: model/resnet50int8/build/camera.vtransform.plan
+[12/04/2026-21:15:17] [I] Load engine: 
+[12/04/2026-21:15:17] [I] Profiling verbosity: 2
+[12/04/2026-21:15:17] [I] Tactic sources: Using default tactic sources
+[12/04/2026-21:15:17] [I] timingCacheMode: local
+[12/04/2026-21:15:17] [I] timingCacheFile: 
+[12/04/2026-21:15:17] [I] Enable Compilation Cache: Enabled
+[12/04/2026-21:15:17] [I] Enable Monitor Memory: Disabled
+[12/04/2026-21:15:17] [I] errorOnTimingCacheMiss: Disabled
+[12/04/2026-21:15:17] [I] Preview Features: Use default preview flags.
+[12/04/2026-21:15:17] [I] MaxAuxStreams: -1
+[12/04/2026-21:15:17] [I] BuilderOptimizationLevel: -1
+[12/04/2026-21:15:17] [I] MaxTactics: -1
+[12/04/2026-21:15:17] [I] Calibration Profile Index: 0
+[12/04/2026-21:15:17] [I] Weight Streaming: Disabled
+[12/04/2026-21:15:17] [I] Runtime Platform: Same As Build
+[12/04/2026-21:15:17] [I] Debug Tensors: 
+[12/04/2026-21:15:17] [I] Input(s): fp16:chw
+[12/04/2026-21:15:17] [I] Output(s): fp16:chw
+[12/04/2026-21:15:17] [I] Input build shapes: model
+[12/04/2026-21:15:17] [I] Input calibration shapes: model
+[12/04/2026-21:15:17] [I] === System Options ===
+[12/04/2026-21:15:17] [I] Device: 0
+[12/04/2026-21:15:17] [I] DLACore: 
+[12/04/2026-21:15:17] [I] Plugins:
+[12/04/2026-21:15:17] [I] setPluginsToSerialize:
+[12/04/2026-21:15:17] [I] dynamicPlugins:
+[12/04/2026-21:15:17] [I] ignoreParsedPluginLibs: 0
+[12/04/2026-21:15:17] [I] 
+[12/04/2026-21:15:17] [I] === Inference Options ===
+[12/04/2026-21:15:17] [I] Batch: Explicit
+[12/04/2026-21:15:17] [I] Input inference shapes: model
+[12/04/2026-21:15:17] [I] Iterations: 10
+[12/04/2026-21:15:17] [I] Duration: 3s (+ 200ms warm up)
+[12/04/2026-21:15:17] [I] Sleep time: 0ms
+[12/04/2026-21:15:17] [I] Idle time: 0ms
+[12/04/2026-21:15:17] [I] Inference Streams: 1
+[12/04/2026-21:15:17] [I] ExposeDMA: Disabled
+[12/04/2026-21:15:17] [I] Data transfers: Enabled
+[12/04/2026-21:15:17] [I] Spin-wait: Disabled
+[12/04/2026-21:15:17] [I] Multithreading: Disabled
+[12/04/2026-21:15:17] [I] CUDA Graph: Disabled
+[12/04/2026-21:15:17] [I] Separate profiling: Enabled
+[12/04/2026-21:15:17] [I] Time Deserialize: Disabled
+[12/04/2026-21:15:17] [I] Time Refit: Disabled
+[12/04/2026-21:15:17] [I] NVTX verbosity: 2
+[12/04/2026-21:15:17] [I] Persistent Cache Ratio: 0
+[12/04/2026-21:15:17] [I] Optimization Profile Index: 0
+[12/04/2026-21:15:17] [I] Weight Streaming Budget: 100.000000%
+[12/04/2026-21:15:17] [I] Inputs:
+[12/04/2026-21:15:17] [I] Debug Tensor Save Destinations:
+[12/04/2026-21:15:17] [I] === Reporting Options ===
+[12/04/2026-21:15:17] [I] Verbose: Enabled
+[12/04/2026-21:15:17] [I] Averages: 10 inferences
+[12/04/2026-21:15:17] [I] Percentiles: 90,95,99
+[12/04/2026-21:15:17] [I] Dump refittable layers:Disabled
+[12/04/2026-21:15:17] [I] Dump output: Disabled
+[12/04/2026-21:15:17] [I] Profile: Enabled
+[12/04/2026-21:15:17] [I] Export timing to JSON file: 
+[12/04/2026-21:15:17] [I] Export output to JSON file: 
+[12/04/2026-21:15:17] [I] Export profile to JSON file: 
+[12/04/2026-21:15:17] [I] 
+[12/04/2026-21:15:17] [I] === Device Information ===
+[12/04/2026-21:15:17] [I] Available Devices: 
+[12/04/2026-21:15:17] [I]   Device 0: "NVIDIA GeForce RTX 4060 Laptop GPU" UUID: GPU-80026bff-94cd-0508-2aae-cf6dd71585d9
+[12/04/2026-21:15:17] [I] Selected Device: NVIDIA GeForce RTX 4060 Laptop GPU
+[12/04/2026-21:15:17] [I] Selected Device ID: 0
+[12/04/2026-21:15:17] [I] Selected Device UUID: GPU-80026bff-94cd-0508-2aae-cf6dd71585d9
+[12/04/2026-21:15:17] [I] Compute Capability: 8.9
+[12/04/2026-21:15:17] [I] SMs: 24
+[12/04/2026-21:15:17] [I] Device Global Memory: 8187 MiB
+[12/04/2026-21:15:17] [I] Shared Memory per SM: 100 KiB
+[12/04/2026-21:15:17] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/04/2026-21:15:17] [I] Application Compute Clock Rate: 2.25 GHz
+[12/04/2026-21:15:17] [I] Application Memory Clock Rate: 7.825 GHz
+[12/04/2026-21:15:17] [I] 
+[12/04/2026-21:15:17] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/04/2026-21:15:17] [I] 
+[12/04/2026-21:15:17] [I] TensorRT version: 10.9.0
+[12/04/2026-21:15:17] [I] Loading standard plugins
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ROIAlign_TRT version 2
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::BatchedNMSDynamic_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::BatchedNMS_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::BatchTilePlugin_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Clip_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::CoordConvAC version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::CropAndResizeDynamic version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::CropAndResize version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::DecodeBbox3DPlugin version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::DetectionLayer_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::EfficientNMS_Explicit_TF_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::EfficientNMS_Implicit_TF_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::EfficientNMS_ONNX_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::EfficientNMS_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::FlattenConcat_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::GenerateDetection_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::GridAnchor_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::GridAnchorRect_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::InstanceNormalization_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::InstanceNormalization_TRT version 2
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::InstanceNormalization_TRT version 3
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::LReLU_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ModulatedDeformConv2d version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::MultilevelCropAndResize_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::MultilevelProposeROI_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::MultiscaleDeformableAttnPlugin_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::NMSDynamic_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::NMS_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Normalize_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::PillarScatterPlugin version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::PriorBox_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ProposalDynamic version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ProposalLayer_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Proposal version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::PyramidROIAlign_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Region_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Reorg_TRT version 2
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Reorg_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ResizeNearest_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ROIAlign_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::RPROI_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ScatterElements version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ScatterElements version 2
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::ScatterND version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::SpecialSlice_TRT version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::Split version 1
+[12/04/2026-21:15:17] [V] [TRT] Registered plugin creator - ::VoxelGeneratorPlugin version 1
+[12/04/2026-21:15:17] [I] [TRT] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 40, GPU 1091 (MiB)
+[12/04/2026-21:15:18] [V] [TRT] Trying to load shared library libnvinfer_builder_resource.so.10.9.0
+[12/04/2026-21:15:18] [V] [TRT] Loaded shared library libnvinfer_builder_resource.so.10.9.0
+[12/04/2026-21:15:38] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +2777, GPU +446, now: CPU 3018, GPU 1537 (MiB)
+[12/04/2026-21:15:38] [V] [TRT] CUDA lazy loading is enabled.
+[12/04/2026-21:15:38] [I] Start parsing network model.
+[12/04/2026-21:15:38] [I] [TRT] ----------------------------------------------------------------
+[12/04/2026-21:15:38] [I] [TRT] Input filename:   model/resnet50int8/camera.vtransform.onnx
+[12/04/2026-21:15:38] [I] [TRT] ONNX IR version:  0.0.6
+[12/04/2026-21:15:38] [I] [TRT] Opset version:    13
+[12/04/2026-21:15:38] [I] [TRT] Producer name:    pytorch
+[12/04/2026-21:15:38] [I] [TRT] Producer version: 1.9
+[12/04/2026-21:15:38] [I] [TRT] Domain:           
+[12/04/2026-21:15:38] [I] [TRT] Model version:    0
+[12/04/2026-21:15:38] [I] [TRT] Doc string:       
+[12/04/2026-21:15:38] [I] [TRT] ----------------------------------------------------------------
+[12/04/2026-21:15:38] [V] [TRT] Adding network input: feat_in with dtype: float32, dimensions: (1, 80, 360, 360)
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: feat_in for ONNX tensor: feat_in
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 0.weight
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 0.bias
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 3.weight
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 3.bias
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 6.weight
+[12/04/2026-21:15:38] [V] [TRT] Importing initializer: 6.bias
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Conv_0 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Conv_0 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: feat_in
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 0.weight
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 0.bias
+[12/04/2026-21:15:38] [V] [TRT] Conv_0 [Conv] inputs: [feat_in -> (1, 80, 360, 360)[FLOAT]], [0.weight -> (80, 80, 3, 3)[FLOAT]], [0.bias -> (80)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Convolution input dimensions: (1, 80, 360, 360)
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Conv_0 for ONNX node: Conv_0
+[12/04/2026-21:15:38] [V] [TRT] Using kernel: (3, 3), strides: (1, 1), prepadding: (1, 1), postpadding: (1, 1), dilations: (1, 1), numOutputs: 80, nbGroups: 1
+[12/04/2026-21:15:38] [V] [TRT] Convolution output dimensions: (1, 80, 360, 360)
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: 7 for ONNX tensor: 7
+[12/04/2026-21:15:38] [V] [TRT] Conv_0 [Conv] outputs: [7 -> (1, 80, 360, 360)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Relu_1 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Relu_1 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 7
+[12/04/2026-21:15:38] [V] [TRT] Relu_1 [Relu] inputs: [7 -> (1, 80, 360, 360)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Relu_1 for ONNX node: Relu_1
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: 8 for ONNX tensor: 8
+[12/04/2026-21:15:38] [V] [TRT] Relu_1 [Relu] outputs: [8 -> (1, 80, 360, 360)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Conv_2 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Conv_2 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 8
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 3.weight
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 3.bias
+[12/04/2026-21:15:38] [V] [TRT] Conv_2 [Conv] inputs: [8 -> (1, 80, 360, 360)[FLOAT]], [3.weight -> (80, 80, 3, 3)[FLOAT]], [3.bias -> (80)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Convolution input dimensions: (1, 80, 360, 360)
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Conv_2 for ONNX node: Conv_2
+[12/04/2026-21:15:38] [V] [TRT] Using kernel: (3, 3), strides: (2, 2), prepadding: (1, 1), postpadding: (1, 1), dilations: (1, 1), numOutputs: 80, nbGroups: 1
+[12/04/2026-21:15:38] [V] [TRT] Convolution output dimensions: (1, 80, 180, 180)
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: 9 for ONNX tensor: 9
+[12/04/2026-21:15:38] [V] [TRT] Conv_2 [Conv] outputs: [9 -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Relu_3 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Relu_3 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 9
+[12/04/2026-21:15:38] [V] [TRT] Relu_3 [Relu] inputs: [9 -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Relu_3 for ONNX node: Relu_3
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: 10 for ONNX tensor: 10
+[12/04/2026-21:15:38] [V] [TRT] Relu_3 [Relu] outputs: [10 -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Conv_4 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Conv_4 [Conv]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 10
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 6.weight
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 6.bias
+[12/04/2026-21:15:38] [V] [TRT] Conv_4 [Conv] inputs: [10 -> (1, 80, 180, 180)[FLOAT]], [6.weight -> (80, 80, 3, 3)[FLOAT]], [6.bias -> (80)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Convolution input dimensions: (1, 80, 180, 180)
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Conv_4 for ONNX node: Conv_4
+[12/04/2026-21:15:38] [V] [TRT] Using kernel: (3, 3), strides: (1, 1), prepadding: (1, 1), postpadding: (1, 1), dilations: (1, 1), numOutputs: 80, nbGroups: 1
+[12/04/2026-21:15:38] [V] [TRT] Convolution output dimensions: (1, 80, 180, 180)
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: 11 for ONNX tensor: 11
+[12/04/2026-21:15:38] [V] [TRT] Conv_4 [Conv] outputs: [11 -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Static check for parsing node: Relu_5 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Parsing node: Relu_5 [Relu]
+[12/04/2026-21:15:38] [V] [TRT] Searching for input: 11
+[12/04/2026-21:15:38] [V] [TRT] Relu_5 [Relu] inputs: [11 -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Registering layer: Relu_5 for ONNX node: Relu_5
+[12/04/2026-21:15:38] [V] [TRT] Registering tensor: feat_out_0 for ONNX tensor: feat_out
+[12/04/2026-21:15:38] [V] [TRT] Relu_5 [Relu] outputs: [feat_out -> (1, 80, 180, 180)[FLOAT]], 
+[12/04/2026-21:15:38] [V] [TRT] Marking feat_out_0 as output: feat_out
+[12/04/2026-21:15:38] [I] Finished parsing network model. Parse time: 0.0252438
+[12/04/2026-21:15:38] [V] [TRT] Original: 6 layers
+[12/04/2026-21:15:38] [V] [TRT] After dead-layer removal: 6 layers
+[12/04/2026-21:15:38] [V] [TRT] SYMBOLIC CHECKS
+[12/04/2026-21:15:38] [V] [TRT] GRAPH NODES
+[12/04/2026-21:15:38] [V] [TRT] CONVOLUTION Conv_0
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT] ACTIVATION Relu_1
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT] CONVOLUTION Conv_2
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]         360	360
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT] ACTIVATION Relu_3
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT] CONVOLUTION Conv_4
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT] ACTIVATION Relu_5
+[12/04/2026-21:15:38] [V] [TRT]     Input 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]     Output 0
+[12/04/2026-21:15:38] [V] [TRT]         1	1
+[12/04/2026-21:15:38] [V] [TRT]         80	80
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT]         180	180
+[12/04/2026-21:15:38] [V] [TRT] Graph construction completed in 0.00314677 seconds.
+[12/04/2026-21:15:38] [V] [TRT] After adding DebugOutput nodes: 6 layers
+[12/04/2026-21:15:38] [V] [TRT] After Myelin optimization: 6 layers
+[12/04/2026-21:15:38] [V] [TRT] Applying ScaleNodes fusions.
+[12/04/2026-21:15:38] [V] [TRT] After scale fusion: 6 layers
+[12/04/2026-21:15:38] [V] [TRT] Running: ConvReluFusion on Conv_0
+[12/04/2026-21:15:38] [V] [TRT] ConvReluFusion: Fusing Conv_0 with Relu_1
+[12/04/2026-21:15:38] [V] [TRT] Running: ConvReluFusion on Conv_2
+[12/04/2026-21:15:38] [V] [TRT] ConvReluFusion: Fusing Conv_2 with Relu_3
+[12/04/2026-21:15:38] [V] [TRT] Running: ConvReluFusion on Conv_4
+[12/04/2026-21:15:38] [V] [TRT] ConvReluFusion: Fusing Conv_4 with Relu_5
+[12/04/2026-21:15:38] [V] [TRT] After dupe layer removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After final dead-layer removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After tensor merging: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After vertical fusions: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After dupe layer removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After final dead-layer removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After tensor merging: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After slice removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] After concat removal: 3 layers
+[12/04/2026-21:15:38] [V] [TRT] Trying to split Reshape and strided tensor
+[12/04/2026-21:15:38] [V] [TRT] Graph optimization time: 0.00439476 seconds.
+[12/04/2026-21:15:38] [V] [TRT] Building graph using backend strategy 2
+[12/04/2026-21:15:38] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/04/2026-21:15:38] [V] [TRT] Constructing optimization profile number 0 [1/1].
+[12/04/2026-21:15:38] [V] [TRT] Applying generic optimizations to the graph for inference.
+[12/04/2026-21:15:38] [V] [TRT] Reserving memory for host IO tensors. Host: 0 bytes
+[12/04/2026-21:15:38] [V] [TRT] =============== Computing costs for Conv_0 + Relu_1
+[12/04/2026-21:15:38] [V] [TRT] *************** Autotuning format combination: Float(10368000,129600,360,1) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:39] [V] [TRT] --------------- Timing Runner: Conv_0 + Relu_1 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_medium_nn_v1 Tactic: 0xf067e6205da31c2e Time: 26.9559
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x32_relu_small_nn_v1 Tactic: 0xa8609adc4e0ceb90 Time: 2.62232
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_medium_nn_v1 Tactic: 0xf64396b97c889179 Time: 3.21697
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_winograd_128x128_ldg1_ldg4_relu_tile148t_nt_v1 Tactic: 0x94119b4c514b211a Time: 1.50704
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x4727434768e46395 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4727434768e46395 Time: 3.21126
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0xede36641840ce3d2 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0xede36641840ce3d2 Time: 3.77037
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x16x8_warpsize8x1x1_wngd2x2 Tactic: 0xe38e9dfd56c33779 Time: 1.50601
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x9d9fdb5fd9945f64 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x9d9fdb5fd9945f64 Time: 3.52563
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0xd828f024626fa982 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xd828f024626fa982 Time: 4.14618
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xbb8c3889c7eacd30 Time: 2.67557
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x5deb29b7a8e275f7 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_xregs_large_nn_v1 Tactic: 0x5deb29b7a8e275f7 Time: 3.03514
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_small_nn_v1 Tactic: 0x3f243c490d502deb Time: 2.82112
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x01cf8ce2da913006 Time: 2.61135
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x40a12e3938221818 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x40a12e3938221818 Time: 5.10874
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x12dbf7d94ee3696d Time: 2.92016
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x32x8_warpsize8x1x1_wngd2x2 Tactic: 0xe47e164f4a743900 Time: 1.67292
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_small_nn_v1 Tactic: 0x503619c69ae500ff Time: 2.54742
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x7fc93550f5b9c127 Time: 2.75792
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x64x8_warpsize8x1x1_wngd2x2 Tactic: 0x0190806602534cfd Time: 1.48729
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0xe640ceafd7d34ca9 Time: 2.72428
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x8ad32616b1424be4 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x8ad32616b1424be4 Time: 2.99008
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xa31d27de74b895ff Time: 2.9048
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4efce38acc876f5c Time: 2.39265
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0xa9366041633a5135 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa9366041633a5135 Time: 3.85946
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x31aa67f57c5aea77 which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x31aa67f57c5aea77 Time: 3.14163
+[12/04/2026-21:15:39] [V] [TRT] Fast skip Tactic:0x1673e3594ce11cea which exceed time limit during pre-run
+[12/04/2026-21:15:39] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x1673e3594ce11cea Time: 3.46317
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x5aa723e0481da855 Time: 2.60067
+[12/04/2026-21:15:40] [V] [TRT] Fast skip Tactic:0xb0bf940d5e0f9f45 which exceed time limit during pre-run
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xb0bf940d5e0f9f45 Time: 2.98701
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x3712e3e595645874 Time: 2.43449
+[12/04/2026-21:15:40] [V] [TRT] Fast skip Tactic:0xcb8a43f748d8a338 which exceed time limit during pre-run
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xcb8a43f748d8a338 Time: 4.10112
+[12/04/2026-21:15:40] [V] [TRT] Conv_0 + Relu_1 (CaskConvolution[0x80000009]) profiling completed in 1.0422 seconds. Fastest Tactic: 0x0190806602534cfd Time: 1.48729
+[12/04/2026-21:15:40] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:40] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x0190806602534cfd
+[12/04/2026-21:15:40] [V] [TRT] *************** Autotuning format combination: Float(10368000,1,28800,80) -> Float(10368000,1,28800,80) ***************
+[12/04/2026-21:15:40] [V] [TRT] --------------- Timing Runner: Conv_0 + Relu_1 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x19b688348f983aa0 Time: 2.9813
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xf48db81f02eca9ee Time: 2.45994
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x62835fce994f06dd Time: 2.67878
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x32059de4888dfdda Time: 2.85652
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x94a7db94ba744c45 Time: 2.64646
+[12/04/2026-21:15:40] [V] [TRT] Fast skip Tactic:0x1591b6b457b3f442 which exceed time limit during pre-run
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x1591b6b457b3f442 Time: 11.2876
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x429d95f196079bc0 Time: 2.53879
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x4fd3c46622e98342 Time: 3.39207
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x92ed3100c35fc43e Time: 2.68932
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x0a143be7a52f301a Time: 3.87101
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x8014228ec08b4d49 Time: 2.44195
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0xb404e79e2d524151 Time: 2.65114
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa6448a1e79f1ca6f Time: 2.80561
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x7121ec1db3f80c67 Time: 3.32112
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x5953bec563d26434 Time: 3.46463
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x256x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x3f0c846d6379bc98 Time: 4.51306
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x1da91d865428f237 Time: 2.49402
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xd15dd11d64344e83 Time: 2.42308
+[12/04/2026-21:15:40] [V] [TRT] Fast skip Tactic:0x50e74ef194ce86c3 which exceed time limit during pre-run
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x50e74ef194ce86c3 Time: 12.5829
+[12/04/2026-21:15:40] [V] [TRT] Conv_0 + Relu_1 (CaskConvolution[0x80000009]) profiling completed in 0.62513 seconds. Fastest Tactic: 0xd15dd11d64344e83 Time: 2.42308
+[12/04/2026-21:15:40] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:40] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0xd15dd11d64344e83
+[12/04/2026-21:15:40] [V] [TRT] *************** Autotuning format combination: Float(2592000,1:4,7200,20) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:40] [V] [TRT] --------------- Timing Runner: Conv_0 + Relu_1 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x3104d85fecdd547c Time: 1.78981
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0xe8f7b6a5bab325f8 Time: 1.89776
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4 Tactic: 0x1323e48791e2f671 Time: 1.76113
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0x9fd9fe001908ce2e Time: 1.79975
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xe0a307ffe0ffb6a5 Time: 1.83559
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x9787b83bedcff6a2 Time: 1.78205
+[12/04/2026-21:15:40] [V] [TRT] Conv_0 + Relu_1 (CaskConvolution[0x80000009]) profiling completed in 0.126675 seconds. Fastest Tactic: 0x1323e48791e2f671 Time: 1.76113
+[12/04/2026-21:15:40] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:40] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x1323e48791e2f671
+[12/04/2026-21:15:40] [V] [TRT] *************** Autotuning format combination: Float(2592000,1:4,7200,20) -> Float(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:40] [V] [TRT] --------------- Timing Runner: Conv_0 + Relu_1 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: ampere_scudnn_128x32_sliced1x4_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0x3e2b881168d9689d Time: 2.83824
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_medium_nhwc_tn_v1 Tactic: 0x7bc32c782b800c48 Time: 2.47398
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0xf90060ce8193b811 Time: 2.47384
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x999e005e3b016ea6 Time: 1.72383
+[12/04/2026-21:15:40] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x65e41d81f093b482 Time: 1.8707
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x64_sliced1x2_ldg4_relu_exp_large_nhwc_tn_v1 Tactic: 0xbdfdef6b84f7ccc9 Time: 2.81732
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb443c221fcb1565b Time: 1.77357
+[12/04/2026-21:15:41] [V] [TRT] Conv_0 + Relu_1 (CaskConvolution[0x80000009]) profiling completed in 0.191398 seconds. Fastest Tactic: 0x999e005e3b016ea6 Time: 1.72383
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x999e005e3b016ea6
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Half(10368000,129600,360,1) -> Half(10368000,129600,360,1) ***************
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Half(5184000,1:2,14400,40) -> Half(5184000,1:2,14400,40) ***************
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Half(2592000,1:4,7200,20) -> Half(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Half(1296000,1:8,3600,10) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Half(1296000,1:8,3600,10) -> Half(1296000,1:8,3600,10) ***************
+[12/04/2026-21:15:41] [V] [TRT] --------------- Timing Runner: Conv_0 + Relu_1 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x31d93dc22d2af081 Time: 0.864841
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xe84b9aaa289245c0 Time: 1.14483
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x30e8a8d7a953e5e9 Time: 0.863963
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x0ecf8dc91198fd5e Time: 0.540087
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0x60da8c7151d91e47 Time: 0.567003
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x529f4431bdae94f5 Time: 0.589824
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8_t1r3s3 Tactic: 0x5252dc6c9c5f3aff Time: 0.796233
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xf368aae1fb20baa1 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xf368aae1fb20baa1 Time: 1.14586
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xd1aaad17ca35fbaa Time: 0.592457
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x32789ed2e6c7b43b Time: 0.518583
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x56c66ffbce24b635 Time: 0.516827
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x7005d10718f6c22d which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0x7005d10718f6c22d Time: 1.1008
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x1b099f7ac29a2a6a Time: 0.517266
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x263a38afd75e3a43 Time: 0.792869
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x3e7eb35b91b9fa63 Time: 0.481006
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdb0b80f591d1bb6d Time: 0.609719
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x9650edb797f919f3 Time: 0.611182
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xf79479a62ea9f901 Time: 0.575927
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0xb17d53d15dfbfc9e Time: 0.576805
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa2dad76f719680b5 Time: 0.631808
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xab9c5449bde6902c Time: 0.698661
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xe1ff5ad20f5c6bf6 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xe1ff5ad20f5c6bf6 Time: 1.02605
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x17ebf0c9f418f10a Time: 0.596992
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f16f16_f16_f16_nhwckrsc_nhwc_tilesize16x16x64x16_warpsize8x1x1_wngd2x2 Tactic: 0xe29800439b9d3cf7 Time: 0.608695
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x6cee4d9c86b4cdd5 Time: 0.811447
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xa033e20ae9f412b2 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa033e20ae9f412b2 Time: 1.02707
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xafd1e8bf6bd3d638 Time: 0.653458
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x15ecbd82c22a023f Time: 0.526501
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x6b44e6396887bed9 Time: 0.565248
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16 Tactic: 0x7273dde1d0cd3bd5 Time: 0.824905
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa40cb43c296a36a8 Time: 0.548279
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x69a5b2ac9c5bac16 Time: 0.575488
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x4a81ea1e51436a30 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x4a81ea1e51436a30 Time: 1.01478
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x866e7a5f6401b67f Time: 0.754834
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x58eea09dffe038fd Time: 0.802085
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x048d6d0400f33439 Time: 0.563054
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xa5f0bcb42cb01fc7 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0xa5f0bcb42cb01fc7 Time: 1.59437
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x5820b3dda403c4d0 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5820b3dda403c4d0 Time: 1.0711
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xb7dc3705357cc965 Time: 0.543159
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x57c9a5ff682354a6 Time: 0.755273
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x05b6220f243edacd Time: 0.789943
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x490a097d77573bff Time: 0.691931
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS Tactic: 0x841c601dec2a75bc Time: 0.891465
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x1de724868edf11b0 Time: 0.551058
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x55fb34a08663e5ae Time: 0.758784
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xb307bc772518d3d7 Time: 0.54667
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa83b68f30462f971 Time: 0.545061
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x30150d05024bc911 Time: 0.543013
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x245530c34bd6090f Time: 0.581047
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xcb7b50f35a87094b Time: 0.570075
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x784dcede905d06c0 Time: 0.840558
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x75585ae3e9dedb93 Time: 0.856357
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd076fab92f5706c9 Time: 0.554862
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x4c6a6da741444412 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x4c6a6da741444412 Time: 1.13766
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xb4bec086187edcfc Time: 0.61835
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x60c3421152ef8e10 Time: 0.571685
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xdce100b9fe609424 Time: 0.58763
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xc0a02dc6095497cc Time: 0.751177
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xc9d24bd069159fa8 Time: 0.743863
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa570c55d303796ff Time: 0.606062
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xf35e0311fa1cc516 Time: 0.88971
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x0e07ff4f4f7c1ac9 Time: 0.620398
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0x834e11ecd4ab9454 Time: 0.505271
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd297ae2cdb8b1406 Time: 0.545061
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x0e0f7f10867063ba Time: 0.575781
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb0bf64026e546f4d Time: 0.71285
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa13cdf70a9d99d45 Time: 0.678473
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x1c23f4a19fbcb518 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0x1c23f4a19fbcb518 Time: 1.61178
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x21b295c0c8f6c95a Time: 0.806766
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x8d73ddfc444be692 Time: 0.599479
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x0c0088d5808566d2 Time: 0.600064
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xa84824f86c61d2d8 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8_t1r3s3 Tactic: 0xa84824f86c61d2d8 Time: 1.58515
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xa1a20ea714d420f4 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0xa1a20ea714d420f4 Time: 1.08442
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0xa9177bbe4e767df8 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa9177bbe4e767df8 Time: 1.08032
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdfa020ef435ef810 Time: 0.576219
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5568fd8a32f4a40f Time: 0.806766
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xbd08239a9317f2fd Time: 0.629906
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x0866ddee325d07a6 Time: 0.600795
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x18ef97651ad5379a Time: 0.576951
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f16f16_f16_f16_nhwckrsc_nhwc_tilesize8x16x32x32_warpsize8x1x1_wngd2x2 Tactic: 0xded5318b4a444b84 Time: 0.851237
+[12/04/2026-21:15:41] [V] [TRT] Conv_0 + Relu_1 (CaskConvolution[0x80000009]) profiling completed in 0.629385 seconds. Fastest Tactic: 0x3e7eb35b91b9fa63 Time: 0.481006
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_0 + Relu_1
+[12/04/2026-21:15:41] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x3e7eb35b91b9fa63
+[12/04/2026-21:15:41] [V] [TRT] =============== Computing costs for Conv_2 + Relu_3
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Float(10368000,129600,360,1) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:41] [V] [TRT] --------------- Timing Runner: Conv_2 + Relu_3 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_medium_nn_v1 Tactic: 0xf067e6205da31c2e Time: 0.668965
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x32_relu_small_nn_v1 Tactic: 0xa8609adc4e0ceb90 Time: 0.620398
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_medium_nn_v1 Tactic: 0xf64396b97c889179 Time: 0.757906
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4727434768e46395 Time: 0.739474
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0xede36641840ce3d2 Time: 0.943104
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x9d9fdb5fd9945f64 Time: 0.802962
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xd828f024626fa982 Time: 0.952174
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xbb8c3889c7eacd30 Time: 0.658725
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_xregs_large_nn_v1 Tactic: 0x5deb29b7a8e275f7 Time: 0.715337
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_small_nn_v1 Tactic: 0x3f243c490d502deb Time: 0.744009
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x01cf8ce2da913006 Time: 0.677742
+[12/04/2026-21:15:41] [V] [TRT] Fast skip Tactic:0x40a12e3938221818 which exceed time limit during pre-run
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x40a12e3938221818 Time: 1.29638
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x12dbf7d94ee3696d Time: 0.756736
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_small_nn_v1 Tactic: 0x503619c69ae500ff Time: 0.663845
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x7fc93550f5b9c127 Time: 0.768146
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0xe640ceafd7d34ca9 Time: 0.811886
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x8ad32616b1424be4 Time: 0.778679
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xa31d27de74b895ff Time: 0.748105
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4efce38acc876f5c Time: 0.659456
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa9366041633a5135 Time: 0.985966
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x31aa67f57c5aea77 Time: 0.893806
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x1673e3594ce11cea Time: 1.01186
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x5aa723e0481da855 Time: 0.677897
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xb0bf940d5e0f9f45 Time: 0.775461
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x3712e3e595645874 Time: 0.703049
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xcb8a43f748d8a338 Time: 1.04536
+[12/04/2026-21:15:41] [V] [TRT] Conv_2 + Relu_3 (CaskConvolution[0x80000009]) profiling completed in 0.269569 seconds. Fastest Tactic: 0xa8609adc4e0ceb90 Time: 0.620398
+[12/04/2026-21:15:41] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:41] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0xa8609adc4e0ceb90
+[12/04/2026-21:15:41] [V] [TRT] *************** Autotuning format combination: Float(10368000,1,28800,80) -> Float(2592000,1,14400,80) ***************
+[12/04/2026-21:15:41] [V] [TRT] --------------- Timing Runner: Conv_2 + Relu_3 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x19b688348f983aa0 Time: 0.780727
+[12/04/2026-21:15:41] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xf48db81f02eca9ee Time: 0.663113
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x62835fce994f06dd Time: 0.705536
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x32059de4888dfdda Time: 0.824027
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x94a7db94ba744c45 Time: 0.691639
+[12/04/2026-21:15:42] [V] [TRT] Fast skip Tactic:0x1591b6b457b3f442 which exceed time limit during pre-run
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x1591b6b457b3f442 Time: 2.88973
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x429d95f196079bc0 Time: 0.68491
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x4fd3c46622e98342 Time: 0.951442
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x92ed3100c35fc43e Time: 0.758345
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x0a143be7a52f301a Time: 0.932425
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x8014228ec08b4d49 Time: 0.657847
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0xb404e79e2d524151 Time: 0.677449
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa6448a1e79f1ca6f Time: 0.733184
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x7121ec1db3f80c67 Time: 0.850944
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x5953bec563d26434 Time: 0.85387
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x256x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x3f0c846d6379bc98 Time: 1.20656
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x1da91d865428f237 Time: 0.666331
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xd15dd11d64344e83 Time: 0.643365
+[12/04/2026-21:15:42] [V] [TRT] Fast skip Tactic:0x50e74ef194ce86c3 which exceed time limit during pre-run
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x50e74ef194ce86c3 Time: 3.31059
+[12/04/2026-21:15:42] [V] [TRT] Conv_2 + Relu_3 (CaskConvolution[0x80000009]) profiling completed in 0.183658 seconds. Fastest Tactic: 0xd15dd11d64344e83 Time: 0.643365
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0xd15dd11d64344e83
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Float(2592000,1:4,7200,20) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:42] [V] [TRT] --------------- Timing Runner: Conv_2 + Relu_3 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x3104d85fecdd547c Time: 0.471625
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0xe8f7b6a5bab325f8 Time: 0.498103
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4 Tactic: 0x1323e48791e2f671 Time: 0.464603
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0x9fd9fe001908ce2e Time: 0.474112
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xe0a307ffe0ffb6a5 Time: 0.482889
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x9787b83bedcff6a2 Time: 0.469723
+[12/04/2026-21:15:42] [V] [TRT] Conv_2 + Relu_3 (CaskConvolution[0x80000009]) profiling completed in 0.0395048 seconds. Fastest Tactic: 0x1323e48791e2f671 Time: 0.464603
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x1323e48791e2f671
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Float(2592000,1:4,7200,20) -> Float(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:42] [V] [TRT] --------------- Timing Runner: Conv_2 + Relu_3 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x32_sliced1x4_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0x3e2b881168d9689d Time: 0.762002
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_medium_nhwc_tn_v1 Tactic: 0x7bc32c782b800c48 Time: 0.663698
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0xf90060ce8193b811 Time: 0.664283
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x999e005e3b016ea6 Time: 0.454656
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x65e41d81f093b482 Time: 0.490642
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x64_sliced1x2_ldg4_relu_exp_large_nhwc_tn_v1 Tactic: 0xbdfdef6b84f7ccc9 Time: 0.736549
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb443c221fcb1565b Time: 0.466944
+[12/04/2026-21:15:42] [V] [TRT] Conv_2 + Relu_3 (CaskConvolution[0x80000009]) profiling completed in 0.0717953 seconds. Fastest Tactic: 0x999e005e3b016ea6 Time: 0.454656
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x999e005e3b016ea6
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Half(10368000,129600,360,1) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Half(5184000,1:2,14400,40) -> Half(1296000,1:2,7200,40) ***************
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Half(2592000,1:4,7200,20) -> Half(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Half(1296000,1:8,3600,10) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Half(1296000,1:8,3600,10) -> Half(324000,1:8,1800,10) ***************
+[12/04/2026-21:15:42] [V] [TRT] --------------- Timing Runner: Conv_2 + Relu_3 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x31d93dc22d2af081 Time: 0.220014
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xe84b9aaa289245c0 Time: 0.294181
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x30e8a8d7a953e5e9 Time: 0.222793
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x0ecf8dc91198fd5e Time: 0.140288
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0x60da8c7151d91e47 Time: 0.15477
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x529f4431bdae94f5 Time: 0.151991
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8_t1r3s3 Tactic: 0x5252dc6c9c5f3aff Time: 0.202898
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xf368aae1fb20baa1 Time: 0.294039
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xd1aaad17ca35fbaa Time: 0.152576
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x32789ed2e6c7b43b Time: 0.135168
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x56c66ffbce24b635 Time: 0.13056
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0x7005d10718f6c22d Time: 0.282478
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x1b099f7ac29a2a6a Time: 0.130779
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x263a38afd75e3a43 Time: 0.21504
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x3e7eb35b91b9fa63 Time: 0.127927
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdb0b80f591d1bb6d Time: 0.15989
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x9650edb797f919f3 Time: 0.166181
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xf79479a62ea9f901 Time: 0.149211
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0xb17d53d15dfbfc9e Time: 0.157257
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa2dad76f719680b5 Time: 0.165303
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xab9c5449bde6902c Time: 0.179785
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xe1ff5ad20f5c6bf6 Time: 0.258779
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x17ebf0c9f418f10a Time: 0.156526
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x6cee4d9c86b4cdd5 Time: 0.206263
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa033e20ae9f412b2 Time: 0.259072
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xafd1e8bf6bd3d638 Time: 0.171301
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x15ecbd82c22a023f Time: 0.136923
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x6b44e6396887bed9 Time: 0.14848
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16 Tactic: 0x7273dde1d0cd3bd5 Time: 0.213577
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa40cb43c296a36a8 Time: 0.142921
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x69a5b2ac9c5bac16 Time: 0.150967
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x4a81ea1e51436a30 Time: 0.259218
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x866e7a5f6401b67f Time: 0.194414
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x58eea09dffe038fd Time: 0.206263
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x048d6d0400f33439 Time: 0.1536
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0xa5f0bcb42cb01fc7 Time: 0.41355
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5820b3dda403c4d0 Time: 0.269458
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xb7dc3705357cc965 Time: 0.141461
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x57c9a5ff682354a6 Time: 0.195438
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x05b6220f243edacd Time: 0.205239
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x490a097d77573bff Time: 0.178176
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS Tactic: 0x841c601dec2a75bc Time: 0.230985
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x1de724868edf11b0 Time: 0.144238
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x55fb34a08663e5ae Time: 0.194853
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xb307bc772518d3d7 Time: 0.143653
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa83b68f30462f971 Time: 0.140507
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x30150d05024bc911 Time: 0.141093
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x245530c34bd6090f Time: 0.153029
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xcb7b50f35a87094b Time: 0.144969
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x784dcede905d06c0 Time: 0.213577
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x75585ae3e9dedb93 Time: 0.218258
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd076fab92f5706c9 Time: 0.145701
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x4c6a6da741444412 Time: 0.292133
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xb4bec086187edcfc Time: 0.164279
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x60c3421152ef8e10 Time: 0.148773
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xdce100b9fe609424 Time: 0.152722
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xc0a02dc6095497cc Time: 0.194267
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xc9d24bd069159fa8 Time: 0.195145
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa570c55d303796ff Time: 0.156818
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xf35e0311fa1cc516 Time: 0.226158
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x0e07ff4f4f7c1ac9 Time: 0.16048
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0x834e11ecd4ab9454 Time: 0.134075
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd297ae2cdb8b1406 Time: 0.143506
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x0e0f7f10867063ba Time: 0.149211
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb0bf64026e546f4d Time: 0.183442
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa13cdf70a9d99d45 Time: 0.173641
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0x1c23f4a19fbcb518 Time: 0.418085
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x21b295c0c8f6c95a Time: 0.20992
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x8d73ddfc444be692 Time: 0.162962
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x0c0088d5808566d2 Time: 0.162816
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8_t1r3s3 Tactic: 0xa84824f86c61d2d8 Time: 0.411355
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0xa1a20ea714d420f4 Time: 0.278382
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa9177bbe4e767df8 Time: 0.277797
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdfa020ef435ef810 Time: 0.149943
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5568fd8a32f4a40f Time: 0.209481
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xbd08239a9317f2fd Time: 0.166912
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x0866ddee325d07a6 Time: 0.157257
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x18ef97651ad5379a Time: 0.147017
+[12/04/2026-21:15:42] [V] [TRT] Conv_2 + Relu_3 (CaskConvolution[0x80000009]) profiling completed in 0.238206 seconds. Fastest Tactic: 0x3e7eb35b91b9fa63 Time: 0.127927
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_2 + Relu_3
+[12/04/2026-21:15:42] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x3e7eb35b91b9fa63
+[12/04/2026-21:15:42] [V] [TRT] =============== Computing costs for Conv_4 + Relu_5
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Float(2592000,32400,180,1) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:42] [V] [TRT] --------------- Timing Runner: Conv_4 + Relu_5 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_medium_nn_v1 Tactic: 0xf067e6205da31c2e Time: 0.666478
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x32_relu_small_nn_v1 Tactic: 0xa8609adc4e0ceb90 Time: 0.598601
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_medium_nn_v1 Tactic: 0xf64396b97c889179 Time: 0.757175
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_winograd_128x128_ldg1_ldg4_relu_tile148t_nt_v1 Tactic: 0x94119b4c514b211a Time: 0.354761
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4727434768e46395 Time: 0.736402
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0xede36641840ce3d2 Time: 0.856064
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x16x8_warpsize8x1x1_wngd2x2 Tactic: 0xe38e9dfd56c33779 Time: 0.362789
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x9d9fdb5fd9945f64 Time: 0.798427
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xd828f024626fa982 Time: 0.95232
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xbb8c3889c7eacd30 Time: 0.658725
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_xregs_large_nn_v1 Tactic: 0x5deb29b7a8e275f7 Time: 0.714459
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x64_relu_small_nn_v1 Tactic: 0x3f243c490d502deb Time: 0.742839
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x01cf8ce2da913006 Time: 0.679351
+[12/04/2026-21:15:42] [V] [TRT] Fast skip Tactic:0x40a12e3938221818 which exceed time limit during pre-run
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x40a12e3938221818 Time: 1.29536
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x12dbf7d94ee3696d Time: 0.755429
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x32x8_warpsize8x1x1_wngd2x2 Tactic: 0xe47e164f4a743900 Time: 0.411941
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: ampere_scudnn_128x128_relu_small_nn_v1 Tactic: 0x503619c69ae500ff Time: 0.660041
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x7fc93550f5b9c127 Time: 0.711095
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x64x8_warpsize8x1x1_wngd2x2 Tactic: 0x0190806602534cfd Time: 0.385609
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0xe640ceafd7d34ca9 Time: 0.711973
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x8ad32616b1424be4 Time: 0.761563
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0xa31d27de74b895ff Time: 0.746203
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x4efce38acc876f5c Time: 0.659017
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa9366041633a5135 Time: 0.985088
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x31aa67f57c5aea77 Time: 0.822711
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize4x1x1_g1_ffma_aligna4_alignc4_beta0_packed_stride Tactic: 0x1673e3594ce11cea Time: 0.903899
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x5aa723e0481da855 Time: 0.67979
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xb0bf940d5e0f9f45 Time: 0.761271
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride Tactic: 0x3712e3e595645874 Time: 0.635319
+[12/04/2026-21:15:42] [V] [TRT] Fast skip Tactic:0xcb8a43f748d8a338 which exceed time limit during pre-run
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xcb8a43f748d8a338 Time: 1.0455
+[12/04/2026-21:15:42] [V] [TRT] Conv_4 + Relu_5 (CaskConvolution[0x80000009]) profiling completed in 0.279673 seconds. Fastest Tactic: 0x94119b4c514b211a Time: 0.354761
+[12/04/2026-21:15:42] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:42] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x94119b4c514b211a
+[12/04/2026-21:15:42] [V] [TRT] *************** Autotuning format combination: Float(2592000,1,14400,80) -> Float(2592000,1,14400,80) ***************
+[12/04/2026-21:15:42] [V] [TRT] --------------- Timing Runner: Conv_4 + Relu_5 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x19b688348f983aa0 Time: 0.765221
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xf48db81f02eca9ee Time: 0.635035
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4 Tactic: 0x62835fce994f06dd Time: 0.688128
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x32059de4888dfdda Time: 0.718848
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x94a7db94ba744c45 Time: 0.676571
+[12/04/2026-21:15:42] [V] [TRT] Fast skip Tactic:0x1591b6b457b3f442 which exceed time limit during pre-run
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x1591b6b457b3f442 Time: 2.87846
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x429d95f196079bc0 Time: 0.648485
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x4fd3c46622e98342 Time: 0.854601
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x92ed3100c35fc43e Time: 0.677157
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x0a143be7a52f301a Time: 0.885614
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize256x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x8014228ec08b4d49 Time: 0.616594
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x16x16_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0xb404e79e2d524151 Time: 0.636635
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0xa6448a1e79f1ca6f Time: 0.666331
+[12/04/2026-21:15:42] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x7121ec1db3f80c67 Time: 0.786286
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize32x32x8_stage3_warpsize1x2x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x5953bec563d26434 Time: 0.787163
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x256x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0x3f0c846d6379bc98 Time: 1.1539
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_aligna4_alignc4 Tactic: 0x1da91d865428f237 Time: 0.640439
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x128x8_stage3_warpsize1x4x1_g1_ffma_t1r3s3_aligna4_alignc4 Tactic: 0xd15dd11d64344e83 Time: 0.622885
+[12/04/2026-21:15:43] [V] [TRT] Fast skip Tactic:0x50e74ef194ce86c3 which exceed time limit during pre-run
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize64x32x32_stage3_warpsize1x1x1_g1_ffma_aligna4_alignc4 Tactic: 0x50e74ef194ce86c3 Time: 3.19898
+[12/04/2026-21:15:43] [V] [TRT] Conv_4 + Relu_5 (CaskConvolution[0x80000009]) profiling completed in 0.174634 seconds. Fastest Tactic: 0x8014228ec08b4d49 Time: 0.616594
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x8014228ec08b4d49
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Float(648000,1:4,3600,20) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Conv_4 + Relu_5 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x3104d85fecdd547c Time: 0.460507
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0xe8f7b6a5bab325f8 Time: 0.487278
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3_alignc4 Tactic: 0x1323e48791e2f671 Time: 0.453047
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4 Tactic: 0x9fd9fe001908ce2e Time: 0.462848
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xe0a307ffe0ffb6a5 Time: 0.472064
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x9787b83bedcff6a2 Time: 0.458606
+[12/04/2026-21:15:43] [V] [TRT] Conv_4 + Relu_5 (CaskConvolution[0x80000009]) profiling completed in 0.0387812 seconds. Fastest Tactic: 0x1323e48791e2f671 Time: 0.453047
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x1323e48791e2f671
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Float(648000,1:4,3600,20) -> Float(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Conv_4 + Relu_5 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: ampere_scudnn_128x32_sliced1x4_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0x3e2b881168d9689d Time: 0.715045
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_medium_nhwc_tn_v1 Tactic: 0x7bc32c782b800c48 Time: 0.635611
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: ampere_scudnn_128x128_ldg4_relu_exp_small_nhwc_tn_v1 Tactic: 0xf90060ce8193b811 Time: 0.636197
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x999e005e3b016ea6 Time: 0.443538
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x65e41d81f093b482 Time: 0.480256
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: ampere_scudnn_128x64_sliced1x2_ldg4_relu_exp_large_nhwc_tn_v1 Tactic: 0xbdfdef6b84f7ccc9 Time: 0.733038
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb443c221fcb1565b Time: 0.456119
+[12/04/2026-21:15:43] [V] [TRT] Conv_4 + Relu_5 (CaskConvolution[0x80000009]) profiling completed in 0.0661251 seconds. Fastest Tactic: 0x999e005e3b016ea6 Time: 0.443538
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x999e005e3b016ea6
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Half(2592000,32400,180,1) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Half(1296000,1:2,7200,40) -> Half(1296000,1:2,7200,40) ***************
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Half(648000,1:4,3600,20) -> Half(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Half(324000,1:8,1800,10) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning format combination: Half(324000,1:8,1800,10) -> Half(324000,1:8,1800,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Conv_4 + Relu_5 (CaskConvolution[0x80000009])
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x31d93dc22d2af081 Time: 0.220745
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xe84b9aaa289245c0 Time: 0.294181
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x30e8a8d7a953e5e9 Time: 0.220453
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x0ecf8dc91198fd5e Time: 0.140215
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0x60da8c7151d91e47 Time: 0.154624
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x529f4431bdae94f5 Time: 0.151552
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8_t1r3s3 Tactic: 0x5252dc6c9c5f3aff Time: 0.200265
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8 Tactic: 0xf368aae1fb20baa1 Time: 0.294034
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xd1aaad17ca35fbaa Time: 0.152283
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x32789ed2e6c7b43b Time: 0.135022
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x56c66ffbce24b635 Time: 0.130999
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0x7005d10718f6c22d Time: 0.282331
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x1b099f7ac29a2a6a Time: 0.131438
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x263a38afd75e3a43 Time: 0.20597
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x3e7eb35b91b9fa63 Time: 0.127342
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdb0b80f591d1bb6d Time: 0.159461
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x9650edb797f919f3 Time: 0.166034
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xf79479a62ea9f901 Time: 0.147895
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16 Tactic: 0xb17d53d15dfbfc9e Time: 0.157257
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa2dad76f719680b5 Time: 0.157417
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xab9c5449bde6902c Time: 0.179639
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xe1ff5ad20f5c6bf6 Time: 0.259511
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x17ebf0c9f418f10a Time: 0.155794
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f16f16_f16_f16_nhwckrsc_nhwc_tilesize16x16x64x16_warpsize8x1x1_wngd2x2 Tactic: 0xe29800439b9d3cf7 Time: 0.150235
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x6cee4d9c86b4cdd5 Time: 0.205531
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa033e20ae9f412b2 Time: 0.260389
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xafd1e8bf6bd3d638 Time: 0.170715
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x15ecbd82c22a023f Time: 0.136704
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x6b44e6396887bed9 Time: 0.14848
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16 Tactic: 0x7273dde1d0cd3bd5 Time: 0.21403
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa40cb43c296a36a8 Time: 0.142482
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x69a5b2ac9c5bac16 Time: 0.151113
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x4a81ea1e51436a30 Time: 0.259365
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x866e7a5f6401b67f Time: 0.19456
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x58eea09dffe038fd Time: 0.205687
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x048d6d0400f33439 Time: 0.1536
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0xa5f0bcb42cb01fc7 Time: 0.413842
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5820b3dda403c4d0 Time: 0.270921
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xb7dc3705357cc965 Time: 0.140875
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x57c9a5ff682354a6 Time: 0.195291
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x05b6220f243edacd Time: 0.205678
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x490a097d77573bff Time: 0.178176
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS Tactic: 0x841c601dec2a75bc Time: 0.228059
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x1de724868edf11b0 Time: 0.145408
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x55fb34a08663e5ae Time: 0.192658
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xb307bc772518d3d7 Time: 0.144238
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa83b68f30462f971 Time: 0.140727
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x30150d05024bc911 Time: 0.140727
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x245530c34bd6090f Time: 0.150235
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_t1r3s3 Tactic: 0xcb7b50f35a87094b Time: 0.145554
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0x784dcede905d06c0 Time: 0.212553
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x2_g1_tensor16x8x8 Tactic: 0x75585ae3e9dedb93 Time: 0.216064
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd076fab92f5706c9 Time: 0.146286
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage1_warpsize2x4x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x4c6a6da741444412 Time: 0.292279
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xb4bec086187edcfc Time: 0.161499
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0x60c3421152ef8e10 Time: 0.148334
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xdce100b9fe609424 Time: 0.148334
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xc0a02dc6095497cc Time: 0.194121
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xc9d24bd069159fa8 Time: 0.194414
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0xa570c55d303796ff Time: 0.154921
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xf35e0311fa1cc516 Time: 0.22645
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x0e07ff4f4f7c1ac9 Time: 0.160329
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16 Tactic: 0x834e11ecd4ab9454 Time: 0.137947
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xd297ae2cdb8b1406 Time: 0.143653
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x0e0f7f10867063ba Time: 0.149065
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage1_warpsize2x2x1_g1_tensor16x8x8 Tactic: 0xb0bf64026e546f4d Time: 0.183442
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0xa13cdf70a9d99d45 Time: 0.168667
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8 Tactic: 0x1c23f4a19fbcb518 Time: 0.417938
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x21b295c0c8f6c95a Time: 0.209774
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8 Tactic: 0x8d73ddfc444be692 Time: 0.163109
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8_t1r3s3 Tactic: 0x0c0088d5808566d2 Time: 0.163109
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x256x64_stage1_warpsize1x4x2_g1_tensor16x8x8_t1r3s3 Tactic: 0xa84824f86c61d2d8 Time: 0.411355
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16 Tactic: 0xa1a20ea714d420f4 Time: 0.278235
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_t1r3s3 Tactic: 0xa9177bbe4e767df8 Time: 0.277797
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xdfa020ef435ef810 Time: 0.149211
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0x5568fd8a32f4a40f Time: 0.210066
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16 Tactic: 0xbd08239a9317f2fd Time: 0.164425
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3_aACCESS Tactic: 0x0866ddee325d07a6 Time: 0.152576
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8 Tactic: 0x18ef97651ad5379a Time: 0.146871
+[12/04/2026-21:15:43] [V] [TRT] Tactic Name: sm80_xmma_fprop_wngd_f16f16_f16_f16_nhwckrsc_nhwc_tilesize8x16x32x32_warpsize8x1x1_wngd2x2 Tactic: 0xded5318b4a444b84 Time: 0.211529
+[12/04/2026-21:15:43] [V] [TRT] Conv_4 + Relu_5 (CaskConvolution[0x80000009]) profiling completed in 0.244781 seconds. Fastest Tactic: 0x3e7eb35b91b9fa63 Time: 0.127342
+[12/04/2026-21:15:43] [V] [TRT] Skipping CaskFlattenConvolution: No valid tactics for Conv_4 + Relu_5
+[12/04/2026-21:15:43] [V] [TRT] >>>>>>>>>>>>>>> Chose Runner Type: CaskConvolution Tactic: 0x3e7eb35b91b9fa63
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs for available format set
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs: 
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(10368000,129600,360,1) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.272091
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.272238
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.264777
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006]) profiling completed in 0.0194584 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.264777
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(10368000,129600,360,1) -> Float(10368000,1,28800,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.383269
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.269166
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.384
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006]) profiling completed in 0.01752 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.269166
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(10368000,129600,360,1) -> Float(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.387657
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.269458
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.387803
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006]) profiling completed in 0.0110142 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.269458
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(10368000,129600,360,1) -> Half(1296000,1:8,3600,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.336754
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.18432
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.169253
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(feat_in -> <out>) (Reformat[0x80000006]) profiling completed in 0.0265577 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.169253
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs for available format set
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs: 
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,129600,360,1) -> Float(10368000,1,28800,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.408283
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.361774
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.380782
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0131265 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.361774
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,129600,360,1) -> Float(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.410039
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.364105
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.381659
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0124965 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.364105
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,129600,360,1) -> Half(1296000,1:8,3600,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.372736
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.274578
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.273554
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0101291 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.273554
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,1,28800,80) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.50805
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.374345
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.365714
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0131838 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.365714
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,1,28800,80) -> Float(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.365714
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.367616
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.370981
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.011958 seconds. Fastest Tactic: 0x00000000000003e8 Time: 0.365714
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(10368000,1,28800,80) -> Half(1296000,1:8,3600,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.274139
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.273408
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.273993
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00976591 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.273408
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1:4,7200,20) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.508343
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.375369
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.36469
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0129735 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.36469
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1:4,7200,20) -> Float(10368000,1,28800,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.367762
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.366592
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.370103
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0118157 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.366592
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1:4,7200,20) -> Half(1296000,1:8,3600,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.281746
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.273701
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.281161
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00891995 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.273701
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(1296000,1:8,3600,10) -> Float(10368000,129600,360,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.312174
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.26741
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.266825
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00945737 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.266825
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(1296000,1:8,3600,10) -> Float(10368000,1,28800,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.286866
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.271653
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.28672
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00944845 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.271653
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(1296000,1:8,3600,10) -> Float(2592000,1:4,7200,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(8 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.297106
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.272091
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.29696
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(8 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00959799 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.272091
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs for available format set
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs: 
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,32400,180,1) -> Float(2592000,1,14400,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0641219
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0469577
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0210031
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00574894 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.0210031
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,32400,180,1) -> Float(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0649509
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0469966
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0208562
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00537086 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.0208562
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,32400,180,1) -> Half(324000,1:8,1800,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0610011
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0216059
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0253318
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00493148 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0216059
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1,14400,80) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.081408
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0467063
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.021504
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00519384 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.021504
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1,14400,80) -> Float(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0531505
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0477912
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0531032
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.0045479 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0477912
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1,14400,80) -> Half(324000,1:8,1800,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0531992
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0238171
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0531947
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00456773 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0238171
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(648000,1:4,3600,20) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0814811
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0466651
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.021504
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00492256 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.021504
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(648000,1:4,3600,20) -> Float(2592000,1,14400,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0527116
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.047933
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0528091
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00458319 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.047933
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(648000,1:4,3600,20) -> Half(324000,1:8,1800,10) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0596389
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.023761
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0596358
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00518324 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.023761
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(324000,1:8,1800,10) -> Float(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0801646
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0226325
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0179931
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00469474 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.0179931
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(324000,1:8,1800,10) -> Float(2592000,1,14400,80) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0544183
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0240396
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0545158
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00470002 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0240396
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(324000,1:8,1800,10) -> Float(648000,1:4,3600,20) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(10 -> <out>) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0610027
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0238933
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.06096
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(10 -> <out>) (Reformat[0x80000006]) profiling completed in 0.00499986 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0238933
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs for available format set
+[12/04/2026-21:15:43] [V] [TRT] =============== Computing reformatting costs: 
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,32400,180,1) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0154039
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0167893
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.059587
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006]) profiling completed in 0.00555639 seconds. Fastest Tactic: 0x00000000000003e8 Time: 0.0154039
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(2592000,1,14400,80) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.079872
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0209607
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.079872
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006]) profiling completed in 0.00477814 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0209607
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Float(648000,1:4,3600,20) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.079872
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0226952
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0799451
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006]) profiling completed in 0.00480131 seconds. Fastest Tactic: 0x00000000000003ea Time: 0.0226952
+[12/04/2026-21:15:43] [V] [TRT] *************** Autotuning Reformat: Half(324000,1:8,1800,10) -> Half(2592000,32400,180,1) ***************
+[12/04/2026-21:15:43] [V] [TRT] --------------- Timing Runner: Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006])
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003e8 Time: 0.0797989
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x00000000000003ea Time: 0.0310747
+[12/04/2026-21:15:43] [V] [TRT] Tactic: 0x0000000000000000 Time: 0.0152873
+[12/04/2026-21:15:43] [V] [TRT] Optimizer Reformat(<in> -> feat_out) (Reformat[0x80000006]) profiling completed in 0.00503136 seconds. Fastest Tactic: 0x0000000000000000 Time: 0.0152873
+[12/04/2026-21:15:43] [V] [TRT] Adding reformat layer: Reformatted Input Tensor 0 to Conv_0 + Relu_1 (feat_in) from Half(10368000,129600,360,1) to Half(1296000,1:8,3600,10)
+[12/04/2026-21:15:43] [V] [TRT] Adding reformat layer: Reformatted Output Tensor 0 to Conv_4 + Relu_5 (feat_out) from Half(324000,1:8,1800,10) to Half(2592000,32400,180,1)
+[12/04/2026-21:15:43] [V] [TRT] Formats and tactics selection completed in 4.89274 seconds.
+[12/04/2026-21:15:43] [V] [TRT] After reformat layers: 5 layers
+[12/04/2026-21:15:43] [V] [TRT] Total number of blocks in pre-optimized block assignment: 5
+[12/04/2026-21:15:43] [I] [TRT] Detected 1 inputs and 1 output network tensors.
+[12/04/2026-21:15:44] [V] [TRT] Layer: Conv_0 + Relu_1 Host Persistent: 5728 bytes Device Persistent: 0 bytes Scratch Memory: 0 bytes
+[12/04/2026-21:15:44] [V] [TRT] Layer: Conv_2 + Relu_3 Host Persistent: 5728 bytes Device Persistent: 0 bytes Scratch Memory: 0 bytes
+[12/04/2026-21:15:44] [V] [TRT] Layer: Conv_4 + Relu_5 Host Persistent: 5728 bytes Device Persistent: 0 bytes Scratch Memory: 0 bytes
+[12/04/2026-21:15:44] [V] [TRT] Skipped printing memory information for 2 layers with 0 memory size i.e. Host Persistent + Device Persistent + Scratch Memory == 0.
+[12/04/2026-21:15:44] [I] [TRT] Total Host Persistent Memory: 17184 bytes
+[12/04/2026-21:15:44] [I] [TRT] Total Device Persistent Memory: 0 bytes
+[12/04/2026-21:15:44] [I] [TRT] Max Scratch Memory: 0 bytes
+[12/04/2026-21:15:44] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 4 steps to complete.
+[12/04/2026-21:15:44] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 0.011507ms to assign 2 blocks to 4 nodes requiring 41472000 bytes.
+[12/04/2026-21:15:44] [V] [TRT] Total number of blocks in optimized block assignment: 2
+[12/04/2026-21:15:44] [I] [TRT] Total Activation Memory: 41472000 bytes
+[12/04/2026-21:15:44] [I] [TRT] Total Weights Memory: 347648 bytes
+[12/04/2026-21:15:44] [V] [TRT] Finalize: Conv_0 + Relu_1 Set kernel index: 0
+[12/04/2026-21:15:44] [V] [TRT] Finalize: Conv_2 + Relu_3 Set kernel index: 0
+[12/04/2026-21:15:44] [V] [TRT] Finalize: Conv_4 + Relu_5 Set kernel index: 0
+[12/04/2026-21:15:44] [V] [TRT] Total number of generated kernels selected for the engine: 1
+[12/04/2026-21:15:44] [V] [TRT] Kernel: 0 CASK_STATIC
+[12/04/2026-21:15:44] [V] [TRT] Disabling unused tactic source: JIT_CONVOLUTIONS
+[12/04/2026-21:15:44] [I] [TRT] Engine generation completed in 6.00281 seconds.
+[12/04/2026-21:15:44] [V] [TRT] Layers:
+Name: Reformatting CopyNode for Input Tensor 0 to Conv_0 + Relu_1, LayerType: Reformat, Inputs: [ { Name: feat_in, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Half }], Outputs: [ { Name: Reformatted Input Tensor 0 to Conv_0 + Relu_1, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Half }], ParameterType: Reformat, Origin: REFORMAT, TacticValue: 0x0000000000000000, StreamId: 0, Metadata: 
+Name: Conv_0 + Relu_1, LayerType: CaskConvolution, Inputs: [ { Name: Reformatted Input Tensor 0 to Conv_0 + Relu_1, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Half }], Outputs: [ { Name: 8, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Half }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [1,1], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_0][ONNX Layer: Relu_1]
+Name: Conv_2 + Relu_3, LayerType: CaskConvolution, Inputs: [ { Name: 8, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Half }], Outputs: [ { Name: 10, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Half }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [2,2], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_2][ONNX Layer: Relu_3]
+Name: Conv_4 + Relu_5, LayerType: CaskConvolution, Inputs: [ { Name: 10, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Half }], Outputs: [ { Name: Reformatted Output Tensor 0 to Conv_4 + Relu_5, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Half }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [1,1], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_4][ONNX Layer: Relu_5]
+Name: Reformatting CopyNode for Output Tensor 0 to Conv_4 + Relu_5, LayerType: Reformat, Inputs: [ { Name: Reformatted Output Tensor 0 to Conv_4 + Relu_5, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Half }], Outputs: [ { Name: feat_out, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Half }], ParameterType: Reformat, Origin: REFORMAT, TacticValue: 0x0000000000000000, StreamId: 0, Metadata: 
+
+Bindings:
+feat_in
+feat_out
+[12/04/2026-21:15:44] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 81 MiB
+[12/04/2026-21:15:44] [V] [TRT] Adding 1 engine(s) to plan file.
+[12/04/2026-21:15:44] [V] [TRT] Adding 1 engine weights(s) to plan file.
+[12/04/2026-21:15:44] [I] Engine built in 6.01663 sec.
+[12/04/2026-21:15:44] [I] Created engine with size: 0.477634 MiB
+[12/04/2026-21:15:48] [I] [TRT] Loaded engine size: 0 MiB
+[12/04/2026-21:15:48] [V] [TRT] Deserialization required 5364 microseconds.
+[12/04/2026-21:15:48] [I] Engine deserialized in 0.0214823 sec.
+[12/04/2026-21:15:48] [V] [TRT] Total per-runner device persistent memory is 0
+[12/04/2026-21:15:48] [V] [TRT] Total per-runner host persistent memory is 17184
+[12/04/2026-21:15:48] [V] [TRT] Allocated device scratch memory of size 41472000
+[12/04/2026-21:15:48] [V] [TRT] - Runner scratch: 41472000 bytes
+[12/04/2026-21:15:48] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +39, now: CPU 0, GPU 39 (MiB)
+[12/04/2026-21:15:48] [V] [TRT] CUDA lazy loading is enabled.
+[12/04/2026-21:15:48] [I] Setting persistentCacheLimit to 0 bytes.
+[12/04/2026-21:15:48] [I] Created execution context with device memory size: 39.5508 MiB
+[12/04/2026-21:15:48] [I] Using random values for input feat_in
+[12/04/2026-21:15:48] [I] Input binding for feat_in with dimensions 1x80x360x360 is created.
+[12/04/2026-21:15:48] [I] Output binding for feat_out with dimensions 1x80x180x180 is created.
+[12/04/2026-21:15:48] [I] Layer Information:
+[12/04/2026-21:15:48] [I] Layers:
+Name: Reformatting CopyNode for Input Tensor 0 to Conv_0 + Relu_1, LayerType: Reformat, Inputs: [ { Name: feat_in, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Row major linear FP16 format }], Outputs: [ { Name: Reformatted Input Tensor 0 to Conv_0 + Relu_1, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], ParameterType: Reformat, Origin: REFORMAT, TacticValue: 0x0000000000000000, StreamId: 0, Metadata: 
+Name: Conv_0 + Relu_1, LayerType: CaskConvolution, Inputs: [ { Name: Reformatted Input Tensor 0 to Conv_0 + Relu_1, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], Outputs: [ { Name: 8, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [1,1], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_0][ONNX Layer: Relu_1]
+Name: Conv_2 + Relu_3, LayerType: CaskConvolution, Inputs: [ { Name: 8, Location: Device, Dimensions: [1,80,360,360], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], Outputs: [ { Name: 10, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [2,2], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_2][ONNX Layer: Relu_3]
+Name: Conv_4 + Relu_5, LayerType: CaskConvolution, Inputs: [ { Name: 10, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], Outputs: [ { Name: Reformatted Output Tensor 0 to Conv_4 + Relu_5, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], ParameterType: Convolution, Kernel: [3,3], PaddingMode: kEXPLICIT_ROUND_DOWN, PrePadding: [1,1], PostPadding: [1,1], Stride: [1,1], Dilation: [1,1], OutMaps: 80, Groups: 1, Weights: {"Type": "Half", "Count": 57600}, Bias: {"Type": "Half", "Count": 80}, HasBias: 1, HasReLU: 1, HasSparseWeights: 0, HasDynamicFilter: 0, HasDynamicBias: 0, HasResidual: 0, ConvXAsActInputIdx: -1, BiasAsActInputIdx: -1, ResAsActInputIdx: -1, Activation: RELU, TacticName: sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3, TacticValue: 0x3e7eb35b91b9fa63, StreamId: 0, Metadata: [ONNX Layer: Conv_4][ONNX Layer: Relu_5]
+Name: Reformatting CopyNode for Output Tensor 0 to Conv_4 + Relu_5, LayerType: Reformat, Inputs: [ { Name: Reformatted Output Tensor 0 to Conv_4 + Relu_5, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Channel major FP16 format where channel % 8 == 0 }], Outputs: [ { Name: feat_out, Location: Device, Dimensions: [1,80,180,180], Format/Datatype: Row major linear FP16 format }], ParameterType: Reformat, Origin: REFORMAT, TacticValue: 0x0000000000000000, StreamId: 0, Metadata: 
+
+Bindings:
+feat_in
+feat_out
+[12/04/2026-21:15:48] [I] Starting inference
+[12/04/2026-21:15:51] [I] Warmup completed 10 queries over 200 ms
+[12/04/2026-21:15:51] [I] Timing trace has 800 queries over 3.01002 s
+[12/04/2026-21:15:51] [I] 
+[12/04/2026-21:15:51] [I] === Trace details ===
+[12/04/2026-21:15:51] [I] Trace averages of 10 runs:
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 1.7497 ms - Host latency: 4.83385 ms (enqueue 0.0647537 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 1.03391 ms - Host latency: 3.68748 ms (enqueue 0.0595245 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 1.03285 ms - Host latency: 3.66022 ms (enqueue 0.0544952 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 1.03442 ms - Host latency: 3.67134 ms (enqueue 0.0677124 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 1.03229 ms - Host latency: 3.66285 ms (enqueue 0.0604553 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.967828 ms - Host latency: 3.5909 ms (enqueue 0.060202 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953101 ms - Host latency: 3.57375 ms (enqueue 0.0590149 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.951733 ms - Host latency: 3.63137 ms (enqueue 0.0744354 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954157 ms - Host latency: 3.61277 ms (enqueue 0.0662048 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953101 ms - Host latency: 3.61837 ms (enqueue 0.058667 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95304 ms - Host latency: 3.6215 ms (enqueue 0.0740723 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95238 ms - Host latency: 3.60415 ms (enqueue 0.0868469 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.951508 ms - Host latency: 3.62821 ms (enqueue 0.0900147 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95238 ms - Host latency: 3.70245 ms (enqueue 0.121429 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.955225 ms - Host latency: 4.07664 ms (enqueue 0.15257 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953455 ms - Host latency: 3.60108 ms (enqueue 0.0755249 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954053 ms - Host latency: 3.59566 ms (enqueue 0.0723999 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952478 ms - Host latency: 3.59906 ms (enqueue 0.0725342 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953522 ms - Host latency: 3.636 ms (enqueue 0.0762878 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952966 ms - Host latency: 3.60875 ms (enqueue 0.0854126 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952692 ms - Host latency: 3.56829 ms (enqueue 0.0671692 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953699 ms - Host latency: 3.6116 ms (enqueue 0.0767578 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953748 ms - Host latency: 3.59675 ms (enqueue 0.0736938 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952539 ms - Host latency: 3.62579 ms (enqueue 0.0650513 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952832 ms - Host latency: 3.61339 ms (enqueue 0.0669556 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953833 ms - Host latency: 3.57743 ms (enqueue 0.0697144 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95376 ms - Host latency: 3.59225 ms (enqueue 0.0788696 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.951855 ms - Host latency: 3.58735 ms (enqueue 0.0696289 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953687 ms - Host latency: 3.63756 ms (enqueue 0.0706421 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954382 ms - Host latency: 3.58766 ms (enqueue 0.0703369 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953552 ms - Host latency: 3.61593 ms (enqueue 0.0848755 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954358 ms - Host latency: 3.54613 ms (enqueue 0.0697388 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95332 ms - Host latency: 3.6116 ms (enqueue 0.0778809 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953479 ms - Host latency: 3.60851 ms (enqueue 0.0882446 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952563 ms - Host latency: 3.59807 ms (enqueue 0.0907959 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952942 ms - Host latency: 3.61348 ms (enqueue 0.0821411 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953284 ms - Host latency: 3.5915 ms (enqueue 0.089917 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953308 ms - Host latency: 3.60189 ms (enqueue 0.0871094 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953613 ms - Host latency: 3.59564 ms (enqueue 0.0868774 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95249 ms - Host latency: 3.62842 ms (enqueue 0.104883 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.955444 ms - Host latency: 3.62935 ms (enqueue 0.103247 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952698 ms - Host latency: 3.58994 ms (enqueue 0.0846924 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95415 ms - Host latency: 3.61772 ms (enqueue 0.106091 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95553 ms - Host latency: 3.58154 ms (enqueue 0.0744507 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953308 ms - Host latency: 3.58972 ms (enqueue 0.0721314 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95387 ms - Host latency: 3.58711 ms (enqueue 0.0325073 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.955676 ms - Host latency: 3.63108 ms (enqueue 0.0398193 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95415 ms - Host latency: 3.61655 ms (enqueue 0.0392944 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954126 ms - Host latency: 3.62943 ms (enqueue 0.0435913 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953174 ms - Host latency: 3.57634 ms (enqueue 0.0357422 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953711 ms - Host latency: 3.57192 ms (enqueue 0.0452393 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95437 ms - Host latency: 3.59949 ms (enqueue 0.0458252 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954687 ms - Host latency: 3.66477 ms (enqueue 0.0581055 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.955737 ms - Host latency: 3.71265 ms (enqueue 0.203735 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954834 ms - Host latency: 3.70417 ms (enqueue 0.123462 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953247 ms - Host latency: 3.57927 ms (enqueue 0.0573975 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952075 ms - Host latency: 3.58281 ms (enqueue 0.0463623 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95354 ms - Host latency: 3.58967 ms (enqueue 0.0362305 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.952002 ms - Host latency: 3.60369 ms (enqueue 0.0425049 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954321 ms - Host latency: 3.62476 ms (enqueue 0.0314453 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954785 ms - Host latency: 3.58574 ms (enqueue 0.0390137 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953296 ms - Host latency: 3.60464 ms (enqueue 0.0406494 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95415 ms - Host latency: 3.60688 ms (enqueue 0.0345215 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953687 ms - Host latency: 3.58357 ms (enqueue 0.0356445 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953003 ms - Host latency: 3.62642 ms (enqueue 0.0325195 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953906 ms - Host latency: 3.58591 ms (enqueue 0.0374512 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953564 ms - Host latency: 3.57812 ms (enqueue 0.0345703 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95249 ms - Host latency: 3.59216 ms (enqueue 0.0428711 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954663 ms - Host latency: 3.59136 ms (enqueue 0.0382324 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953198 ms - Host latency: 3.61807 ms (enqueue 0.0544922 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95437 ms - Host latency: 3.66016 ms (enqueue 0.0840332 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954492 ms - Host latency: 3.67444 ms (enqueue 0.0599609 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953906 ms - Host latency: 3.64355 ms (enqueue 0.045874 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.955225 ms - Host latency: 3.6467 ms (enqueue 0.0432373 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954492 ms - Host latency: 3.64553 ms (enqueue 0.0426514 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953955 ms - Host latency: 3.60918 ms (enqueue 0.0421387 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.95376 ms - Host latency: 3.58062 ms (enqueue 0.0343018 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954468 ms - Host latency: 3.59358 ms (enqueue 0.0361572 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.954541 ms - Host latency: 3.57996 ms (enqueue 0.0411377 ms)
+[12/04/2026-21:15:51] [I] Average on 10 runs - GPU latency: 0.953979 ms - Host latency: 3.59016 ms (enqueue 0.0359863 ms)
+[12/04/2026-21:15:51] [I] 
+[12/04/2026-21:15:51] [I] === Performance summary ===
+[12/04/2026-21:15:51] [I] Throughput: 265.779 qps
+[12/04/2026-21:15:51] [I] Latency: min = 3.52429 ms, max = 15.1807 ms, mean = 3.6338 ms, median = 3.60437 ms, percentile(90%) = 3.686 ms, percentile(95%) = 3.72046 ms, percentile(99%) = 3.91028 ms
+[12/04/2026-21:15:51] [I] Enqueue Time: min = 0.0244141 ms, max = 0.635986 ms, mean = 0.0660145 ms, median = 0.0623474 ms, percentile(90%) = 0.10083 ms, percentile(95%) = 0.127075 ms, percentile(99%) = 0.192017 ms
+[12/04/2026-21:15:51] [I] H2D Latency: min = 2.02014 ms, max = 6.17613 ms, mean = 2.10946 ms, median = 2.09204 ms, percentile(90%) = 2.15442 ms, percentile(95%) = 2.1936 ms, percentile(99%) = 2.41016 ms
+[12/04/2026-21:15:51] [I] GPU Compute Time: min = 0.947021 ms, max = 8.18585 ms, mean = 0.967758 ms, median = 0.953369 ms, percentile(90%) = 0.958496 ms, percentile(95%) = 1.03214 ms, percentile(99%) = 1.03622 ms
+[12/04/2026-21:15:51] [I] D2H Latency: min = 0.540894 ms, max = 0.818726 ms, mean = 0.556583 ms, median = 0.553223 ms, percentile(90%) = 0.566406 ms, percentile(95%) = 0.57373 ms, percentile(99%) = 0.610046 ms
+[12/04/2026-21:15:51] [I] Total Host Walltime: 3.01002 s
+[12/04/2026-21:15:51] [I] Total GPU Compute Time: 0.774206 s
+[12/04/2026-21:15:51] [W] * Throughput may be bound by host-to-device transfers for the inputs rather than GPU Compute and the GPU may be under-utilized.
+[12/04/2026-21:15:51] [W]   Add --noDataTransfers flag to disable data transfers.
+[12/04/2026-21:15:51] [W] * GPU compute time is unstable, with coefficient of variance = 26.465%.
+[12/04/2026-21:15:51] [W]   If not already in use, locking GPU clock frequency or adding --useSpinWait may improve the stability.
+[12/04/2026-21:15:51] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/04/2026-21:15:51] [V] 
+[12/04/2026-21:15:51] [V] === Explanations of the performance metrics ===
+[12/04/2026-21:15:51] [V] Total Host Walltime: the host walltime from when the first query (after warmups) is enqueued to when the last query is completed.
+[12/04/2026-21:15:51] [V] GPU Compute Time: the GPU latency to execute the kernels for a query.
+[12/04/2026-21:15:51] [V] Total GPU Compute Time: the summation of the GPU Compute Time of all the queries. If this is significantly shorter than Total Host Walltime, the GPU may be under-utilized because of host-side overheads or data transfers.
+[12/04/2026-21:15:51] [V] Throughput: the observed throughput computed by dividing the number of queries by the Total Host Walltime. If this is significantly lower than the reciprocal of GPU Compute Time, the GPU may be under-utilized because of host-side overheads or data transfers.
+[12/04/2026-21:15:51] [V] Enqueue Time: the host latency to enqueue a query. If this is longer than GPU Compute Time, the GPU may be under-utilized.
+[12/04/2026-21:15:51] [V] H2D Latency: the latency for host-to-device data transfers for input tensors of a single query.
+[12/04/2026-21:15:51] [V] D2H Latency: the latency for device-to-host data transfers for output tensors of a single query.
+[12/04/2026-21:15:51] [V] Latency: the summation of H2D Latency, GPU Compute Time, and D2H Latency. This is the latency to infer a single query.
+[12/04/2026-21:15:51] [I] 
+[12/04/2026-21:15:55] [I] 
+[12/04/2026-21:15:55] [I] === Profile (835 iterations ) ===
+[12/04/2026-21:15:55] [I]    Time(ms)     Avg.(ms)   Median(ms)   Time(%)   Layer
+[12/04/2026-21:15:55] [I]      159.47       0.1910       0.1905      19.9   Reformatting CopyNode for Input Tensor 0 to Conv_0 + Relu_1
+[12/04/2026-21:15:55] [I]      395.34       0.4735       0.4731      49.3   Conv_0 + Relu_1
+[12/04/2026-21:15:55] [I]      126.63       0.1516       0.1516      15.8   Conv_2 + Relu_3
+[12/04/2026-21:15:55] [I]      107.03       0.1282       0.1280      13.3   Conv_4 + Relu_5
+[12/04/2026-21:15:55] [I]       13.82       0.0166       0.0164       1.7   Reformatting CopyNode for Output Tensor 0 to Conv_4 + Relu_5
+[12/04/2026-21:15:55] [I]      802.29       0.9608       0.9605     100.0   Total
+[12/04/2026-21:15:55] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v100900] [b34] # trtexec --onnx=model/resnet50int8/camera.vtransform.onnx --fp16 --inputIOFormats=fp16:chw --outputIOFormats=fp16:chw --saveEngine=model/resnet50int8/build/camera.vtransform.plan --memPoolSize=workspace:2048 --verbose --dumpLayerInfo --dumpProfile --separateProfileRun --profilingVerbosity=detailed --exportLayerInfo=model/resnet50int8/build/camera.vtransform.json

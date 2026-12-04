@@ -1,0 +1,109 @@
+==========================================================
+||  MODEL: resnet50int8
+||  PRECISION: int8
+||  DATA: example-data
+||  USEPython: OFF
+||
+||  TensorRT: /usr/lib/x86_64-linux-gnu
+||  CUDA: /usr/local/cuda
+||  CUDNN: /usr/lib/x86_64-linux-gnu
+==========================================================
+Try to get the current device SM
+Current CUDA SM: 89
+Configuration done!
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found CUDA: /usr/local/cuda (found version "12.8") 
+-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+-- spconv_lib = ../libraries/3DSparseConvolution/libspconv/lib/x86_64_cuda12.8
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/lidar_ai/CUDA-BEVFusion/build
+[  3%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_camera-bevpool.cu.o
+[  7%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_camera-geometry.cu.o
+[ 11%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/common/bevfusion_core_generated_tensor.cu.o
+[ 14%] Building NVCC (Device) object CMakeFiles/custom_layernorm.dir/src/plugins/custom_layernorm_generated_custom_layernorm.cu.o
+[ 22%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_camera-normalization.cu.o
+[ 29%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_camera-vtransform.cu.o
+[ 25%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_camera-backbone.cu.o
+[ 33%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_head-transbbox.cu.o
+[ 37%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_transfusion.cu.o
+[ 40%] Building NVCC (Device) object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion_core_generated_lidar-voxelization.cu.o
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(103): warning #997-D: function "nvinfer1::IPluginV2::getOutputDimensions(int32_t, const nvinfer1::Dims *, int32_t) noexcept" is hidden by "LayerNormPlugin::getOutputDimensions" -- virtual function override intended?
+      virtual DimsExprs getOutputDimensions(
+                        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(117): warning #997-D: function "nvinfer1::IPluginV2::getWorkspaceSize(int32_t) const noexcept" is hidden by "LayerNormPlugin::getWorkspaceSize" -- virtual function override intended?
+      virtual size_t getWorkspaceSize(PluginTensorDesc const* inputs, int32_t nbInputs, PluginTensorDesc const* outputs,
+                     ^
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(122): warning #997-D: function "nvinfer1::IPluginV2::enqueue(int32_t, const void *const *, void *const *, void *, cudaStream_t) noexcept" is hidden by "LayerNormPlugin::enqueue" -- virtual function override intended?
+      virtual int32_t enqueue(PluginTensorDesc const* inputDesc, PluginTensorDesc const* outputDesc,
+                      ^
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(113): warning #997-D: function "nvinfer1::IPluginV2Ext::configurePlugin(const nvinfer1::Dims *, int32_t, const nvinfer1::Dims *, int32_t, const nvinfer1::DataType *, const nvinfer1::DataType *, const bool *, const bool *, nvinfer1::PluginFormat, int32_t) noexcept" is hidden by "LayerNormPlugin::configurePlugin" -- virtual function override intended?
+      virtual void configurePlugin(DynamicPluginTensorDesc const* in, int32_t nbInputs,
+                   ^
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(103): warning #997-D: function "nvinfer1::IPluginV2::getOutputDimensions(int32_t, const nvinfer1::Dims *, int32_t) noexcept" is hidden by "LayerNormPlugin::getOutputDimensions" -- virtual function override intended?
+      virtual DimsExprs getOutputDimensions(
+                        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(117): warning #997-D: function "nvinfer1::IPluginV2::getWorkspaceSize(int32_t) const noexcept" is hidden by "LayerNormPlugin::getWorkspaceSize" -- virtual function override intended?
+      virtual size_t getWorkspaceSize(PluginTensorDesc const* inputs, int32_t nbInputs, PluginTensorDesc const* outputs,
+                     ^
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(122): warning #997-D: function "nvinfer1::IPluginV2::enqueue(int32_t, const void *const *, void *const *, void *, cudaStream_t) noexcept" is hidden by "LayerNormPlugin::enqueue" -- virtual function override intended?
+      virtual int32_t enqueue(PluginTensorDesc const* inputDesc, PluginTensorDesc const* outputDesc,
+                      ^
+
+/opt/lidar_ai/CUDA-BEVFusion/src/plugins/custom_layernorm.cu(113): warning #997-D: function "nvinfer1::IPluginV2Ext::configurePlugin(const nvinfer1::Dims *, int32_t, const nvinfer1::Dims *, int32_t, const nvinfer1::DataType *, const nvinfer1::DataType *, const __nv_bool *, const __nv_bool *, nvinfer1::PluginFormat, int32_t) noexcept" is hidden by "LayerNormPlugin::configurePlugin" -- virtual function override intended?
+      virtual void configurePlugin(DynamicPluginTensorDesc const* in, int32_t nbInputs,
+                   ^
+
+[ 44%] Linking CXX shared library libcustom_layernorm.so
+[ 44%] Built target custom_layernorm
+[ 51%] Building CXX object CMakeFiles/bevfusion_core.dir/src/bevfusion/lidar-scn-onnx-parser.cpp.o
+[ 59%] Building CXX object CMakeFiles/bevfusion_core.dir/src/onnx/onnx-operators-ml.pb.cpp.o
+[ 48%] Building CXX object CMakeFiles/bevfusion_core.dir/src/common/tensorrt.cpp.o
+[ 55%] Building CXX object CMakeFiles/bevfusion_core.dir/src/onnx/onnx-ml.pb.cpp.o
+[ 62%] Building CXX object CMakeFiles/bevfusion_core.dir/src/bevfusion/lidar-scn.cpp.o
+[ 66%] Building CXX object CMakeFiles/bevfusion_core.dir/src/bevfusion/bevfusion.cpp.o
+/opt/lidar_ai/CUDA-BEVFusion/src/bevfusion/lidar-scn-onnx-parser.cpp: In function 'std::vector<int> spconv::get_attribute_as_intarray(const onnx::NodeProto&, const std::string&)':
+/opt/lidar_ai/CUDA-BEVFusion/src/bevfusion/lidar-scn-onnx-parser.cpp:96:26: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+   96 |     for (size_t i = 0; i < ints.size(); ++i)
+      |                        ~~^~~~~~~~~~~~~
+/opt/lidar_ai/CUDA-BEVFusion/src/bevfusion/lidar-scn-onnx-parser.cpp: In function 'std::shared_ptr<spconv::Engine> spconv::load_engine_from_onnx(const std::string&, Precision, bool, bool, bool, unsigned int, void*)':
+/opt/lidar_ai/CUDA-BEVFusion/src/bevfusion/lidar-scn-onnx-parser.cpp:227:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<spconv::ITensor*>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+  227 |     for (int i = 0; i < collect_outputs.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~
+[ 70%] Linking CXX shared library libbevfusion_core.so
+[ 70%] Built target bevfusion_core
+[ 77%] Building NVCC (Device) object CMakeFiles/bevfusion.dir/__/libraries/cuOSD/src/bevfusion_generated_cuosd_kernel.cu.o
+[ 77%] Building NVCC (Device) object CMakeFiles/bevfusion.dir/src/common/bevfusion_generated_visualize.cu.o
+[ 81%] Building CXX object CMakeFiles/bevfusion.dir/opt/lidar_ai/libraries/cuOSD/src/textbackend/backend.cpp.o
+[ 85%] Building CXX object CMakeFiles/bevfusion.dir/src/main.cpp.o
+[ 88%] Building CXX object CMakeFiles/bevfusion.dir/opt/lidar_ai/libraries/cuOSD/src/cuosd.cpp.o
+[ 92%] Building CXX object CMakeFiles/bevfusion.dir/opt/lidar_ai/libraries/cuOSD/src/textbackend/stb.cpp.o
+[ 96%] Building CXX object CMakeFiles/bevfusion.dir/opt/lidar_ai/libraries/cuOSD/src/textbackend/pango-cairo.cpp.o
+[100%] Linking CXX executable bevfusion
+[100%] Built target bevfusion
+-rwxr-xr-x 1 root root 2070352 Dec  4 21:13 bevfusion
+-rwxr-xr-x 1 root root 2302328 Dec  4 21:13 libbevfusion_core.so

@@ -1,0 +1,148 @@
+--- building TensorRT engines for resnet50int8 (int8)
+==========================================================
+||  MODEL: resnet50int8
+||  PRECISION: int8
+||  DATA: example-data
+||  USEPython: OFF
+||
+||  TensorRT: /usr/lib/x86_64-linux-gnu
+||  CUDA: /usr/local/cuda
+||  CUDNN: /usr/lib/x86_64-linux-gnu
+==========================================================
+Try to get the current device SM
+Current CUDA SM: 89
+Configuration done!
+Building the model: model/resnet50int8/build/camera.backbone.plan, this will take several minutes. Wait a moment 🤗🤗🤗~.
+Building the model: model/resnet50int8/build/fuser.plan, this will take several minutes. Wait a moment 🤗🤗🤗~.
+Building the model: model/resnet50int8/build/camera.vtransform.plan, this will take several minutes. Wait a moment 🤗🤗🤗~.
+Building the model: model/resnet50int8/build/head.bbox.plan, this will take several minutes. Wait a moment 🤗🤗🤗~.
+-rw-r--r-- 1 root root 31941452 Dec  4 21:14 model/resnet50int8/build/camera.backbone.plan
+-rw-r--r-- 1 root root   500836 Dec  4 21:15 model/resnet50int8/build/camera.vtransform.plan
+-rw-r--r-- 1 root root  6414396 Dec  4 21:15 model/resnet50int8/build/fuser.plan
+-rw-r--r-- 1 root root  6659244 Dec  4 21:17 model/resnet50int8/build/head.bbox.plan
+--- running inference on the example frame: resnet50int8 (int8)
+==========================================================
+||  MODEL: resnet50int8
+||  PRECISION: int8
+||  DATA: example-data
+||  USEPython: OFF
+||
+||  TensorRT: /usr/lib/x86_64-linux-gnu
+||  CUDA: /usr/local/cuda
+||  CUDNN: /usr/lib/x86_64-linux-gnu
+==========================================================
+Try to get the current device SM
+Current CUDA SM: 89
+Configuration done!
+Create by resnet50int8, int8
+------------------------------------------------------
+Camerea Backbone 🌱 is Static Shape model
+Inputs: 2
+	0.img : {1 x 6 x 3 x 256 x 704} [float16]
+	1.depth : {1 x 6 x 1 x 256 x 704} [float16]
+Outputs: 2
+	0.camera_feature : {6 x 32 x 88 x 80} [float16]
+	1.camera_depth_weights : {6 x 118 x 32 x 88} [float16]
+------------------------------------------------------
+------------------------------------------------------
+Camerea VTransform 🌱 is Static Shape model
+Inputs: 1
+	0.feat_in : {1 x 80 x 360 x 360} [float16]
+Outputs: 1
+	0.feat_out : {1 x 80 x 180 x 180} [float16]
+------------------------------------------------------
+------------------------------------------------------
+Transfusion 🌱 is Static Shape model
+Inputs: 2
+	0.camera : {1 x 80 x 180 x 180} [float16]
+	1.lidar : {1 x 256 x 180 x 180} [float16]
+Outputs: 1
+	0.middle : {1 x 512 x 180 x 180} [float16]
+------------------------------------------------------
+------------------------------------------------------
+BBox 🌱 is Static Shape model
+Inputs: 1
+	0.middle : {1 x 512 x 180 x 180} [float16]
+Outputs: 6
+	0.score : {1 x 10 x 200} [float16]
+	1.rot : {1 x 2 x 200} [float16]
+	2.dim : {1 x 3 x 200} [float16]
+	3.reg : {1 x 2 x 200} [float16]
+	4.height : {1 x 1 x 200} [float16]
+	5.vel : {1 x 2 x 200} [float16]
+------------------------------------------------------
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.72307 ms
+[⏰ [NoSt] ImageNrom]: 	48.48205 ms
+[⏰ Lidar Backbone]: 	87.57011 ms
+[⏰ Camera Depth]: 	20.46566 ms
+[⏰ Camera Backbone]: 	301.34888 ms
+[⏰ Camera Bevpool]: 	23.83974 ms
+[⏰ VTransform]: 	1.58598 ms
+[⏰ Transfusion]: 	4.07450 ms
+[⏰ Head BoundingBox]: 	65.23014 ms
+Total: 504.115 ms
+=============================================
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.61072 ms
+[⏰ [NoSt] ImageNrom]: 	3.72758 ms
+[⏰ Lidar Backbone]: 	5.04525 ms
+[⏰ Camera Depth]: 	0.04192 ms
+[⏰ Camera Backbone]: 	4.41635 ms
+[⏰ Camera Bevpool]: 	0.57037 ms
+[⏰ VTransform]: 	1.03936 ms
+[⏰ Transfusion]: 	2.46989 ms
+[⏰ Head BoundingBox]: 	7.95162 ms
+Total: 21.535 ms
+=============================================
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.47894 ms
+[⏰ [NoSt] ImageNrom]: 	3.66115 ms
+[⏰ Lidar Backbone]: 	5.01965 ms
+[⏰ Camera Depth]: 	0.04477 ms
+[⏰ Camera Backbone]: 	4.38474 ms
+[⏰ Camera Bevpool]: 	0.57037 ms
+[⏰ VTransform]: 	1.03629 ms
+[⏰ Transfusion]: 	2.54157 ms
+[⏰ Head BoundingBox]: 	7.82448 ms
+Total: 21.422 ms
+=============================================
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.46749 ms
+[⏰ [NoSt] ImageNrom]: 	3.50400 ms
+[⏰ Lidar Backbone]: 	5.39443 ms
+[⏰ Camera Depth]: 	0.04198 ms
+[⏰ Camera Backbone]: 	4.41856 ms
+[⏰ Camera Bevpool]: 	0.56627 ms
+[⏰ VTransform]: 	1.04550 ms
+[⏰ Transfusion]: 	2.46682 ms
+[⏰ Head BoundingBox]: 	7.76714 ms
+Total: 21.701 ms
+=============================================
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.47309 ms
+[⏰ [NoSt] ImageNrom]: 	3.45462 ms
+[⏰ Lidar Backbone]: 	5.02579 ms
+[⏰ Camera Depth]: 	0.04608 ms
+[⏰ Camera Backbone]: 	4.39398 ms
+[⏰ Camera Bevpool]: 	0.56013 ms
+[⏰ VTransform]: 	1.04243 ms
+[⏰ Transfusion]: 	2.47802 ms
+[⏰ Head BoundingBox]: 	7.77578 ms
+Total: 21.322 ms
+=============================================
+==================BEVFusion===================
+[⏰ [NoSt] CopyLidar]: 	0.49008 ms
+[⏰ [NoSt] ImageNrom]: 	3.93651 ms
+[⏰ Lidar Backbone]: 	5.15072 ms
+[⏰ Camera Depth]: 	0.04403 ms
+[⏰ Camera Backbone]: 	4.38688 ms
+[⏰ Camera Bevpool]: 	0.57344 ms
+[⏰ VTransform]: 	1.05882 ms
+[⏰ Transfusion]: 	2.49549 ms
+[⏰ Head BoundingBox]: 	7.76090 ms
+Total: 21.470 ms
+=============================================
+Save to build/cuda-bevfusion.jpg
+[Warning]: If you got an inaccurate boundingbox result please turn on the layernormplugin plan. (main.cpp:207)
+peak GPU memory used (MiB): 1699

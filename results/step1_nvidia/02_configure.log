@@ -1,0 +1,7 @@
+25:export TensorRT_Lib=/usr/lib/x86_64-linux-gnu
+26:export TensorRT_Inc=/usr/include/x86_64-linux-gnu
+27:export TensorRT_Bin=/opt/tensorrt/bin
+34:export CUDNN_Lib=/usr/lib/x86_64-linux-gnu
+49:export SPCONV_CUDA_VERSION=12.8
+GPU compute capability passed to the build: sm_89
+NVIDIA's sparse-convolution README lists sm_80, sm_86 and sm_87 as supported.

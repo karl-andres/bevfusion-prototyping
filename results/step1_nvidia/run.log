@@ -1,0 +1,25 @@
+=== [00_env] start 21:12:54Z
+=== [00_env] exit=0 after 1s
+=== [01_models] start 21:12:55Z
+=== [01_models] exit=0 after 1s
+=== [02_configure] start 21:12:56Z
+=== [02_configure] exit=0 after 1s
+=== [03_build] start 21:12:57Z
+=== [03_build] exit=0 after 42s
+=== [10_resnet50int8_int8] start 21:13:39Z
+=== [10_resnet50int8_int8] exit=0 after 258s
+=== [11_resnet50_fp16] start 21:17:57Z
+=== [11_resnet50_fp16] exit=0 after 275s
+=== [12_swint_fp16] start 21:22:32Z
+=== [12_swint_fp16] exit=0 after 320s
+
+stage	exit_code	seconds
+00_env	0	1
+01_models	0	1
+02_configure	0	1
+03_build	0	42
+10_resnet50int8_int8	0	258
+11_resnet50_fp16	0	275
+12_swint_fp16	0	320
+
+Done. Evidence is in results/step1_nvidia/. Commit and push that folder.

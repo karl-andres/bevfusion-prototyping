@@ -1,0 +1,33 @@
+total 967656
+drwxr-xr-x 2 root root      4096 Apr 25  2023 example-data
+drwxr-xr-x 5 root root      4096 Jun 28  2024 model
+-rw-r--r-- 1 root root 979838557 Dec  4 20:33 model.zip
+-rw-r--r-- 1 root root  11024871 Dec  4 20:33 nuScenes-example-data.zip
+98c2caa5536ab7193c419d2359dadf471de1cde1ea24274273ea1133e083746f  model.zip
+a3da736adb9a1a4ee9e8bb733a5f5ab41e5be9e7d9e893d24391cc2cdd9dbf6e  nuScenes-example-data.zip
+example-data:
+0-FRONT.jpg
+1-FRONT_RIGHT.jpg
+2-FRONT_LEFT.jpg
+3-BACK.jpg
+4-BACK_LEFT.jpg
+5-BACK_RIGHT.jpg
+camera2ego.tensor
+camera2lidar.tensor
+camera_intrinsics.tensor
+example-data.pth
+gt_bboxes_3d.tensor
+gt_labels_3d.tensor
+images.tensor
+img_aug_matrix.tensor
+lidar2camera.tensor
+lidar2ego.tensor
+lidar2image.tensor
+lidar_aug_matrix.tensor
+points.tensor
+token.txt
+
+model:
+resnet50
+resnet50int8
+swint

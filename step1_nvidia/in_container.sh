@@ -52,6 +52,7 @@ env_info() {
   protoc --version
   echo "Lidar_AI_Solution commit: $(cat /opt/lidar_ai/COMMIT)"
   ls /opt/lidar_ai/libraries/3DSparseConvolution/libspconv/lib
+  file -L /opt/lidar_ai/libraries/3DSparseConvolution/libspconv/lib/x86_64_*/*.so*
 }
 
 fetch() {

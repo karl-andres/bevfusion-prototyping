@@ -1,0 +1,299 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for nvcr.io/nvidia/tensorrt:25.03-py3
+#2 DONE 0.8s
+
+#3 [1/6] FROM nvcr.io/nvidia/tensorrt:25.03-py3@sha256:97479e12b6962d351ea001b1b20ee75f3158e60a54b4830c3a26b35af31544ec
+#3 resolve nvcr.io/nvidia/tensorrt:25.03-py3@sha256:97479e12b6962d351ea001b1b20ee75f3158e60a54b4830c3a26b35af31544ec 0.0s done
+#3 CACHED
+
+#4 [2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends       git git-lfs wget unzip ca-certificates build-essential cmake       libprotobuf-dev protobuf-compiler file &&     rm -rf /var/lib/apt/lists/*
+#4 0.663 Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#4 0.707 Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#4 1.149 Get:3 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1556 kB]
+#4 1.353 Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#4 1.511 Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#4 1.678 Get:6 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#4 1.702 Get:7 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1594 kB]
+#4 1.726 Get:8 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#4 2.301 Get:9 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+#4 2.317 Get:10 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2369 kB]
+#4 2.388 Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#4 4.174 Get:12 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#4 11.19 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [74.6 kB]
+#4 11.21 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1866 kB]
+#4 11.70 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2200 kB]
+#4 12.49 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2480 kB]
+#4 13.05 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#4 13.05 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#4 13.05 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#4 13.18 Fetched 34.5 MB in 13s (2684 kB/s)
+#4 13.18 Reading package lists...
+#4 14.02 Reading package lists...
+#4 14.83 Building dependency tree...
+#4 15.00 Reading state information...
+#4 15.18 unzip is already the newest version (6.0-28ubuntu4.1).
+#4 15.18 build-essential is already the newest version (12.10ubuntu1).
+#4 15.18 The following packages were automatically installed and are no longer required:
+#4 15.18   python3-pkg-resources python3-setuptools python3-wheel
+#4 15.18 Use 'apt autoremove' to remove them.
+#4 15.18 The following additional packages will be installed:
+#4 15.18   cmake-data git-man libarchive13t64 libicu74 libjsoncpp25 libmagic-mgc
+#4 15.18   libmagic1t64 libprotobuf-lite32t64 libprotobuf32t64 libprotoc32t64 librhash0
+#4 15.18   libuv1t64 libxml2
+#4 15.18 Suggested packages:
+#4 15.18   cmake-doc cmake-format elpa-cmake-mode ninja-build gettext-base
+#4 15.18   git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb
+#4 15.18   git-cvs git-mediawiki git-svn lrzip protobuf-mode-el
+#4 15.23 The following NEW packages will be installed:
+#4 15.23   cmake cmake-data file git-lfs libarchive13t64 libicu74 libjsoncpp25
+#4 15.23   libmagic-mgc libmagic1t64 libprotobuf-dev libprotobuf-lite32t64
+#4 15.23   libprotobuf32t64 libprotoc32t64 librhash0 libuv1t64 libxml2
+#4 15.23   protobuf-compiler
+#4 15.23 The following packages will be upgraded:
+#4 15.23   ca-certificates git git-man wget
+#4 15.53 4 upgraded, 17 newly installed, 0 to remove and 153 not upgraded.
+#4 15.53 Need to get 38.5 MB of archives.
+#4 15.53 After this operation, 128 MB of additional disk space will be used.
+#4 15.53 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+#4 16.05 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libicu74 amd64 74.2-1ubuntu3.2 [10.9 MB]
+#4 19.34 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libxml2 amd64 2.9.14+dfsg-1.3ubuntu3.10 [764 kB]
+#4 20.00 Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 libmagic-mgc amd64 1:5.45-3build1 [307 kB]
+#4 20.02 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 libmagic1t64 amd64 1:5.45-3build1 [87.2 kB]
+#4 20.03 Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 file amd64 1:5.45-3build1 [22.0 kB]
+#4 20.03 Get:7 http://archive.ubuntu.com/ubuntu noble/main amd64 libuv1t64 amd64 1.48.0-1.1build1 [97.3 kB]
+#4 20.03 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 wget amd64 1.21.4-1ubuntu4.5 [334 kB]
+#4 20.04 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libarchive13t64 amd64 3.7.2-2ubuntu0.9 [383 kB]
+#4 20.05 Get:10 http://archive.ubuntu.com/ubuntu noble/main amd64 libjsoncpp25 amd64 1.9.5-6build1 [82.8 kB]
+#4 20.05 Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 librhash0 amd64 1.4.3-3build1 [129 kB]
+#4 20.05 Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 cmake-data all 3.28.3-1build7 [2155 kB]
+#4 20.25 Get:13 http://archive.ubuntu.com/ubuntu noble/main amd64 cmake amd64 3.28.3-1build7 [11.2 MB]
+#4 23.22 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 git-man all 1:2.43.0-1ubuntu7.5 [1101 kB]
+#4 23.79 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 git amd64 1:2.43.0-1ubuntu7.5 [3687 kB]
+#4 25.51 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 git-lfs amd64 3.4.1-1ubuntu0.4 [3908 kB]
+#4 26.53 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libprotobuf-lite32t64 amd64 3.21.12-8.2ubuntu0.4 [239 kB]
+#4 26.59 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libprotobuf32t64 amd64 3.21.12-8.2ubuntu0.4 [923 kB]
+#4 26.83 Get:19 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libprotoc32t64 amd64 3.21.12-8.2ubuntu0.4 [683 kB]
+#4 27.21 Get:20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libprotobuf-dev amd64 3.21.12-8.2ubuntu0.4 [1413 kB]
+#4 27.56 Get:21 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 protobuf-compiler amd64 3.21.12-8.2ubuntu0.4 [29.0 kB]
+#4 28.56 Preconfiguring packages ...
+#4 29.17 Fetched 38.5 MB in 12s (3128 kB/s)
+#4 29.20 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 22789 files and directories currently installed.)
+#4 29.29 Preparing to unpack .../00-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+#4 29.29 Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20240203) ...
+#4 29.47 Selecting previously unselected package libicu74:amd64.
+#4 29.47 Preparing to unpack .../01-libicu74_74.2-1ubuntu3.2_amd64.deb ...
+#4 29.48 Unpacking libicu74:amd64 (74.2-1ubuntu3.2) ...
+#4 29.65 Selecting previously unselected package libxml2:amd64.
+#4 29.65 Preparing to unpack .../02-libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb ...
+#4 29.65 Unpacking libxml2:amd64 (2.9.14+dfsg-1.3ubuntu3.10) ...
+#4 29.68 Selecting previously unselected package libmagic-mgc.
+#4 29.68 Preparing to unpack .../03-libmagic-mgc_1%3a5.45-3build1_amd64.deb ...
+#4 29.68 Unpacking libmagic-mgc (1:5.45-3build1) ...
+#4 29.73 Selecting previously unselected package libmagic1t64:amd64.
+#4 29.73 Preparing to unpack .../04-libmagic1t64_1%3a5.45-3build1_amd64.deb ...
+#4 29.73 Unpacking libmagic1t64:amd64 (1:5.45-3build1) ...
+#4 29.75 Selecting previously unselected package file.
+#4 29.75 Preparing to unpack .../05-file_1%3a5.45-3build1_amd64.deb ...
+#4 29.75 Unpacking file (1:5.45-3build1) ...
+#4 29.77 Selecting previously unselected package libuv1t64:amd64.
+#4 29.78 Preparing to unpack .../06-libuv1t64_1.48.0-1.1build1_amd64.deb ...
+#4 29.78 Unpacking libuv1t64:amd64 (1.48.0-1.1build1) ...
+#4 29.80 Preparing to unpack .../07-wget_1.21.4-1ubuntu4.5_amd64.deb ...
+#4 29.80 Unpacking wget (1.21.4-1ubuntu4.5) over (1.21.4-1ubuntu4.1) ...
+#4 29.84 Selecting previously unselected package libarchive13t64:amd64.
+#4 29.84 Preparing to unpack .../08-libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb ...
+#4 29.84 Unpacking libarchive13t64:amd64 (3.7.2-2ubuntu0.9) ...
+#4 29.86 Selecting previously unselected package libjsoncpp25:amd64.
+#4 29.87 Preparing to unpack .../09-libjsoncpp25_1.9.5-6build1_amd64.deb ...
+#4 29.87 Unpacking libjsoncpp25:amd64 (1.9.5-6build1) ...
+#4 29.89 Selecting previously unselected package librhash0:amd64.
+#4 29.89 Preparing to unpack .../10-librhash0_1.4.3-3build1_amd64.deb ...
+#4 29.89 Unpacking librhash0:amd64 (1.4.3-3build1) ...
+#4 29.91 Selecting previously unselected package cmake-data.
+#4 29.91 Preparing to unpack .../11-cmake-data_3.28.3-1build7_all.deb ...
+#4 29.94 Unpacking cmake-data (3.28.3-1build7) ...
+#4 30.31 Selecting previously unselected package cmake.
+#4 30.31 Preparing to unpack .../12-cmake_3.28.3-1build7_amd64.deb ...
+#4 30.31 Unpacking cmake (3.28.3-1build7) ...
+#4 30.51 Preparing to unpack .../13-git-man_1%3a2.43.0-1ubuntu7.5_all.deb ...
+#4 30.52 Unpacking git-man (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.2) ...
+#4 30.58 Preparing to unpack .../14-git_1%3a2.43.0-1ubuntu7.5_amd64.deb ...
+#4 30.64 Unpacking git (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.2) ...
+#4 31.03 Selecting previously unselected package git-lfs.
+#4 31.04 Preparing to unpack .../15-git-lfs_3.4.1-1ubuntu0.4_amd64.deb ...
+#4 31.04 Unpacking git-lfs (3.4.1-1ubuntu0.4) ...
+#4 31.12 Selecting previously unselected package libprotobuf-lite32t64:amd64.
+#4 31.12 Preparing to unpack .../16-libprotobuf-lite32t64_3.21.12-8.2ubuntu0.4_amd64.deb ...
+#4 31.12 Unpacking libprotobuf-lite32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.15 Selecting previously unselected package libprotobuf32t64:amd64.
+#4 31.15 Preparing to unpack .../17-libprotobuf32t64_3.21.12-8.2ubuntu0.4_amd64.deb ...
+#4 31.16 Unpacking libprotobuf32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.19 Selecting previously unselected package libprotoc32t64:amd64.
+#4 31.19 Preparing to unpack .../18-libprotoc32t64_3.21.12-8.2ubuntu0.4_amd64.deb ...
+#4 31.19 Unpacking libprotoc32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.22 Selecting previously unselected package libprotobuf-dev:amd64.
+#4 31.22 Preparing to unpack .../19-libprotobuf-dev_3.21.12-8.2ubuntu0.4_amd64.deb ...
+#4 31.23 Unpacking libprotobuf-dev:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.30 Selecting previously unselected package protobuf-compiler.
+#4 31.30 Preparing to unpack .../20-protobuf-compiler_3.21.12-8.2ubuntu0.4_amd64.deb ...
+#4 31.30 Unpacking protobuf-compiler (3.21.12-8.2ubuntu0.4) ...
+#4 31.33 Setting up libprotobuf-lite32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.34 Setting up libprotobuf32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.35 Setting up wget (1.21.4-1ubuntu4.5) ...
+#4 31.35 Setting up libmagic-mgc (1:5.45-3build1) ...
+#4 31.36 Setting up libuv1t64:amd64 (1.48.0-1.1build1) ...
+#4 31.37 Setting up libmagic1t64:amd64 (1:5.45-3build1) ...
+#4 31.38 Setting up file (1:5.45-3build1) ...
+#4 31.38 Setting up libprotobuf-dev:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 31.39 Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+#4 33.01 Updating certificates in /etc/ssl/certs...
+#4 33.78 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#4 33.78 17 added, 51 removed; done.
+#4 33.78 Running hooks in /etc/ca-certificates/update.d...
+#4 33.78 done.
+#4 33.80 Setting up libjsoncpp25:amd64 (1.9.5-6build1) ...
+#4 33.81 Setting up libicu74:amd64 (74.2-1ubuntu3.2) ...
+#4 33.81 Setting up librhash0:amd64 (1.4.3-3build1) ...
+#4 33.82 Setting up git-man (1:2.43.0-1ubuntu7.5) ...
+#4 33.82 Setting up cmake-data (3.28.3-1build7) ...
+#4 33.85 Setting up libprotoc32t64:amd64 (3.21.12-8.2ubuntu0.4) ...
+#4 33.86 Setting up libxml2:amd64 (2.9.14+dfsg-1.3ubuntu3.10) ...
+#4 33.86 Setting up protobuf-compiler (3.21.12-8.2ubuntu0.4) ...
+#4 33.87 Setting up git (1:2.43.0-1ubuntu7.5) ...
+#4 33.90 Setting up git-lfs (3.4.1-1ubuntu0.4) ...
+#4 33.93 Setting up libarchive13t64:amd64 (3.7.2-2ubuntu0.9) ...
+#4 33.94 Setting up cmake (3.28.3-1build7) ...
+#4 33.94 Processing triggers for libc-bin (2.39-0ubuntu8.4) ...
+#4 DONE 34.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 7.55kB done
+#6 DONE 0.0s
+
+#7 [3/6] RUN git lfs install --skip-smudge &&     git clone https://github.com/NVIDIA-AI-IOT/Lidar_AI_Solution.git /opt/lidar_ai &&     cd /opt/lidar_ai && git checkout "7c1623f234d5a9794fd862c9456f68f87ae7b900" &&     git lfs pull --include "libraries/3DSparseConvolution/libspconv/lib/x86_64_*/*" &&     git submodule update --init --depth 1 dependencies/stb dependencies/dlpack dependencies/pybind11 &&     for so in libraries/3DSparseConvolution/libspconv/lib/x86_64_*/*.so*; do       file -L "$so" | grep -q ELF || { echo "Not an ELF library (LFS pointer?): $so"; head -c 200 "$so"; exit 1; };     done &&     echo "7c1623f234d5a9794fd862c9456f68f87ae7b900" > COMMIT
+#7 0.315 Git LFS initialized.
+#7 0.317 Cloning into '/opt/lidar_ai'...
+#7 51.26 Updating files:  65% (207/316)
+Updating files:  66% (209/316)
+Updating files:  67% (212/316)
+Updating files:  68% (215/316)
+Updating files:  69% (219/316)
+Updating files:  70% (222/316)
+Updating files:  71% (225/316)
+Updating files:  72% (228/316)
+Updating files:  73% (231/316)
+Updating files:  74% (234/316)
+Updating files:  75% (237/316)
+Updating files:  76% (241/316)
+Updating files:  77% (244/316)
+Updating files:  78% (247/316)
+Updating files:  79% (250/316)
+Updating files:  80% (253/316)
+Updating files:  81% (256/316)
+Updating files:  82% (260/316)
+Updating files:  83% (263/316)
+Updating files:  84% (266/316)
+Updating files:  85% (269/316)
+Updating files:  86% (272/316)
+Updating files:  87% (275/316)
+Updating files:  88% (279/316)
+Updating files:  89% (282/316)
+Updating files:  90% (285/316)
+Updating files:  91% (288/316)
+Updating files:  92% (291/316)
+Updating files:  93% (294/316)
+Updating files:  94% (298/316)
+Updating files:  95% (301/316)
+Updating files:  96% (304/316)
+Updating files:  97% (307/316)
+Updating files:  98% (310/316)
+Updating files:  99% (313/316)
+Updating files: 100% (316/316)
+Updating files: 100% (316/316), done.
+#7 52.61 Note: switching to '7c1623f234d5a9794fd862c9456f68f87ae7b900'.
+#7 52.61 
+#7 52.61 You are in 'detached HEAD' state. You can look around, make experimental
+#7 52.61 changes and commit them, and you can discard any commits you make in this
+#7 52.61 state without impacting any branches by switching back to a branch.
+#7 52.61 
+#7 52.61 If you want to create a new branch to retain commits you create, you may
+#7 52.61 do so (now or later) by using -c with the switch command. Example:
+#7 52.61 
+#7 52.61   git switch -c <new-branch-name>
+#7 52.61 
+#7 52.61 Or undo this operation with:
+#7 52.61 
+#7 52.61   git switch -
+#7 52.61 
+#7 52.61 Turn off this advice by setting config variable advice.detachedHead to false
+#7 52.61 
+#7 52.61 HEAD is now at 7c1623f Merge pull request #371 from nv-support/codex/tensor-load-validation
+#7 88.47 Submodule 'dependencies/dlpack' (https://github.com/dmlc/dlpack) registered for path 'dependencies/dlpack'
+#7 88.47 Submodule 'dependencies/pybind11' (https://github.com/pybind/pybind11.git) registered for path 'dependencies/pybind11'
+#7 88.47 Submodule 'dependencies/stb' (https://github.com/nothings/stb.git) registered for path 'dependencies/stb'
+#7 88.47 Cloning into '/opt/lidar_ai/dependencies/dlpack'...
+#7 89.41 Cloning into '/opt/lidar_ai/dependencies/pybind11'...
+#7 90.49 Cloning into '/opt/lidar_ai/dependencies/stb'...
+#7 93.07 From https://github.com/dmlc/dlpack
+#7 93.07  * branch            bbd2f4d32427e548797929af08cfe2a9cbb3cf12 -> FETCH_HEAD
+#7 93.08 Submodule path 'dependencies/dlpack': checked out 'bbd2f4d32427e548797929af08cfe2a9cbb3cf12'
+#7 94.11 From https://github.com/pybind/pybind11
+#7 94.11  * branch            d72ffb448c58b4ffb08b5ad629bc788646e2d59e -> FETCH_HEAD
+#7 94.15 Submodule path 'dependencies/pybind11': checked out 'd72ffb448c58b4ffb08b5ad629bc788646e2d59e'
+#7 95.22 From https://github.com/nothings/stb
+#7 95.22  * branch            5736b15f7ea0ffb08dd38af21067c314d6a3aae9 -> FETCH_HEAD
+#7 95.26 Submodule path 'dependencies/stb': checked out '5736b15f7ea0ffb08dd38af21067c314d6a3aae9'
+#7 DONE 95.3s
+
+#8 [4/6] WORKDIR /opt/lidar_ai/CUDA-BEVFusion
+#8 DONE 0.1s
+
+#9 [5/6] COPY in_container.sh /step/
+#9 DONE 0.0s
+
+#10 [6/6] RUN sed -i 's/\r$//' /step/*
+#10 DONE 0.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 23.7s done
+#11 exporting manifest sha256:d43f9796ad22e3385622477287bd56d6fe06e8ed823c1f1c82426e5833ac7f1e done
+#11 exporting config sha256:d4f18732b3a99d261e2ca87b46a9edadf07f4538930b66255450d97b92e1bdd1 done
+#11 exporting attestation manifest sha256:9630bdeda074422a2cb0893a45a5d8efb488c0444d2493ce9a12766b11a01749 0.0s done
+#11 exporting manifest list sha256:4f3f93b4554e30466076ecbfe60b79ed399397afd40881135cf23148daa9d187 0.0s done
+#11 naming to docker.io/library/bevfusion-nvidia:step1 done
+#11 unpacking to docker.io/library/bevfusion-nvidia:step1
+#11 unpacking to docker.io/library/bevfusion-nvidia:step1 4.8s done
+#11 DONE 28.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/d4fgayujm80he5lx6yfohaklx

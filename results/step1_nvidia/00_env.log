@@ -1,0 +1,43 @@
+Fri Dec  4 21:12:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.62        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0 Off |                  N/A |
+| N/A   47C    P0             14W /  105W |       0MiB /   8188MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 610.62, 8.9
+container cpu cores: 20
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           3           0           3           6
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+TensorRT: 10.9.0.34 | CUDA: 12.8.1.012
+trtexec: /opt/tensorrt/bin/trtexec
+NvInfer.h: /usr/include/x86_64-linux-gnu/NvInfer.h
+libnvinfer: /usr/lib/x86_64-linux-gnu/libnvinfer.so
+cmake version 3.24.0
+libprotoc 3.21.12
+Lidar_AI_Solution commit: 7c1623f234d5a9794fd862c9456f68f87ae7b900
+aarch64_cuda11.4
+aarch64_cuda12.8
+aarch64_cuda13.0
+x86_64_cuda11.4
+x86_64_cuda12.8
+x86_64_cuda13.0
+/opt/lidar_ai/libraries/3DSparseConvolution/libspconv/lib/x86_64_cuda11.4/libspconv.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=2732240ccb429dc42cf4dcfe30a22a789bc9945a, stripped
+/opt/lidar_ai/libraries/3DSparseConvolution/libspconv/lib/x86_64_cuda12.8/libspconv.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=de89eade4cdfb199453ced38e9bc2b305a09a181, stripped
+/opt/lidar_ai/libraries/3DSparseConvolution/libspconv/lib/x86_64_cuda13.0/libspconv.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=bf2cf5cb54362bf955e46f37825a0be06d4ba620, stripped

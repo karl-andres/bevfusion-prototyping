@@ -1,0 +1,8 @@
+stage	exit_code	seconds
+00_env	0	1
+01_models	0	1
+02_configure	0	1
+03_build	0	42
+10_resnet50int8_int8	0	258
+11_resnet50_fp16	0	275
+12_swint_fp16	0	320
