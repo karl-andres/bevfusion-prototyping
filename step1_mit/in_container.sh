@@ -97,10 +97,12 @@ get_checkpoints() {
   fetch lidar-only-det.pth "https://www.dropbox.com/scl/fi/b1zvgrg9ucmv0wtx6pari/lidar-only-det.pth?rlkey=fw73bmdh57jxtudw6osloywah&dl=1"
   ls -l
   sha256sum bevfusion-det.pth bevfusion-seg.pth lidar-only-det.pth
-  # Hashes of the files as downloaded on 2026-12-03. A mismatch means the upstream file changed.
+  # Hashes of the files as downloaded on 2026-12-03, not hashes published by MIT.
+  # A mismatch means the upstream file changed since then.
   sha256sum -c - <<'SUMS'
 ee0a389213922343508db40dff0ec04767b36d8f512da34b093939c37aaf2122  bevfusion-det.pth
 4c049b596c23f81227ae139cac09914cc3a45474f4861134817233236d37c9ac  bevfusion-seg.pth
+7f3f1f83754752ea2091543d010a87109d724dc48512a6258c31ef6545619a0e  lidar-only-det.pth
 SUMS
 }
 
