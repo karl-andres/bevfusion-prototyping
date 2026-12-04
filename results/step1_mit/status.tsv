@@ -1,9 +1,9 @@
 stage	exit_code	seconds
-00_env	0	41
-01_checkpoints	0	3
+00_env	0	27
+01_checkpoints	0	2
 02_data	0	1
-03_infos	0	1
-10_det_fusion	0	147
-11_seg_fusion	0	91
-12_det_lidar	0	68
-20_viz	1	183
+03_infos	0	0
+10_det_fusion	0	87
+11_seg_fusion	0	78
+12_det_lidar	0	61
+20_viz	0	271

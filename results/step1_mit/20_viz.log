@@ -1,13 +1,13 @@
 /usr/local/lib/python3.8/dist-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
   return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
-2026-12-04 02:12:48,790 - mmdet - INFO - load checkpoint from http path: https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth
+2026-12-04 02:23:37,921 - mmdet - INFO - load checkpoint from http path: https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth
 load checkpoint from local path: /data/pretrained/bevfusion-det.pth
 /opt/bevfusion/mmdet3d/models/heads/bbox/transfusion.py:273: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
   top_proposals_class = top_proposals // heatmap.shape[-1]
 /opt/bevfusion/mmdet3d/core/bbox/coders/transfusion_bbox_coder.py:96: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
   self.post_center_range = torch.tensor(
 
-2026-12-04 02:14:50,963 - mmdet - INFO - load checkpoint from http path: https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth
+2026-12-04 02:25:54,266 - mmdet - INFO - load checkpoint from http path: https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth
 load checkpoint from local path: /data/pretrained/bevfusion-seg.pth
 /usr/local/lib/python3.8/dist-packages/nuscenes/map_expansion/map_api.py:1823: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
   exteriors = [int_coords(poly.exterior.coords) for poly in polygons]
@@ -17,43 +17,7 @@ load checkpoint from local path: /data/pretrained/bevfusion-seg.pth
   interiors = [int_coords(pi.coords) for poly in polygons for pi in poly.interiors]
 /usr/local/lib/python3.8/dist-packages/nuscenes/map_expansion/map_api.py:1824: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
   interiors = [int_coords(pi.coords) for poly in polygons for pi in poly.interiors]
+/usr/local/lib/python3.8/dist-packages/nuscenes/map_expansion/map_api.py:1838: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  for line in lines:
 
-Traceback (most recent call last):
-  File "tools/visualize.py", line 166, in <module>
-    main()
-  File "tools/visualize.py", line 88, in main
-    outputs = model(**data)
-  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
-    return forward_call(*input, **kwargs)
-  File "/usr/local/lib/python3.8/dist-packages/torch/nn/parallel/distributed.py", line 886, in forward
-    output = self.module(*inputs[0], **kwargs[0])
-  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
-    return forward_call(*input, **kwargs)
-  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
-    return old_func(*args, **kwargs)
-  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 253, in forward
-    outputs = self.forward_single(
-  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
-    return old_func(*args, **kwargs)
-  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 301, in forward_single
-    feature = self.extract_camera_features(
-  File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 133, in extract_camera_features
-    x = self.encoders["camera"]["vtransform"](
-  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
-    return forward_call(*input, **kwargs)
-  File "/opt/bevfusion/mmdet3d/models/vtransforms/lss.py", line 76, in forward
-    x = super().forward(*args, **kwargs)
-  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
-    return old_func(*args, **kwargs)
-TypeError: forward() takes 12 positional arguments but 13 were given
---------------------------------------------------------------------------
-Primary job  terminated normally, but 1 process returned
-a non-zero exit code. Per user-direction, the job has been aborted.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-mpirun detected that one or more processes exited with non-zero status, thus causing
-the job to be terminated. The first process to do so was:
-
-  Process name: [[2913,1],0]
-  Exit code:    1
---------------------------------------------------------------------------
+kept 20 images under /out/viz
