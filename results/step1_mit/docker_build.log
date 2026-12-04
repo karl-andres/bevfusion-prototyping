@@ -11,7 +11,7 @@
 #3 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/nvidia/cuda:11.3.1-cudnn8-devel-ubuntu20.04
-#2 DONE 0.7s
+#2 DONE 0.8s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -21,64 +21,66 @@
 #5 resolve docker.io/nvidia/cuda:11.3.1-cudnn8-devel-ubuntu20.04@sha256:bf709b30743d7db557f22a6e10414660f4a4e3cd6ab91b2f9534556c728e5cf7 0.0s done
 #5 DONE 0.0s
 
-#6 [ 8/15] WORKDIR /opt/bevfusion
-#6 CACHED
+#6 [internal] load build context
+#6 transferring context: 7.75kB done
+#6 DONE 0.0s
 
-#7 [ 3/15] RUN python -m pip install -U "pip<25.1" "setuptools==59.5.0" wheel
+#7 [ 2/15] RUN rm -f /etc/apt/sources.list.d/cuda*.list /etc/apt/sources.list.d/nvidia-ml*.list &&     apt-get update &&     apt-get install -y --no-install-recommends       python3.8 python3.8-dev python3-pip       git wget curl unzip ca-certificates build-essential ninja-build       libgl1-mesa-glx libglib2.0-0 libsm6 libxext6 libxrender1       openmpi-bin libopenmpi-dev &&     ln -sf /usr/bin/python3.8 /usr/local/bin/python &&     rm -rf /var/lib/apt/lists/*
 #7 CACHED
 
-#8 [ 5/15] RUN pip install mmcv-full==1.4.0       -f https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html
+#8 [ 3/15] RUN python -m pip install -U "pip<25.1" "setuptools==59.5.0" wheel
 #8 CACHED
 
-#9 [ 9/15] RUN sed -i 's/height_expand=True,/height_expand=False,/; s/add_depth_features=True,/add_depth_features=False,/'       mmdet3d/models/vtransforms/base.py &&     test "$(grep -cE '^\s+(height_expand|add_depth_features)=False,' mmdet3d/models/vtransforms/base.py)" = 2
+#9 [ 4/15] RUN pip install torch==1.10.1+cu113 torchvision==0.11.2+cu113       -f https://download.pytorch.org/whl/cu113/torch_stable.html
 #9 CACHED
 
-#10 [ 6/15] RUN pip install numpy==1.23.5 mmdet==2.20.0 Pillow==8.4.0 numba==0.48.0       mpi4py==3.0.3 yapf==0.40.1 tqdm torchpack nuscenes-devkit
+#10 [ 5/15] RUN pip install mmcv-full==1.4.0       -f https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html
 #10 CACHED
 
-#11 [ 4/15] RUN pip install torch==1.10.1+cu113 torchvision==0.11.2+cu113       -f https://download.pytorch.org/whl/cu113/torch_stable.html
+#11 [ 9/15] RUN sed -i 's/height_expand=True,/height_expand=False,/; s/add_depth_features=True,/add_depth_features=False,/'       mmdet3d/models/vtransforms/base.py &&     test "$(grep -cE '^\s+(height_expand|add_depth_features)=False,' mmdet3d/models/vtransforms/base.py)" = 2
 #11 CACHED
 
 #12 [ 7/15] RUN git clone https://github.com/mit-han-lab/bevfusion.git /opt/bevfusion &&     cd /opt/bevfusion && git checkout "326653dc06e0938edf1aae7d01efcd158ba83de5" &&     echo "326653dc06e0938edf1aae7d01efcd158ba83de5" > COMMIT
 #12 CACHED
 
-#13 [10/15] RUN python setup.py develop
+#13 [ 6/15] RUN pip install numpy==1.23.5 mmdet==2.20.0 Pillow==8.4.0 numba==0.48.0       mpi4py==3.0.3 yapf==0.40.1 tqdm torchpack nuscenes-devkit
 #13 CACHED
 
-#14 [ 2/15] RUN rm -f /etc/apt/sources.list.d/cuda*.list /etc/apt/sources.list.d/nvidia-ml*.list &&     apt-get update &&     apt-get install -y --no-install-recommends       python3.8 python3.8-dev python3-pip       git wget curl unzip ca-certificates build-essential ninja-build       libgl1-mesa-glx libglib2.0-0 libsm6 libxext6 libxrender1       openmpi-bin libopenmpi-dev &&     ln -sf /usr/bin/python3.8 /usr/local/bin/python &&     rm -rf /var/lib/apt/lists/*
+#14 [ 8/15] WORKDIR /opt/bevfusion
 #14 CACHED
 
-#15 [11/15] RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imports ok')"
+#15 [10/15] RUN python setup.py develop
 #15 CACHED
 
-#16 [internal] load build context
-#16 transferring context: 2.79kB done
-#16 DONE 0.0s
+#16 [11/15] RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imports ok')"
+#16 CACHED
 
 #17 [12/15] COPY patch_bevfusion.py /tmp/patch_bevfusion.py
 #17 DONE 0.0s
 
 #18 [13/15] RUN python /tmp/patch_bevfusion.py /opt/bevfusion
-#18 0.319 patched: mmdet3d/ops/__init__.py
-#18 0.319 patched: mmdet3d/models/backbones/__init__.py
-#18 0.319 patched: tools/visualize.py
-#18 DONE 0.3s
+#18 0.508 patched: mmdet3d/ops/__init__.py
+#18 0.508 patched: mmdet3d/models/backbones/__init__.py
+#18 0.508 patched: tools/visualize.py
+#18 0.508 patched: mmdet3d/datasets/nuscenes_dataset.py
+#18 0.508 patched: mmdet3d/models/vtransforms/depth_lss.py
+#18 0.508 patched: mmdet3d/models/vtransforms/lss.py
+#18 DONE 0.5s
 
 #19 [14/15] COPY *.sh *.py /step/
 #19 DONE 0.0s
 
 #20 [15/15] RUN sed -i 's/\r$//' /step/*
-#20 DONE 0.3s
+#20 DONE 0.4s
 
 #21 exporting to image
-#21 exporting layers
-#21 exporting layers 0.2s done
-#21 exporting manifest sha256:fecf5bfa87882ab7bac01812d524edd7a648b3a4adbde249c74b4be6482decea done
-#21 exporting config sha256:a28d1867aa797e3bc3fba2cf9dd63f70be34eb243464214625773b52bf5fb730 done
-#21 exporting attestation manifest sha256:9a9e56a6837689d0e9603d950a82302aae89d5601c40bf851d6b02ce51e90e74 done
-#21 exporting manifest list sha256:414a0b61a3c60537c995538529328c2409d748bbfab509b0a701b2bb644723b9 done
+#21 exporting layers 0.1s done
+#21 exporting manifest sha256:3c85e8817af3bae05477dd04ae71ccf1322a4a6ddce4c5a8f7660fccaf522ad2 0.0s done
+#21 exporting config sha256:024806f0920fd54d772c3763eadde2749f7de72c63a0cdb649487a164409b197 done
+#21 exporting attestation manifest sha256:b4d39504fed3f91f0e7b16ca5891db43ab592db2a99092e775f1d5df34dce48e done
+#21 exporting manifest list sha256:203d468f1911177a36993150ab415fbaf4432d7db6a60a51811819cecccad0bb done
 #21 naming to docker.io/library/bevfusion-mit:step1 done
-#21 unpacking to docker.io/library/bevfusion-mit:step1 0.0s done
+#21 unpacking to docker.io/library/bevfusion-mit:step1 0.1s done
 #21 DONE 0.3s
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/s6u9o1oqc1funa24erla9zxbh
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m74qgdsaksrqxrii92lfwbbgn

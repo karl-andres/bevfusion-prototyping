@@ -1,49 +1,23 @@
-=== [00_env] start 01:33:45Z
-=== [00_env] exit=0 after 28s
-=== [01_checkpoints] start 01:34:13Z
+=== [00_env] start 02:06:47Z
+=== [00_env] exit=0 after 41s
+=== [01_checkpoints] start 02:07:28Z
 === [01_checkpoints] exit=0 after 3s
-=== [02_data] start 01:34:16Z
+=== [02_data] start 02:07:31Z
 === [02_data] exit=0 after 1s
-=== [03_infos] start 01:34:17Z
-=== [03_infos] exit=0 after 0s
-=== [10_det_fusion] start 01:34:17Z
-=== [10_det_fusion] exit=0 after 94s
-=== [11_seg_fusion] start 01:35:51Z
-=== [11_seg_fusion] exit=1 after 55s
-AttributeError: Caught AttributeError in DataLoader worker process 0.
-Original Traceback (most recent call last):
-  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/worker.py", line 287, in _worker_loop
-    data = fetcher.fetch(index)
-  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/fetch.py", line 49, in fetch
-    data = [self.dataset[idx] for idx in possibly_batched_index]
-  File "/usr/local/lib/python3.8/dist-packages/torch/utils/data/_utils/fetch.py", line 49, in <listcomp>
-    data = [self.dataset[idx] for idx in possibly_batched_index]
-  File "/opt/bevfusion/mmdet3d/datasets/custom_3d.py", line 291, in __getitem__
-    return self.prepare_test_data(idx)
-  File "/opt/bevfusion/mmdet3d/datasets/custom_3d.py", line 182, in prepare_test_data
-    example = self.pipeline(input_dict)
-  File "/usr/local/lib/python3.8/dist-packages/mmdet/datasets/pipelines/compose.py", line 41, in __call__
-    data = t(data)
-  File "/opt/bevfusion/mmdet3d/datasets/pipelines/transforms_3d.py", line 610, in __call__
-    radar_mask = radar.in_range_bev([-55.0, -55.0, 55.0, 55.0])
-AttributeError: 'dict' object has no attribute 'in_range_bev'
-
---------------------------------------------------------------------------
-Primary job  terminated normally, but 1 process returned
-a non-zero exit code. Per user-direction, the job has been aborted.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-mpirun detected that one or more processes exited with non-zero status, thus causing
-the job to be terminated. The first process to do so was:
-
-  Process name: [[43414,1],0]
-  Exit code:    1
---------------------------------------------------------------------------
-peak GPU memory used during this stage (MiB): 2435
-=== [12_det_lidar] start 01:36:46Z
-=== [12_det_lidar] exit=0 after 63s
-=== [20_viz] start 01:37:49Z
-=== [20_viz] exit=1 after 49s
+=== [03_infos] start 02:07:32Z
+=== [03_infos] exit=0 after 1s
+=== [10_det_fusion] start 02:07:33Z
+=== [10_det_fusion] exit=0 after 147s
+=== [11_seg_fusion] start 02:10:00Z
+=== [11_seg_fusion] exit=0 after 91s
+=== [12_det_lidar] start 02:11:31Z
+=== [12_det_lidar] exit=0 after 68s
+=== [20_viz] start 02:12:39Z
+=== [20_viz] exit=1 after 183s
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
+    return old_func(*args, **kwargs)
   File "/opt/bevfusion/mmdet3d/models/fusion_models/bevfusion.py", line 253, in forward
     outputs = self.forward_single(
   File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 98, in new_func
@@ -54,15 +28,11 @@ peak GPU memory used during this stage (MiB): 2435
     x = self.encoders["camera"]["vtransform"](
   File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1102, in _call_impl
     return forward_call(*input, **kwargs)
-  File "/opt/bevfusion/mmdet3d/models/vtransforms/depth_lss.py", line 100, in forward
+  File "/opt/bevfusion/mmdet3d/models/vtransforms/lss.py", line 76, in forward
     x = super().forward(*args, **kwargs)
   File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
     return old_func(*args, **kwargs)
-  File "/opt/bevfusion/mmdet3d/models/vtransforms/base.py", line 349, in forward
-    x = self.get_cam_feats(img, depth, mats_dict)
-  File "/usr/local/lib/python3.8/dist-packages/mmcv/runner/fp16_utils.py", line 186, in new_func
-    return old_func(*args, **kwargs)
-TypeError: get_cam_feats() takes 3 positional arguments but 4 were given
+TypeError: forward() takes 12 positional arguments but 13 were given
 --------------------------------------------------------------------------
 Primary job  terminated normally, but 1 process returned
 a non-zero exit code. Per user-direction, the job has been aborted.
@@ -71,22 +41,23 @@ a non-zero exit code. Per user-direction, the job has been aborted.
 mpirun detected that one or more processes exited with non-zero status, thus causing
 the job to be terminated. The first process to do so was:
 
-  Process name: [[43920,1],0]
+  Process name: [[2913,1],0]
   Exit code:    1
 --------------------------------------------------------------------------
 stage             exit  seconds
-00_env            0     28
+00_env            0     41
 01_checkpoints    0     3
 02_data           0     1
-03_infos          0     0
-10_det_fusion     0     94
-11_seg_fusion     1     55
-12_det_lidar      0     63
-20_viz            1     49
+03_infos          0     1
+10_det_fusion     0     147
+11_seg_fusion     0     91
+12_det_lidar      0     68
+20_viz            1     183
 
 dataset: nuScenes v1.0-mini (mini_val, 81 frames)
 eval           headline                                   published on full val (not comparable to mini)
-10_det_fusion  null                                       {"object/map": 0.6852, "object/nds": 0.7138}
+10_det_fusion  {"object/map": 0.5819609690694577, "object/nds": 0.5835703736453254} {"object/map": 0.6852, "object/nds": 0.7138}
 11_seg_fusion  null                                       {"map/mean/iou@max": 0.6295}
-12_det_lidar   null                                       {"object/map": 0.6468, "object/nds": 0.6928}
+12_det_lidar   {"object/map": 0.5414810136121816, "object/nds": 0.5654133060961758} {"object/map": 0.6468, "object/nds": 0.6928}
 
+Done. Commit and push the results folder this run wrote.
