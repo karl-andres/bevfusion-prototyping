@@ -26,7 +26,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | 0 | Machine probe | Done once. **Docker is missing**: install Docker Desktop, then run the probe again |
 | 1A | MIT checkpoints on nuScenes-mini | Ready. Run it as soon as the probe prints `CONTAINER_GPU: OK` |
 | 1B | MIT checkpoints on full nuScenes validation | Being reworked: the full dataset does not fit in 228 GB, so it will fetch only the validation frames |
-| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Being written for the RTX 4060 |
+| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
 | 2 | One model with detection and map heads | Blocked until step 1 passes |
 
@@ -132,6 +132,30 @@ Where the data goes:
 - Linux: `data/` in the repo, or wherever `DATA_DIR` points:
   `DATA_DIR=/path/with/space bash step1_mit/run.sh`
 
+## Step 1C: NVIDIA CUDA-BEVFusion on TensorRT
+
+Detection only. Builds TensorRT engines from NVIDIA's released models and runs them
+on the single example frame from NVIDIA's repository. No dataset needed.
+
+Windows, in PowerShell, with Docker Desktop running:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File step1_nvidia\run.ps1
+git add results/step1_nvidia
+git commit -m "step 1C results"
+git push
+```
+
+Linux: `bash step1_nvidia/run.sh`, then the same three git commands.
+
+It downloads about 1 GB of models and a TensorRT base image of several GB, then
+builds engines for three model variants, several minutes each. Results land in
+`results/step1_nvidia/`, including one picture per variant.
+
+One known risk: NVIDIA's sparse-convolution library lists three GPU generations as
+supported and the RTX 4060 is a newer one. If the lidar part crashes, that is the
+likely cause, and the logs will show it.
+
 ## What has been checked without a GPU
 
 - All download links answer, and the two fusion checkpoints match the hashes pinned
@@ -154,6 +178,7 @@ either PowerShell script on real Windows.
 scripts/00_probe.ps1       machine facts (Windows)
 scripts/00_probe.sh        machine facts (Linux)
 step1_mit/                 Dockerfile and scripts for step 1A
+step1_nvidia/              Dockerfile and scripts for step 1C
 judge/step1_criteria.md    what counts as a pass, fixed before the run
 results/                   evidence pushed back from the GPU machine
 ```
