@@ -1,6 +1,6 @@
 
 ===== date (UTC) =====
-2026-12-03T23:56:35Z
+2026-12-04T00:07:47Z
 
 ===== os =====
 Microsoft Windows 11 Home | version 10.0.26300 | build 26300 | 64-bit
@@ -12,7 +12,7 @@ logical cores: 20
 ram: 15.7 GB
 
 ===== disk free where this repo lives =====
-free: 228.1 GB of 952.5 GB
+free: 221.1 GB of 952.5 GB
 
 ===== gpu =====
 index, name, memory.total [MiB], memory.used [MiB], driver_version, compute_cap
@@ -26,14 +26,41 @@ MSRDC version: 1.2.6074
 Direct3D version: 1.611.1-81528511
 DXCore version: 10.0.26100.1-240331-1435.ge-release
 Windows version: 10.0.26300.10075
-  NAME      STATE           VERSION
-* Ubuntu    Stopped         2
+  NAME              STATE           VERSION
+* Ubuntu            Stopped         2
+  docker-desktop    Running         2
 
 ===== docker =====
-docker: NOT FOUND
+Docker version 29.10.1, build c48360f
+server=29.10.1 os=Docker Desktop ostype=linux
 
 ===== gpu inside a container =====
-CONTAINER_GPU: SKIPPED (docker engine or nvidia-smi missing)
+docker.exe : Unable to find image 'nvidia/cuda:11.3.1-base-ubuntu20.04' locally
+At C:\Users\karlo\Documents\main-repos\bevfusion-prototyping\scripts\00_probe.ps1:94 char:10
++     Add (& docker run --rm --gpus all nvidia/cuda:11.3.1-base-ubuntu2 ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to find ...u20.04' locally:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+11.3.1-base-ubuntu20.04: Pulling from nvidia/cuda
+5f412bd2f1fc: Pulling fs layer
+784f5ac03608: Pulling fs layer
+9ecba0f44e37: Pulling fs layer
+96d54c3075c9: Pulling fs layer
+5a50897adb41: Pulling fs layer
+5f412bd2f1fc: Download complete
+784f5ac03608: Download complete
+5a50897adb41: Download complete
+9ecba0f44e37: Download complete
+96d54c3075c9: Download complete
+96d54c3075c9: Pull complete
+784f5ac03608: Pull complete
+9ecba0f44e37: Pull complete
+5f412bd2f1fc: Pull complete
+5a50897adb41: Pull complete
+Digest: sha256:56c32c52df3572bc7eaeb81b2540bf547fcb2b63306cd9f1b3ecf7229f5bae7e
+Status: Downloaded newer image for nvidia/cuda:11.3.1-base-ubuntu20.04
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB
+CONTAINER_GPU: OK
 
 ===== other tools =====
 git: yes
