@@ -35,22 +35,27 @@ HEADLINE = {
 
 
 def last_metrics_dict(path):
-    """Return the last line of the log that parses as a non-empty dict of numbers."""
+    """Return the last non-empty dict of numbers printed in the log.
+
+    The dict is not always on a line of its own: after the map evaluation it follows
+    the progress bar, which ends with a carriage return and no newline.
+    """
     if not os.path.exists(path):
         return None
     found = None
     with open(path, errors="replace") as f:
-        for line in f:
-            line = line.strip()
-            if not (line.startswith("{") and line.endswith("}")):
-                continue
-            try:
-                # Classes absent from the split have nan errors; nan is not a literal.
-                d = ast.literal_eval(re.sub(r"\bnan\b", "None", line))
-            except (ValueError, SyntaxError):
-                continue
-            if isinstance(d, dict) and d and all(v is None or isinstance(v, (int, float)) for v in d.values()):
-                found = d
+        text = f.read()
+    for line in re.split(r"[\r\n]+", text):
+        start, end = line.find("{'"), line.rfind("}")
+        if start < 0 or end < start:
+            continue
+        try:
+            # Classes absent from the split have nan errors; nan is not a literal.
+            d = ast.literal_eval(re.sub(r"\bnan\b", "None", line[start:end + 1]))
+        except (ValueError, SyntaxError):
+            continue
+        if isinstance(d, dict) and d and all(v is None or isinstance(v, (int, float)) for v in d.values()):
+            found = d
     return found
 
 

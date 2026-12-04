@@ -94,6 +94,14 @@ except ImportError as _radar_import_error:  # flash_attn is not installed
         "    def get_cam_feats(self, x):\n",
         "    def get_cam_feats(self, x, mats_dict=None):\n",
     ),
+    (
+        # Same defect one level up: the model passes the frame metadata as a twelfth
+        # argument, which BaseTransform.forward (used by the map-segmentation model)
+        # does not declare. It is the last argument, so dropping it shifts nothing.
+        "mmdet3d/models/vtransforms/base.py",
+        "        lidar_aug_matrix,\n        **kwargs,\n    ):\n        rots = camera2ego[..., :3, :3]\n",
+        "        lidar_aug_matrix,\n        metas=None,\n        **kwargs,\n    ):\n        rots = camera2ego[..., :3, :3]\n",
+    ),
 ]
 
 for rel, old, new in PATCHES:

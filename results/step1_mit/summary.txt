@@ -11,5 +11,5 @@ stage             exit  seconds
 dataset: nuScenes v1.0-mini (mini_val, 81 frames)
 eval           headline                                   published on full val (not comparable to mini)
 10_det_fusion  {"object/map": 0.5819609690694577, "object/nds": 0.5835703736453254} {"object/map": 0.6852, "object/nds": 0.7138}
-11_seg_fusion  null                                       {"map/mean/iou@max": 0.6295}
+11_seg_fusion  {"map/mean/iou@max": 0.7186377048492432}   {"map/mean/iou@max": 0.6295}
 12_det_lidar   {"object/map": 0.5414810136121816, "object/nds": 0.5654133060961758} {"object/map": 0.6468, "object/nds": 0.6928}
