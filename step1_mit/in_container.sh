@@ -146,8 +146,9 @@ get_data_fullval() {
     ( cd "$BEV" && python /step/make_infos.py --root ./data/nuscenes --version "$VERSION" \
         --val-only --no-file-check --list-files "$NUSC/val_files.txt.part" )
     mv "$NUSC/val_files.txt.part" "$NUSC/val_files.txt"
-    # Stage 03 rebuilds this with the file check switched on.
-    rm -f "$NUSC/nuscenes_infos_val.pkl"
+    # The info file written here is kept and reused by stage 03. It was built before
+    # the sensor files existed; the check at the end of this stage confirms that
+    # every file it references has since arrived.
   fi
   echo "files needed by the validation frames: $(wc -l < "$NUSC/val_files.txt")"
 

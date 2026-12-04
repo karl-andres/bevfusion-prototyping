@@ -41,6 +41,23 @@ SPLITS = {
 }
 
 
+class OnlyTheseSamples:
+    """A view of a NuScenes object whose `sample` list holds only the given scenes.
+
+    The MIT converter loops over `nusc.sample`, about three frames per second on a
+    laptop. For the full dataset that is 34,149 frames when only the 6,019
+    validation ones are wanted. Everything else, including lookups by token, goes
+    to the real object, whose own tables and indexes are left untouched.
+    """
+
+    def __init__(self, nusc, scene_tokens):
+        self._nusc = nusc
+        self.sample = [s for s in nusc.sample if s["scene_token"] in scene_tokens]
+
+    def __getattr__(self, name):
+        return getattr(self._nusc, name)
+
+
 def files_needed(infos, root):
     """Relative paths (samples/..., sweeps/...) of every file the frames reference."""
     prefix = os.path.normpath(root) + os.sep
@@ -84,8 +101,9 @@ def main():
         # The converter calls mmcv.check_file_exist on every lidar file.
         mmcv.check_file_exist = lambda *a, **k: None
 
+    source = OnlyTheseSamples(nusc, val_scenes) if args.val_only else nusc
     train_infos, val_infos = conv._fill_trainval_infos(
-        nusc, train_scenes, val_scenes, False, max_sweeps=10, max_radar_sweeps=10
+        source, train_scenes, val_scenes, False, max_sweeps=10, max_radar_sweeps=10
     )
 
     location_of_scene = {s["token"]: nusc.get("log", s["log_token"])["location"] for s in nusc.scene}

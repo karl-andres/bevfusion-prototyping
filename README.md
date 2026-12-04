@@ -235,17 +235,33 @@ git push
 
 Linux: `MODE=fullval bash step1_mit/run.sh`
 
-The cost, so nobody is surprised:
+The cost on the laptop, estimated from speeds measured in its own step 1A runs:
+
+| Part | Basis | Estimate |
+|---|---|---|
+| Download | 182 GB at 5.2 MB/s (nuScenes-mini took 808 s for 4.2 GB) | about 10 hours |
+| Info file | 6019 frames at 3.0 frames/s | about 35 minutes |
+| Camera+lidar detection | 6019 frames at 0.92 frames/s | about 1.8 hours |
+| Map segmentation | 6019 frames at 2.3 frames/s | about 45 minutes |
+| Lidar-only detection | 6019 frames at 3.5 frames/s | about 30 minutes |
+| **Total** | | **about 13 to 14 hours** |
+
+These are extrapolations, not measurements. The download dominates, and the 5.2 MB/s
+may have been the server's limit or the connection's; a faster line shortens it.
 
 - nuScenes ships as ten ~30 GB parts with training and validation frames mixed.
   The script reads each archive as a stream and keeps only the files the 6019
-  validation frames need. About **182 GB passes through the network**; roughly
-  30 GB should land on disk (an estimate, the run reports the real figure).
-- Then three evaluations over 6019 frames. On a laptop GPU expect a few hours.
+  validation frames need. Roughly 30 GB should land on disk (an estimate; the run
+  reports the real figure).
 - It resumes: finished archives are marked and skipped on a re-run.
+- **Raise Docker's memory first.** The container has 7 GB. Scoring loads the full
+  nuScenes annotation tables, which are several GB on their own. Create
+  `%UserProfile%\.wslconfig` with the two lines `[wsl2]` and `memory=12GB`, run
+  `wsl --shutdown`, and start Docker Desktop again before launching.
+- Plug the laptop in and switch off sleep.
 
-If the connection is slow or metered, skip this on the laptop and say so. The same
-script can run on a rented cloud GPU with a fast link instead.
+A rented cloud GPU with a fast link would do the same job in a fraction of the
+time. The script is the same there (`MODE=fullval bash step1_mit/run.sh`).
 
 ## Step 1C: NVIDIA CUDA-BEVFusion on TensorRT
 
