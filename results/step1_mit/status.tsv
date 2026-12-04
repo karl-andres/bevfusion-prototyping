@@ -1,0 +1,5 @@
+stage	exit_code	seconds
+00_env	0	76
+01_checkpoints	0	59
+02_data	0	958
+03_infos	1	9

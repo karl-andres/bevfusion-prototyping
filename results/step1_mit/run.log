@@ -1,0 +1,37 @@
+=== [00_env] start 00:53:52Z
+=== [00_env] exit=0 after 76s
+=== [01_checkpoints] start 00:55:08Z
+=== [01_checkpoints] exit=0 after 59s
+=== [02_data] start 00:56:07Z
+=== [02_data] exit=0 after 958s
+=== [03_infos] start 01:12:05Z
+=== [03_infos] exit=1 after 9s
+Traceback (most recent call last):
+  File "/step/make_infos.py", line 36, in <module>
+    from data_converter import nuscenes_converter as conv  # noqa: E402
+  File "/opt/bevfusion/tools/data_converter/nuscenes_converter.py", line 12, in <module>
+    from mmdet3d.core.bbox.box_np_ops import points_cam2img
+  File "/opt/bevfusion/mmdet3d/core/__init__.py", line 2, in <module>
+    from .bbox import *  # noqa: F401, F403
+  File "/opt/bevfusion/mmdet3d/core/bbox/__init__.py", line 3, in <module>
+    from .iou_calculators import (AxisAlignedBboxOverlaps3D, BboxOverlaps3D,
+  File "/opt/bevfusion/mmdet3d/core/bbox/iou_calculators/__init__.py", line 1, in <module>
+    from .iou3d_calculator import (
+  File "/opt/bevfusion/mmdet3d/core/bbox/iou_calculators/iou3d_calculator.py", line 5, in <module>
+    from ..structures import get_box_type
+  File "/opt/bevfusion/mmdet3d/core/bbox/structures/__init__.py", line 1, in <module>
+    from .base_box3d import BaseInstance3DBoxes
+  File "/opt/bevfusion/mmdet3d/core/bbox/structures/base_box3d.py", line 5, in <module>
+    from mmdet3d.ops.iou3d import iou3d_cuda
+  File "/opt/bevfusion/mmdet3d/ops/__init__.py", line 12, in <module>
+    from .feature_decorator import feature_decorator
+  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py", line 1, in <module>
+    from .feature_decorator import feature_decorator
+  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/feature_decorator.py", line 4, in <module>
+    from . import feature_decorator_ext
+ImportError: cannot import name 'feature_decorator_ext' from partially initialized module 'mmdet3d.ops.feature_decorator' (most likely due to a circular import) (/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py)
+ls: cannot access 'data/nuscenes/*.pkl': No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'data/nuscenes/nuscenes_infos_val.pkl'
+Info files missing; stopping.

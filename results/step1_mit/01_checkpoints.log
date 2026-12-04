@@ -1,0 +1,12 @@
+2026-12-04 00:55:30 URL:https://ucae1e6fd538d387f82284031a97.dl.dropboxusercontent.com/cd/0/inline2/DNIs8iBQIlQiUiP5dMIXNXAL4WVVdEfoV482emitlcAzj_m3fy-BQvw3-Qm5gKkGPNVXh2MHv417S67UD1EFAxYJBQuS7OiuyXMjiWTRwXdgtkcPfj81kzt_iKLn_7b2sDWkZzRN0ExHGgpnnGSTBiY-4jv0VwJgjqSj3rwQcSNA3u0XvXwi_xO4fusBkrULMw9sJM7HBAY5bSZHIw_NKC6pGviVgwxdw6GrZi7a_n0sDNJzU876Ub4DA1hN-L4JMs-6_rgM6yctQ20onV0NUMt3CIOn9wdcuwnuuLgNnJ41saS27WebjpMsmmZAkrMt88LGlDzpA8dz-xmGEZUjEM0yFwBOBBv7Kp9ZYk1XFwJRgEAXNWkJZE76tOiKURlEw20/file?dl=1 [163715701/163715701] -> "bevfusion-det.pth.part" [1]
+2026-12-04 00:55:58 URL:https://uc7cfb636bc2135f53376aab17e4.dl.dropboxusercontent.com/cd/0/inline2/DNJCeyPlh1UiFDP7reyD_brbgi4PexGABjtGcTmtAbczIFsr7RqcRPWGuFkN6H-fDHfV8-hl3IaQRYiIIPIWmWAsasoK3rCSqdMhF5ria1-TT1YpVjdAdmLb4VYiN3Ll9o5e2XWZBrG5f2Ffl5p0aLSvUaiQgefjHmC88svTjvk4eCqUplNS384AJdnxah7zhiJqud9l6QWtJBBPDx9shvwzu32XwNFAmXjZ0z7ArNERGHAHVczArnRYoL9tTGqZoP1N_DACxiSw5zQzgD1pTDlrGLKzEKtUgv73uZNOOQjJCoAuJuoX8OdnsgOWo1kLGIVfd8yu6KNCg-wXHDe0ZbvVS7R2bY4_bL7znB5RtK7CfWnsCYtTkfvwZPjVuJ-Rq8c/file?dl=1 [172878431/172878431] -> "bevfusion-seg.pth.part" [1]
+2026-12-04 00:56:05 URL:https://uc3538fdf7cce3c1d20ce4324129.dl.dropboxusercontent.com/cd/0/inline2/DNLHMx4rb9BrM3rDHNuLFjlaa-S2gx3-Tvgj6LwFYti6GZ1-Ii2a_wd-cAgm4GFUZeRGBx1jRQp7nSjtJc2fk6OEDC9RBcztsR3VYWI-AnAPvm5bQn1E8Mze-qjKgk5rygCWsZnalrvdmFmBA0IekUaY22KN14RcoSp-s3ejjrnfAA5Kenf9Cz-5QQ28_-eQ4uXInJLj9Ujd7ci9gEw03z2B__RbN9cZS09k1CcRUaLAxvjXOh_uGIn3f0gCcL3e6-0yjy11ddEJcrc5GQ4hHEuJdg3XpuQzfUWd04QkMh4DgQRhyxQ75-qq6d1bCDItehefkH93xAr8_tRnXtYhPd7C1vBijDlCoy8r4g332ctFM3LbpJRKka4e8EYkQj0-wHY/file?dl=1 [33362653/33362653] -> "lidar-only-det.pth.part" [1]
+total 361292
+-rw-r--r-- 1 root root 163715701 Dec  4 00:55 bevfusion-det.pth
+-rw-r--r-- 1 root root 172878431 Dec  4 00:55 bevfusion-seg.pth
+-rw-r--r-- 1 root root  33362653 Dec  4 00:56 lidar-only-det.pth
+ee0a389213922343508db40dff0ec04767b36d8f512da34b093939c37aaf2122  bevfusion-det.pth
+4c049b596c23f81227ae139cac09914cc3a45474f4861134817233236d37c9ac  bevfusion-seg.pth
+7f3f1f83754752ea2091543d010a87109d724dc48512a6258c31ef6545619a0e  lidar-only-det.pth
+bevfusion-det.pth: OK
+bevfusion-seg.pth: OK

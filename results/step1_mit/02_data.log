@@ -1,0 +1,20 @@
+2026-12-04 01:09:35 URL:https://motional-nuscenes.s3.amazonaws.com/public/v1.0/v1.0-mini.tgz [4168148189/4168148189] -> "/data/v1.0-mini.tgz.part" [1]
+2026-12-04 01:11:59 URL:https://motional-nuscenes.s3.amazonaws.com/public/v1.0/nuScenes-map-expansion-v1.3.zip [398535531/398535531] -> "/data/map-expansion.zip.part" [1]
+/data/nuscenes-mini:
+LICENSE
+maps
+samples
+sweeps
+v1.0-mini
+
+/data/nuscenes-mini/maps:
+36092f0b03a857c6a3403e25b4b7aab3.png
+37819e65e09e5547b8a3ceaefba56bb2.png
+53992ee3023e5494b90c316c183be829.png
+93406b464a165eaba6d9de76ca09f5da.png
+LICENSE
+basemap
+expansion
+prediction
+samples: 4848 files | sweeps: 26358 files
+5.6G	/data/nuscenes-mini
