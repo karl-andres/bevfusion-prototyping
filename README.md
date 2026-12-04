@@ -23,12 +23,35 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 
 | Step | What | State |
 |---|---|---|
-| 0 | Machine probe | Ready to run |
-| 1A | MIT checkpoints on nuScenes-mini | Ready, but run it only after the probe is pushed and reviewed: the GPU model decides whether this route works |
-| 1B | MIT checkpoints on full nuScenes validation | Written after 1A passes and the probe shows the free disk |
-| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Written after the probe shows the GPU model |
+| 0 | Machine probe | Done once. **Docker is missing**: install Docker Desktop, then run the probe again |
+| 1A | MIT checkpoints on nuScenes-mini | Ready. Run it as soon as the probe prints `CONTAINER_GPU: OK` |
+| 1B | MIT checkpoints on full nuScenes validation | Being reworked: the full dataset does not fit in 228 GB, so it will fetch only the validation frames |
+| 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Being written for the RTX 4060 |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
 | 2 | One model with detection and map heads | Blocked until step 1 passes |
+
+## Probe review, 2026-12-03
+
+| Item | Found | What it means |
+|---|---|---|
+| OS | Windows 11 Home, WSL 2 with Ubuntu | Fine |
+| GPU | RTX 4060 Laptop, 8 GB, compute capability 8.9 | Expected to run the MIT stack. Whether the model fits in 8 GB is the first thing step 1A tells us |
+| RAM | 15.7 GB | Tight. Step 1A now uses 2 data-loading workers instead of 4 |
+| Disk | 228 GB free | Enough for step 1A |
+| Docker | Not found | Blocks step 1A |
+
+**Next for the GPU machine, in order:**
+
+1. Install [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+   Keep the default WSL 2 backend. Start it and wait until it says the engine is running.
+2. `git pull`, run the probe again, push it. The last section should now read
+   `CONTAINER_GPU: OK`.
+3. If it does, go straight on to step 1A below. No need to wait for a review.
+
+If a step 1A stage ends with `Killed` or exit code 137, the container ran out of
+RAM. Docker on Windows gets about half the machine's memory by default. To raise it,
+create `%UserProfile%\.wslconfig` containing the two lines `[wsl2]` and `memory=12GB`,
+run `wsl --shutdown`, start Docker Desktop again, and re-run.
 
 ## What the GPU machine needs
 
@@ -68,7 +91,8 @@ to the team instead.
 
 ## Step 1A: MIT checkpoints on nuScenes-mini
 
-Wait for the probe to be reviewed first.
+Run this once the probe prints `CONTAINER_GPU: OK`. The first run takes a while:
+the image build downloads several GB and compiles CUDA code.
 
 Windows, in PowerShell, with Docker Desktop running:
 
