@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | First run (20:12) stopped at stage `03_infos` on an import error in the MIT code. Fixed. **`git pull` and run it again**: the image build and all downloads are reused |
+| 1A | MIT checkpoints on nuScenes-mini | Run 2 (20:23) got through data preparation; the evaluations stopped on two more broken imports in the MIT code. Fixed. **`git pull` and run again**: it takes a few minutes now, everything is cached |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -70,6 +70,23 @@ one of the first four stages went unnoticed. Fixed in both run scripts. The firs
 run's `00_env` exit code should not be trusted; its log is accurate.
 
 No model has run yet.
+
+## Step 1A, second run, 2026-12-03
+
+| Stage | Result |
+|---|---|
+| `00_env` | Passed, and this time the compiled modules import (`mmdet3d ops import: ok`) |
+| `03_infos` | Passed: 81 validation and 323 training frames, map locations present |
+| `10_det_fusion`, `11_seg_fusion`, `12_det_lidar` | **Failed** before loading a model: `ModuleNotFoundError: No module named 'flash_attn'` |
+| `20_viz` | **Failed**: `No module named 'torchpack.utils.tqdm'` |
+
+Both are again leftovers of the radar code: the radar encoder needs a package the
+README never lists, and the visualizer imports a module that the released torchpack
+does not contain. `step1_mit/patch_bevfusion.py` now carries all three import fixes.
+A scan of every import in the MIT code against the packages installed in the
+container found no other missing package on the evaluation path.
+
+Still no model has run.
 
 ## What the GPU machine needs
 
@@ -213,9 +230,8 @@ likely cause, and the logs will show it.
   replaces it and was run against the real nuScenes-mini metadata (81 validation
   frames, 323 training frames, location present), with stand-ins for the parts
   that need compiled CUDA code.
-- `step1_mit/patch_feature_decorator.py` was run against the real MIT source file
-  and the result compiles as Python. Whether the rest of `mmdet3d` then imports
-  cleanly can only be seen on the GPU machine.
+- `step1_mit/patch_bevfusion.py` was run against the real MIT source files and
+  each result compiles as Python.
 - The MIT code at its last commit does not match its own released detection
   checkpoint: the code feeds 6 depth channels into a layer the checkpoint stores
   with 1 input channel. The Dockerfile applies the two-line fix. Without it the

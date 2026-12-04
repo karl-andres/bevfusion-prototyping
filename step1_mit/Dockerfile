@@ -64,8 +64,8 @@ RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imp
 
 # Applied after the compile on purpose: it changes Python source only, so the slow
 # compile layer above stays cached.
-COPY patch_feature_decorator.py /tmp/patch_feature_decorator.py
-RUN python /tmp/patch_feature_decorator.py /opt/bevfusion
+COPY patch_bevfusion.py /tmp/patch_bevfusion.py
+RUN python /tmp/patch_bevfusion.py /opt/bevfusion
 
 # The run scripts live in the image, so nothing depends on how the host mounts or
 # line-ends them. sed strips Windows line endings in case git checked them out as CRLF.
