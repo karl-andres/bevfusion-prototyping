@@ -1,0 +1,26 @@
+{
+  "name": "bevfusion-ros2-wrapper-testing",
+  // Build (or reuse from cache) the step 1 NVIDIA image the Dockerfile starts from.
+  "initializeCommand": "docker build -t bevfusion-nvidia:step1 step1_nvidia",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "runArgs": ["--gpus", "all", "--ipc=host"],
+  // Same volume as step 1: NVIDIA's models, example data and built TensorRT engines.
+  "mounts": ["source=bevfusion-data,target=/data,type=volume"],
+
+  // Browser-based desktop for GUI apps (turtlesim, rviz)
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  // Open the desktop in the browser automatically (password: vscode)
+  "portsAttributes": {
+    "6080": { "label": "ROS Desktop (password: vscode)", "onAutoForward": "openBrowser" }
+  },
+  "containerEnv": { "DISPLAY": ":1" },
+
+  "customizations": {
+    "vscode": { "extensions": ["ms-vscode.cpptools", "ms-python.python"] }
+  }
+}

@@ -1,0 +1,2 @@
+# The dev container Dockerfile copies nothing from the repo; keep the build context empty.
+*
