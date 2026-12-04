@@ -18,6 +18,11 @@ CFG_DET=configs/nuscenes/det/transfusion/secfpn/camera+lidar/swint_v0p075/convfu
 CFG_SEG=configs/nuscenes/seg/fusion-bev256d2-lss.yaml
 CFG_LIDAR=configs/nuscenes/det/transfusion/secfpn/lidar/voxelnet_0p075.yaml
 
+# Data-loading worker processes. The MIT default is 4; each one holds its own copy of
+# the dataset tables and, for map segmentation, of the four nuScenes maps. Two keeps
+# memory within reach of a 16 GB machine where Docker gets about half.
+WORKERS="${WORKERS:-2}"
+
 # mpirun refuses to run as root unless told twice.
 export OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 
@@ -42,6 +47,9 @@ stage() {
 
 env_info() {
   nvidia-smi
+  echo "container cpu cores: $(nproc)"
+  free -g | sed -n 1,2p
+  echo "data-loading workers: $WORKERS"
   python - <<'PY'
 import torch, mmcv, mmdet, numpy, numba, PIL
 print("torch", torch.__version__, "| built for CUDA", torch.version.cuda)
@@ -119,17 +127,28 @@ print('val infos:', len(d['infos']), 'samples | version', d['metadata']['version
 
 run_eval() {  # run_eval <name> <config> <checkpoint> <metric>
   cd "$BEV"
+  # Sample GPU memory every 2 s while the evaluation runs, to learn the peak.
+  ( while :; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; sleep 2; done ) \
+    > "/tmp/gpu_mem_$1.txt" 2>/dev/null &
+  local sampler=$!
+  local rc=0
   torchpack dist-run -np 1 python tools/test.py "$2" "$3" --eval "$4" \
-    --eval-options "jsonfile_prefix=$OUT/$1"
+    --eval-options "jsonfile_prefix=$OUT/$1" \
+    --cfg-options "data.workers_per_gpu=$WORKERS" || rc=$?
+  kill "$sampler" 2>/dev/null || true
+  echo "peak GPU memory used during this stage (MiB): $(sort -n "/tmp/gpu_mem_$1.txt" | tail -n 1)"
+  return "$rc"
 }
 
 viz() {
   cd "$BEV"
   rm -rf /tmp/viz
   torchpack dist-run -np 1 python tools/visualize.py "$CFG_DET" --mode pred \
-    --checkpoint "$CKPT/bevfusion-det.pth" --bbox-score 0.3 --out-dir /tmp/viz/det
+    --checkpoint "$CKPT/bevfusion-det.pth" --bbox-score 0.3 --out-dir /tmp/viz/det \
+    --data.workers_per_gpu "$WORKERS"
   torchpack dist-run -np 1 python tools/visualize.py "$CFG_SEG" --mode pred \
-    --checkpoint "$CKPT/bevfusion-seg.pth" --out-dir /tmp/viz/seg
+    --checkpoint "$CKPT/bevfusion-seg.pth" --out-dir /tmp/viz/seg \
+    --data.workers_per_gpu "$WORKERS"
   python /step/shrink_viz.py /tmp/viz "$OUT/viz"
 }
 

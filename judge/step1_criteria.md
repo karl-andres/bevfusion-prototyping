@@ -53,15 +53,29 @@ These numbers become the baseline step 2 is compared against.
 
 ## 1C. NVIDIA CUDA-BEVFusion runs (TensorRT)
 
-Evidence: `results/step1_nvidia/`.
+Evidence: `results/step1_nvidia/` (`status.tsv`, `00_env.log`, `02_configure.log`,
+`03_build.log`, one log and one `cuda-bevfusion-<model>-<precision>.jpg` per
+variant, `engine_logs/`).
 
-1. TensorRT engines build for all model parts without error.
-2. Inference on the bundled example frame completes and writes the output image.
-3. The image shows boxes on visible vehicles.
-4. Per-stage timing from the run log is recorded with the GPU model.
+Three variants are attempted: `resnet50int8` (int8), `resnet50` (fp16), `swint`
+(fp16). 1C passes if at least one variant meets all of these, and the judge reports
+each variant separately:
 
-Route depends on the GPU found by `scripts/00_probe.sh`: NVIDIA's prebuilt
-sparse-convolution library lists only some GPU architectures.
+1. Stages `00_env` to `03_build` have exit code 0.
+2. All four TensorRT engines (`camera.backbone`, `camera.vtransform`, `fuser`,
+   `head.bbox`) built for the variant.
+3. The variant's stage has exit code 0 and its log shows per-stage timings for the
+   repeated forward passes.
+4. The output image exists and shows boxes on visible vehicles in the camera views
+   and the lidar view. Boxes scattered at random, or none at all, is a FAIL.
+5. The log records the GPU model and the peak GPU memory.
+
+Known risk recorded before the run: NVIDIA's sparse-convolution library lists
+sm_80, sm_86 and sm_87 as supported, and the test GPU is sm_89. A crash or garbage
+output from the lidar backbone would point there.
+
+This is one frame, so it shows the TensorRT path deploys and runs. It gives timing
+on this GPU but no accuracy number.
 
 ## 1D. Autoware lidar-only BEVFusion runs
 
