@@ -24,7 +24,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | Step | What | State |
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
-| 1A | MIT checkpoints on nuScenes-mini | Run 3 (20:39): **both detection models ran and scored sensibly.** Map segmentation and the pictures stopped on two more MIT code bugs. Fixed. **`git pull` and run again** |
+| 1A | MIT checkpoints on nuScenes-mini | **Passed** (run 4, judged in `judge/verdicts/step1A.md`). All three models run. Pictures still missing: one more `git pull` and run produces them |
 | 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -87,6 +87,26 @@ A scan of every import in the MIT code against the packages installed in the
 container found no other missing package on the evaluation path.
 
 Still no model has run.
+
+## Step 1A, fourth run, 2026-12-03: passed
+
+nuScenes-mini, 81 validation frames, RTX 4060 Laptop 8 GB:
+
+| Model | Score | Peak GPU memory | Stage time |
+|---|---|---|---|
+| Camera+lidar detection | 0.582 mAP / 0.584 NDS | 7577 MiB | 147 s |
+| Camera+lidar map segmentation | 0.719 mean IoU | 6905 MiB | 91 s |
+| Lidar-only detection | 0.541 mAP / 0.565 NDS | 6369 MiB | 68 s |
+
+Map classes: drivable area 0.89, pedestrian crossing 0.81, car park 0.78, walkway
+0.73, divider 0.59, stop line 0.52.
+
+An independent judge passed step 1A on criteria 1 to 7; see
+`judge/verdicts/step1A.md` for the evidence and the weak points it flagged. The
+picture stage failed on the map model (`forward() takes 12 positional arguments but
+13 were given`); the fix is in `patch_bevfusion.py` and has not run on a GPU yet.
+
+Step 2 stays blocked until step 1B also passes.
 
 ## Step 1A, third run, 2026-12-03: detection works
 
