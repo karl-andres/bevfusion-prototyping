@@ -9,14 +9,22 @@
 # Docker volume named bevfusion-data, which lives inside Docker's own disk: reading
 # thousands of small files from there is much faster than from a Windows folder.
 #
+# Step 1B, the full validation split (6019 frames), is the same script with a switch:
+#   powershell -ExecutionPolicy Bypass -File step1_mit\run.ps1 -Mode fullval
+# It streams about 182 GB of nuScenes archives through the network, keeps only the
+# validation files, and then evaluates for a few hours. Run it overnight.
+#
 # Safe to re-run: finished downloads and info files are reused.
 # To delete the downloaded data later:  docker volume rm bevfusion-data
+
+param([ValidateSet('mini', 'fullval')][string]$Mode = 'mini')
 
 $ErrorActionPreference = 'Continue'
 
 $Root = Split-Path -Parent $PSScriptRoot
 $Step = Join-Path $Root 'step1_mit'
 $Out = Join-Path $Root 'results\step1_mit'
+if ($Mode -eq 'fullval') { $Out = Join-Path $Root 'results\step1_mit_fullval' }
 $Image = 'bevfusion-mit:step1'
 $Volume = 'bevfusion-data'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -50,13 +58,13 @@ if ($buildExit -ne 0) {
 
 Write-Output '>>> Running step 1 in the container'
 # The container writes its own run.log and per-stage logs into results\step1_mit.
-docker run --rm --gpus all --shm-size 16g -v "${Volume}:/data" -v "${Out}:/out" $Image bash /step/in_container.sh
+docker run --rm --gpus all --shm-size 16g -e "MODE=$Mode" -v "${Volume}:/data" -v "${Out}:/out" $Image bash /step/in_container.sh
 $runExit = $LASTEXITCODE
 
 Write-Output ''
 Write-Output "Container exit code: $runExit"
 Write-Output 'Next, one line at a time:'
-Write-Output '  git add results/step1_mit'
-Write-Output '  git commit -m "step 1A results"'
+Write-Output "  git add results/$(Split-Path -Leaf $Out)"
+Write-Output '  git commit -m "step 1 results"'
 Write-Output '  git push'
 exit $runExit

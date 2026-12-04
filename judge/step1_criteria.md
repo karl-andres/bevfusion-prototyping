@@ -41,7 +41,9 @@ prove the published accuracy.
 
 ## 1B. MIT checkpoints reproduce the published numbers (full nuScenes validation)
 
-Evidence: `results/step1_mit_fullval/`, same files, 6019 validation frames.
+Evidence: `results/step1_mit_fullval/`, same files as 1A minus `viz/`, 6019
+validation frames. `02_data.log` must end with every validation file present
+(`validation files present: N of N`).
 
 | Model | Metric | Published | Pass if within |
 |---|---|---|---|

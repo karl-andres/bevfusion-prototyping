@@ -15,7 +15,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DATA_DIR="${DATA_DIR:-$ROOT/data}"
+MODE="${MODE:-mini}"   # MODE=fullval runs step 1B: the full validation split
 OUT="$ROOT/results/step1_mit"
+if [ "$MODE" = fullval ]; then OUT="$ROOT/results/step1_mit_fullval"; fi
 IMAGE=bevfusion-mit:step1
 
 mkdir -p "$DATA_DIR" "$OUT"
@@ -25,6 +27,7 @@ docker build -t "$IMAGE" "$ROOT/step1_mit" 2>&1 | tee "$OUT/docker_build.log"
 
 echo ">>> Running step 1 in the container"
 docker run --rm --gpus all --shm-size 16g \
+  -e "MODE=$MODE" \
   -v "$DATA_DIR":/data \
   -v "$OUT":/out \
   "$IMAGE" bash /step/in_container.sh

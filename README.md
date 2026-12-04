@@ -25,7 +25,7 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 |---|---|---|
 | 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
 | 1A | MIT checkpoints on nuScenes-mini | Ready. **`git pull` first**: a fix for the info-file stage went in at 19:15. A run started before that will stop at stage `03_infos`; pull and run again, the build and downloads are reused |
-| 1B | MIT checkpoints on full nuScenes validation | Being reworked: the full dataset does not fit in 228 GB, so it will fetch only the validation frames |
+| 1B | MIT checkpoints on full nuScenes validation | Written, not yet run. Only after 1A passes. It is an overnight job: see below |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
 | 2 | One model with detection and map heads | Blocked until step 1 passes |
@@ -125,6 +125,33 @@ Where the data goes:
   Remove it later with `docker volume rm bevfusion-data`.
 - Linux: `data/` in the repo, or wherever `DATA_DIR` points:
   `DATA_DIR=/path/with/space bash step1_mit/run.sh`
+
+## Step 1B: MIT checkpoints on the full validation split
+
+Only after step 1A passes. This is what lets us compare against the published
+numbers (68.52 mAP / 71.38 NDS detection, 62.95 mIoU map), and it gives step 2 its
+baseline.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File step1_mit\run.ps1 -Mode fullval
+git add results/step1_mit_fullval
+git commit -m "step 1B results"
+git push
+```
+
+Linux: `MODE=fullval bash step1_mit/run.sh`
+
+The cost, so nobody is surprised:
+
+- nuScenes ships as ten ~30 GB parts with training and validation frames mixed.
+  The script reads each archive as a stream and keeps only the files the 6019
+  validation frames need. About **182 GB passes through the network**; roughly
+  30 GB should land on disk (an estimate, the run reports the real figure).
+- Then three evaluations over 6019 frames. On a laptop GPU expect a few hours.
+- It resumes: finished archives are marked and skipped on a re-run.
+
+If the connection is slow or metered, skip this on the laptop and say so. The same
+script can run on a rented cloud GPU with a fast link instead.
 
 ## Step 1C: NVIDIA CUDA-BEVFusion on TensorRT
 

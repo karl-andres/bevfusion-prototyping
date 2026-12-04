@@ -1,16 +1,25 @@
 #!/usr/bin/env bash
-# Step 1, MIT BEVFusion: run the released checkpoints on nuScenes-mini and record evidence.
+# Step 1, MIT BEVFusion: run the released checkpoints on nuScenes and record evidence.
 # Runs INSIDE the bevfusion-mit:step1 container (started by step1_mit/run.sh on
 # Linux or step1_mit/run.ps1 on Windows).
 #   /data  persistent: checkpoints and dataset (not committed)
-#   /out   results/step1_mit in the repo (committed, small files only)
+#   /out   results/step1_mit or results/step1_mit_fullval (committed, small files only)
 #   /step  this script and its helpers, copied into the image at build time
+#
+# MODE=mini (default)  step 1A: nuScenes-mini, 81 validation frames, 4 GB download.
+# MODE=fullval         step 1B: the full validation split, 6019 frames. Streams about
+#                      182 GB of archives and keeps only the validation files.
 
 set -u
 BEV=/opt/bevfusion
 OUT=/out
 DATA=/data
-NUSC="$DATA/nuscenes-mini"
+MODE="${MODE:-mini}"
+case "$MODE" in
+  mini)    NUSC="$DATA/nuscenes-mini";    VERSION=v1.0-mini;     EXPECT_FRAMES=81 ;;
+  fullval) NUSC="$DATA/nuscenes-fullval"; VERSION=v1.0-trainval; EXPECT_FRAMES=6019 ;;
+  *) echo "MODE must be mini or fullval, got '$MODE'"; exit 2 ;;
+esac
 CKPT="$DATA/pretrained"
 S3=https://motional-nuscenes.s3.amazonaws.com/public/v1.0
 
@@ -50,6 +59,7 @@ env_info() {
   echo "container cpu cores: $(nproc)"
   free -g | sed -n 1,2p
   echo "data-loading workers: $WORKERS"
+  echo "mode: $MODE | dataset version: $VERSION | expected validation frames: $EXPECT_FRAMES"
   python - <<'PY'
 import torch, mmcv, mmdet, numpy, numba, PIL
 print("torch", torch.__version__, "| built for CUDA", torch.version.cuda)
@@ -90,21 +100,84 @@ ee0a389213922343508db40dff0ec04767b36d8f512da34b093939c37aaf2122  bevfusion-det.
 SUMS
 }
 
-get_data() {
+get_map_expansion() {
+  if [ ! -f "$NUSC/maps/expansion/boston-seaport.json" ]; then
+    fetch "$DATA/map-expansion.zip" "$S3/nuScenes-map-expansion-v1.3.zip"
+    unzip -q -o "$DATA/map-expansion.zip" -d "$NUSC/maps"
+    rm -f "$DATA/map-expansion.zip"
+  fi
+}
+
+get_data_mini() {
   cd "$NUSC"
   if [ ! -d v1.0-mini ] || [ ! -d samples ] || [ ! -d sweeps ]; then
     fetch "$DATA/v1.0-mini.tgz" "$S3/v1.0-mini.tgz"
     tar -xzf "$DATA/v1.0-mini.tgz" -C "$NUSC"
     rm -f "$DATA/v1.0-mini.tgz"
   fi
-  if [ ! -f maps/expansion/boston-seaport.json ]; then
-    fetch "$DATA/map-expansion.zip" "$S3/nuScenes-map-expansion-v1.3.zip"
-    unzip -q -o "$DATA/map-expansion.zip" -d "$NUSC/maps"
-    rm -f "$DATA/map-expansion.zip"
-  fi
+  get_map_expansion
   ls "$NUSC" "$NUSC/maps"
   echo "samples: $(find "$NUSC/samples" -type f | wc -l) files | sweeps: $(find "$NUSC/sweeps" -type f | wc -l) files"
   du -sh "$NUSC"
+}
+
+# The full dataset mixes training and validation frames across ten ~30 GB parts and
+# would not fit on a 228 GB disk next to everything else. This works out exactly which
+# files the 6019 validation frames need, then reads each archive as a stream and keeps
+# only those. Finished archives are marked, so an interrupted run resumes.
+get_data_fullval() {
+  set -o pipefail
+  cd "$NUSC"
+  if [ ! -s v1.0-trainval/sample.json ]; then
+    echo "$(date -u +%H:%M:%SZ) metadata and base maps"
+    curl -sfL "$S3/v1.0-trainval_meta.tgz" | tar -xzf - -C "$NUSC"
+  fi
+  get_map_expansion
+
+  mkdir -p "$BEV/data"
+  ln -sfn "$NUSC" "$BEV/data/nuscenes"
+  if [ ! -s "$NUSC/val_files.txt" ]; then
+    ( cd "$BEV" && python /step/make_infos.py --root ./data/nuscenes --version "$VERSION" \
+        --val-only --no-file-check --list-files "$NUSC/val_files.txt.part" )
+    mv "$NUSC/val_files.txt.part" "$NUSC/val_files.txt"
+    # Stage 03 rebuilds this with the file check switched on.
+    rm -f "$NUSC/nuscenes_infos_val.pkl"
+  fi
+  echo "files needed by the validation frames: $(wc -l < "$NUSC/val_files.txt")"
+
+  local kind part name marker attempt ok
+  for kind in blobs_radar keyframes blobs_lidar; do
+    for part in 01 02 03 04 05 06 07 08 09 10; do
+      name="v1.0-trainval${part}_${kind}.tgz"
+      marker="$NUSC/.fetched_$name"
+      if [ -f "$marker" ]; then echo "already done: $name"; continue; fi
+      ok=0
+      for attempt in 1 2 3; do
+        echo "$(date -u +%H:%M:%SZ) streaming $name (attempt $attempt)"
+        if curl -sfL "$S3/$name" | python /step/fetch_listed_files.py "$NUSC/val_files.txt" "$NUSC"; then
+          ok=1; break
+        fi
+      done
+      if [ "$ok" -ne 1 ]; then echo "giving up on $name"; return 1; fi
+      touch "$marker"
+    done
+  done
+
+  python - "$NUSC" <<'PY'
+import os, sys
+root = sys.argv[1]
+wanted = [l.strip() for l in open(os.path.join(root, "val_files.txt")) if l.strip()]
+missing = [p for p in wanted if not os.path.isfile(os.path.join(root, p))]
+print("validation files present: %d of %d" % (len(wanted) - len(missing), len(wanted)))
+for p in missing[:10]:
+    print("  missing:", p)
+sys.exit(1 if missing else 0)
+PY
+  du -sh "$NUSC"
+}
+
+get_data() {
+  if [ "$MODE" = fullval ]; then get_data_fullval; else get_data_mini; fi
 }
 
 make_infos() {
@@ -114,17 +187,21 @@ make_infos() {
   # /step/make_infos.py replaces the MIT tools/create_data.py, which at this commit
   # writes the files under the wrong name and without the map location.
   if [ ! -s data/nuscenes/nuscenes_infos_val.pkl ]; then
-    python /step/make_infos.py --root ./data/nuscenes --version v1.0-mini
+    if [ "$MODE" = fullval ]; then
+      python /step/make_infos.py --root ./data/nuscenes --version "$VERSION" --val-only
+    else
+      python /step/make_infos.py --root ./data/nuscenes --version "$VERSION"
+    fi
   fi
   ls -l data/nuscenes/*.pkl
-  python -c "
-import pickle
-d = pickle.load(open('data/nuscenes/nuscenes_infos_val.pkl', 'rb'))
-i = d['infos'][0]
-print('val infos:', len(d['infos']), 'frames | version', d['metadata']['version'])
-print('first frame location:', i['location'], '| lidar sweeps:', len(i['sweeps']), '| cameras:', len(i['cams']))
-assert len(d['infos']) == 81, 'nuScenes-mini has 81 validation frames'
-"
+  python - "$EXPECT_FRAMES" <<'PY'
+import pickle, sys
+d = pickle.load(open("data/nuscenes/nuscenes_infos_val.pkl", "rb"))
+i = d["infos"][0]
+print("val infos:", len(d["infos"]), "frames | version", d["metadata"]["version"])
+print("first frame location:", i["location"], "| lidar sweeps:", len(i["sweeps"]), "| cameras:", len(i["cams"]))
+assert len(d["infos"]) == int(sys.argv[1]), "expected %s validation frames" % sys.argv[1]
+PY
 }
 
 run_eval() {  # run_eval <name> <config> <checkpoint> <metric>
@@ -163,9 +240,10 @@ stage 03_infos       make_infos      || { echo "Info files missing; stopping."; 
 stage 10_det_fusion run_eval 10_det_fusion "$CFG_DET"   "$CKPT/bevfusion-det.pth"  bbox
 stage 11_seg_fusion run_eval 11_seg_fusion "$CFG_SEG"   "$CKPT/bevfusion-seg.pth"  map
 stage 12_det_lidar  run_eval 12_det_lidar  "$CFG_LIDAR" "$CKPT/lidar-only-det.pth" bbox
-stage 20_viz viz
+# Pictures for all 6019 frames would take too long; step 1A already provides them.
+if [ "$MODE" = mini ]; then stage 20_viz viz; fi
 
-python /step/summarize.py "$OUT" | tee "$OUT/summary.txt"
+python /step/summarize.py "$OUT" "$MODE" | tee "$OUT/summary.txt"
 chmod -R a+rwX "$OUT" 2>/dev/null
 echo
-echo "Done. Evidence is in results/step1_mit/. Commit and push that folder."
+echo "Done. Commit and push the results folder this run wrote."
