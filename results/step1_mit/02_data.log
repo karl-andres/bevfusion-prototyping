@@ -1,5 +1,3 @@
-2026-12-04 01:09:35 URL:https://motional-nuscenes.s3.amazonaws.com/public/v1.0/v1.0-mini.tgz [4168148189/4168148189] -> "/data/v1.0-mini.tgz.part" [1]
-2026-12-04 01:11:59 URL:https://motional-nuscenes.s3.amazonaws.com/public/v1.0/nuScenes-map-expansion-v1.3.zip [398535531/398535531] -> "/data/map-expansion.zip.part" [1]
 /data/nuscenes-mini:
 LICENSE
 maps

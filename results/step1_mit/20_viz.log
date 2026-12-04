@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "tools/visualize.py", line 13, in <module>
+    from torchpack.utils.tqdm import tqdm
+ModuleNotFoundError: No module named 'torchpack.utils.tqdm'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[19464,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------

@@ -1,37 +1,114 @@
-=== [00_env] start 00:53:52Z
-=== [00_env] exit=0 after 76s
-=== [01_checkpoints] start 00:55:08Z
-=== [01_checkpoints] exit=0 after 59s
-=== [02_data] start 00:56:07Z
-=== [02_data] exit=0 after 958s
-=== [03_infos] start 01:12:05Z
-=== [03_infos] exit=1 after 9s
+=== [00_env] start 01:19:19Z
+=== [00_env] exit=0 after 82s
+=== [01_checkpoints] start 01:20:41Z
+=== [01_checkpoints] exit=0 after 7s
+=== [02_data] start 01:20:48Z
+=== [02_data] exit=0 after 1s
+=== [03_infos] start 01:20:49Z
+=== [03_infos] exit=0 after 150s
+=== [10_det_fusion] start 01:23:19Z
+=== [10_det_fusion] exit=1 after 8s
 Traceback (most recent call last):
-  File "/step/make_infos.py", line 36, in <module>
-    from data_converter import nuscenes_converter as conv  # noqa: E402
-  File "/opt/bevfusion/tools/data_converter/nuscenes_converter.py", line 12, in <module>
-    from mmdet3d.core.bbox.box_np_ops import points_cam2img
-  File "/opt/bevfusion/mmdet3d/core/__init__.py", line 2, in <module>
-    from .bbox import *  # noqa: F401, F403
-  File "/opt/bevfusion/mmdet3d/core/bbox/__init__.py", line 3, in <module>
-    from .iou_calculators import (AxisAlignedBboxOverlaps3D, BboxOverlaps3D,
-  File "/opt/bevfusion/mmdet3d/core/bbox/iou_calculators/__init__.py", line 1, in <module>
-    from .iou3d_calculator import (
-  File "/opt/bevfusion/mmdet3d/core/bbox/iou_calculators/iou3d_calculator.py", line 5, in <module>
-    from ..structures import get_box_type
-  File "/opt/bevfusion/mmdet3d/core/bbox/structures/__init__.py", line 1, in <module>
-    from .base_box3d import BaseInstance3DBoxes
-  File "/opt/bevfusion/mmdet3d/core/bbox/structures/base_box3d.py", line 5, in <module>
-    from mmdet3d.ops.iou3d import iou3d_cuda
-  File "/opt/bevfusion/mmdet3d/ops/__init__.py", line 12, in <module>
-    from .feature_decorator import feature_decorator
-  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py", line 1, in <module>
-    from .feature_decorator import feature_decorator
-  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/feature_decorator.py", line 4, in <module>
-    from . import feature_decorator_ext
-ImportError: cannot import name 'feature_decorator_ext' from partially initialized module 'mmdet3d.ops.feature_decorator' (most likely due to a circular import) (/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py)
-ls: cannot access 'data/nuscenes/*.pkl': No such file or directory
+  File "tools/test.py", line 16, in <module>
+    from mmdet3d.models import build_model
+  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
+    from .backbones import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
+    from .radar_encoder import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
+    from flash_attn.flash_attention import FlashMHA
+ModuleNotFoundError: No module named 'flash_attn'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20251,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+peak GPU memory used during this stage (MiB): 0
+=== [11_seg_fusion] start 01:23:27Z
+=== [11_seg_fusion] exit=1 after 8s
 Traceback (most recent call last):
-  File "<stdin>", line 2, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: 'data/nuscenes/nuscenes_infos_val.pkl'
-Info files missing; stopping.
+  File "tools/test.py", line 16, in <module>
+    from mmdet3d.models import build_model
+  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
+    from .backbones import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
+    from .radar_encoder import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
+    from flash_attn.flash_attention import FlashMHA
+ModuleNotFoundError: No module named 'flash_attn'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20340,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+peak GPU memory used during this stage (MiB): 0
+=== [12_det_lidar] start 01:23:35Z
+=== [12_det_lidar] exit=1 after 7s
+Traceback (most recent call last):
+  File "tools/test.py", line 16, in <module>
+    from mmdet3d.models import build_model
+  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
+    from .backbones import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
+    from .radar_encoder import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
+    from flash_attn.flash_attention import FlashMHA
+ModuleNotFoundError: No module named 'flash_attn'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20433,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+peak GPU memory used during this stage (MiB): 0
+=== [20_viz] start 01:23:42Z
+=== [20_viz] exit=1 after 4s
+Traceback (most recent call last):
+  File "tools/visualize.py", line 13, in <module>
+    from torchpack.utils.tqdm import tqdm
+ModuleNotFoundError: No module named 'torchpack.utils.tqdm'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[19464,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+stage             exit  seconds
+00_env            0     82
+01_checkpoints    0     7
+02_data           0     1
+03_infos          0     150
+10_det_fusion     1     8
+11_seg_fusion     1     8
+12_det_lidar      1     7
+20_viz            1     4
+
+dataset: nuScenes v1.0-mini (mini_val, 81 frames)
+eval           headline                                   published on full val (not comparable to mini)
+10_det_fusion  null                                       {"object/map": 0.6852, "object/nds": 0.7138}
+11_seg_fusion  null                                       {"map/mean/iou@max": 0.6295}
+12_det_lidar   null                                       {"object/map": 0.6468, "object/nds": 0.6928}
+
+Done. Commit and push the results folder this run wrote.

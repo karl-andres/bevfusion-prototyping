@@ -1,4 +1,4 @@
-Fri Dec  4 00:53:53 2026       
+Fri Dec  4 01:19:19 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 610.43.02              KMD Version: 610.62        CUDA UMD Version: 13.3     |
 +-----------------------------------------+------------------------+----------------------+
@@ -7,7 +7,7 @@ Fri Dec  4 00:53:53 2026
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
 |   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0 Off |                  N/A |
-| N/A   48C    P8              2W /  105W |       0MiB /   8188MiB |      0%      Default |
+| N/A   42C    P8              1W /  100W |       0MiB /   8188MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -29,15 +29,7 @@ torch arch list: ['sm_37', 'sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86']
 gpu: NVIDIA GeForce RTX 4060 Laptop GPU | capability (8, 9) | 8.0 GB
 gpu matmul ok: True
 mmcv 1.4.0 | mmdet 2.20.0 | numpy 1.23.5 | numba 0.48.0 | Pillow 8.4.0
-Traceback (most recent call last):
-  File "<stdin>", line 13, in <module>
-  File "/opt/bevfusion/mmdet3d/ops/__init__.py", line 12, in <module>
-    from .feature_decorator import feature_decorator
-  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py", line 1, in <module>
-    from .feature_decorator import feature_decorator
-  File "/opt/bevfusion/mmdet3d/ops/feature_decorator/feature_decorator.py", line 4, in <module>
-    from . import feature_decorator_ext
-ImportError: cannot import name 'feature_decorator_ext' from partially initialized module 'mmdet3d.ops.feature_decorator' (most likely due to a circular import) (/opt/bevfusion/mmdet3d/ops/feature_decorator/__init__.py)
+mmdet3d ops import: ok
 bevfusion commit: 326653dc06e0938edf1aae7d01efcd158ba83de5
 depth-input patch (both must read False):
 37:        height_expand=False,

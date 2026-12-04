@@ -1,0 +1,65 @@
+{
+  "dataset": "nuScenes v1.0-mini (mini_val, 81 frames)",
+  "evals": {
+    "10_det_fusion": {
+      "exit_code": 1,
+      "headline": null,
+      "metrics": null,
+      "published_full_val": {
+        "object/map": 0.6852,
+        "object/nds": 0.7138
+      }
+    },
+    "11_seg_fusion": {
+      "exit_code": 1,
+      "headline": null,
+      "metrics": null,
+      "published_full_val": {
+        "map/mean/iou@max": 0.6295
+      }
+    },
+    "12_det_lidar": {
+      "exit_code": 1,
+      "headline": null,
+      "metrics": null,
+      "published_full_val": {
+        "object/map": 0.6468,
+        "object/nds": 0.6928
+      }
+    }
+  },
+  "stages": {
+    "00_env": {
+      "exit_code": 0,
+      "seconds": 82
+    },
+    "01_checkpoints": {
+      "exit_code": 0,
+      "seconds": 7
+    },
+    "02_data": {
+      "exit_code": 0,
+      "seconds": 1
+    },
+    "03_infos": {
+      "exit_code": 0,
+      "seconds": 150
+    },
+    "10_det_fusion": {
+      "exit_code": 1,
+      "seconds": 8
+    },
+    "11_seg_fusion": {
+      "exit_code": 1,
+      "seconds": 8
+    },
+    "12_det_lidar": {
+      "exit_code": 1,
+      "seconds": 7
+    },
+    "20_viz": {
+      "exit_code": 1,
+      "seconds": 4
+    }
+  }
+}

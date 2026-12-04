@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "tools/test.py", line 16, in <module>
+    from mmdet3d.models import build_model
+  File "/opt/bevfusion/mmdet3d/models/__init__.py", line 1, in <module>
+    from .backbones import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/__init__.py", line 9, in <module>
+    from .radar_encoder import *
+  File "/opt/bevfusion/mmdet3d/models/backbones/radar_encoder.py", line 18, in <module>
+    from flash_attn.flash_attention import FlashMHA
+ModuleNotFoundError: No module named 'flash_attn'
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20340,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+peak GPU memory used during this stage (MiB): 0
