@@ -23,6 +23,13 @@ function Section([string]$Name) {
     $lines.Add("===== $Name =====")
 }
 
+# Runs a native command through cmd so that what it prints on stderr arrives as plain
+# text. Captured directly, Windows PowerShell 5.1 wraps stderr in error records that
+# include this script's full path, and with it the Windows username.
+function Run([string]$CommandLine) {
+    return (cmd /c "$CommandLine 2>&1")
+}
+
 # Adds any command output, line by line. WSL prints UTF-16, which arrives with NUL
 # characters between letters, so those are stripped.
 function Add($Text) {
@@ -57,12 +64,12 @@ Add ("free: {0} GB of {1} GB" -f [math]::Round($drive.Free / 1GB, 1), [math]::Ro
 Section 'gpu'
 $haveSmi = Have 'nvidia-smi'
 if ($haveSmi) {
-    Add (& nvidia-smi '--query-gpu=index,name,memory.total,memory.used,driver_version,compute_cap' '--format=csv' 2>&1)
+    Add (Run 'nvidia-smi --query-gpu=index,name,memory.total,memory.used,driver_version,compute_cap --format=csv')
     if ($LASTEXITCODE -ne 0) {
         # Older drivers do not know compute_cap.
-        Add (& nvidia-smi '--query-gpu=index,name,memory.total,memory.used,driver_version' '--format=csv' 2>&1)
+        Add (Run 'nvidia-smi --query-gpu=index,name,memory.total,memory.used,driver_version --format=csv')
     }
-    Add (& nvidia-smi 2>&1 | Select-String 'CUDA Version' | Select-Object -First 1)
+    Add (Run 'nvidia-smi' | Select-String 'CUDA Version' | Select-Object -First 1)
 } else {
     Add 'nvidia-smi: NOT FOUND (no NVIDIA driver visible from this shell)'
 }
@@ -70,8 +77,8 @@ if ($haveSmi) {
 Section 'wsl'
 if (Have 'wsl') {
     $env:WSL_UTF8 = '1'
-    Add (& wsl --version 2>&1)
-    Add (& wsl -l -v 2>&1)
+    Add (Run 'wsl --version')
+    Add (Run 'wsl -l -v')
 } else {
     Add 'wsl: NOT FOUND'
 }
@@ -80,8 +87,8 @@ Section 'docker'
 $haveDocker = Have 'docker'
 $dockerUp = $false
 if ($haveDocker) {
-    Add (& docker --version 2>&1)
-    $info = & docker info --format 'server={{.ServerVersion}} os={{.OperatingSystem}} ostype={{.OSType}}' 2>&1
+    Add (Run 'docker --version')
+    $info = Run 'docker info --format server={{.ServerVersion}};os={{.OperatingSystem}};ostype={{.OSType}}'
     $dockerUp = ($LASTEXITCODE -eq 0)
     Add $info
     if (-not $dockerUp) { Add 'docker engine: NOT RUNNING (start Docker Desktop and run this again)' }
@@ -91,7 +98,7 @@ if ($haveDocker) {
 
 Section 'gpu inside a container'
 if ($dockerUp -and $haveSmi) {
-    Add (& docker run --rm --gpus all nvidia/cuda:11.3.1-base-ubuntu20.04 nvidia-smi '--query-gpu=name,memory.total' '--format=csv,noheader' 2>&1)
+    Add (Run 'docker run --rm --gpus all nvidia/cuda:11.3.1-base-ubuntu20.04 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader')
     if ($LASTEXITCODE -eq 0) {
         Add 'CONTAINER_GPU: OK'
     } else {
@@ -105,7 +112,7 @@ Section 'other tools'
 foreach ($t in 'git', 'curl', 'tar') {
     if (Have $t) { Add "${t}: yes" } else { Add "${t}: NO" }
 }
-if (Have 'git') { Add ("git core.autocrlf: {0}" -f (& git config --get core.autocrlf 2>&1)) }
+if (Have 'git') { Add ("git core.autocrlf: {0}" -f (Run 'git config --get core.autocrlf')) }
 
 [System.IO.File]::WriteAllLines($File, $lines, (New-Object System.Text.UTF8Encoding($false)))
 

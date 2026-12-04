@@ -22,7 +22,7 @@ New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 # Files that run inside the Linux container must not have Windows line endings.
 # Git on Windows may have added them at checkout, so they are fixed in place here.
-foreach ($name in 'Dockerfile', 'in_container.sh') {
+foreach ($name in (Get-ChildItem -Path $Step -File | Where-Object { $_.Extension -ne '.ps1' } | ForEach-Object { $_.Name })) {
     $path = Join-Path $Step $name
     $text = [System.IO.File]::ReadAllText($path)
     if ($text.Contains("`r")) {

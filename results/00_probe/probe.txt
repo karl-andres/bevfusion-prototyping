@@ -35,12 +35,8 @@ Docker version 29.10.1, build c48360f
 server=29.10.1 os=Docker Desktop ostype=linux
 
 ===== gpu inside a container =====
-docker.exe : Unable to find image 'nvidia/cuda:11.3.1-base-ubuntu20.04' locally
-At C:\Users\karlo\Documents\main-repos\bevfusion-prototyping\scripts\00_probe.ps1:94 char:10
-+     Add (& docker run --rm --gpus all nvidia/cuda:11.3.1-base-ubuntu2 ...
-+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Unable to find ...u20.04' locally:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
+Unable to find image 'nvidia/cuda:11.3.1-base-ubuntu20.04' locally
+[5 lines of PowerShell error formatting removed: they contained a local file path]
 11.3.1-base-ubuntu20.04: Pulling from nvidia/cuda
 5f412bd2f1fc: Pulling fs layer
 784f5ac03608: Pulling fs layer

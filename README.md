@@ -23,8 +23,8 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 
 | Step | What | State |
 |---|---|---|
-| 0 | Machine probe | Done once. **Docker is missing**: install Docker Desktop, then run the probe again |
-| 1A | MIT checkpoints on nuScenes-mini | Ready. Run it as soon as the probe prints `CONTAINER_GPU: OK` |
+| 0 | Machine probe | Done. Docker installed, container sees the RTX 4060 |
+| 1A | MIT checkpoints on nuScenes-mini | Ready. **`git pull` first**: a fix for the info-file stage went in at 19:15. A run started before that will stop at stage `03_infos`; pull and run again, the build and downloads are reused |
 | 1B | MIT checkpoints on full nuScenes validation | Being reworked: the full dataset does not fit in 228 GB, so it will fetch only the validation frames |
 | 1C | NVIDIA CUDA-BEVFusion (TensorRT) | Ready. Run it after 1A, whether or not 1A passed: it shares nothing with 1A but the GPU |
 | 1D | Autoware lidar-only BEVFusion | Written after 1C |
@@ -38,15 +38,9 @@ A failed run is useful. Push the logs and the fix comes back as a commit.
 | GPU | RTX 4060 Laptop, 8 GB, compute capability 8.9 | Expected to run the MIT stack. Whether the model fits in 8 GB is the first thing step 1A tells us |
 | RAM | 15.7 GB | Tight. Step 1A now uses 2 data-loading workers instead of 4 |
 | Disk | 228 GB free | Enough for step 1A |
-| Docker | Not found | Blocks step 1A |
+| Docker | Installed after the first probe; second probe reads `CONTAINER_GPU: OK` | Step 1A can run |
 
-**Next for the GPU machine, in order:**
-
-1. Install [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
-   Keep the default WSL 2 backend. Start it and wait until it says the engine is running.
-2. `git pull`, run the probe again, push it. The last section should now read
-   `CONTAINER_GPU: OK`.
-3. If it does, go straight on to step 1A below. No need to wait for a review.
+**Next for the GPU machine:** `git pull`, then step 1A below, then step 1C.
 
 If a step 1A stage ends with `Killed` or exit code 137, the container ran out of
 RAM. Docker on Windows gets about half the machine's memory by default. To raise it,
@@ -162,6 +156,12 @@ likely cause, and the logs will show it.
   in `step1_mit/in_container.sh`.
 - The pinned Python packages install and import together on Ubuntu 20.04 with
   Python 3.8 (CPU build of PyTorch).
+- The MIT data-preparation script at its last commit cannot produce the files its
+  own configs read: it writes them under a different name and folder, and leaves
+  out the map location that map segmentation needs. `step1_mit/make_infos.py`
+  replaces it and was run against the real nuScenes-mini metadata (81 validation
+  frames, 323 training frames, location present), with stand-ins for the parts
+  that need compiled CUDA code.
 - The MIT code at its last commit does not match its own released detection
   checkpoint: the code feeds 6 depth channels into a layer the checkpoint stores
   with 1 input channel. The Dockerfile applies the two-line fix. Without it the

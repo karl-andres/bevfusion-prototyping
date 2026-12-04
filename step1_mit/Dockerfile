@@ -64,5 +64,5 @@ RUN python -c "import numpy, numba, mmcv, mmdet, torchpack, nuscenes; print('imp
 
 # The run scripts live in the image, so nothing depends on how the host mounts or
 # line-ends them. sed strips Windows line endings in case git checked them out as CRLF.
-COPY in_container.sh summarize.py shrink_viz.py /step/
+COPY *.sh *.py /step/
 RUN sed -i 's/\r$//' /step/*

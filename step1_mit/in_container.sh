@@ -111,18 +111,20 @@ make_infos() {
   mkdir -p "$BEV/data"
   ln -sfn "$NUSC" "$BEV/data/nuscenes"
   cd "$BEV"
+  # /step/make_infos.py replaces the MIT tools/create_data.py, which at this commit
+  # writes the files under the wrong name and without the map location.
   if [ ! -s data/nuscenes/nuscenes_infos_val.pkl ]; then
-    # Also builds the ground-truth database used only for training. If that part
-    # fails, evaluation can still run, so the check below is what decides.
-    python tools/create_data.py nuscenes --root-path ./data/nuscenes --out-dir ./data/nuscenes \
-      --extra-tag nuscenes --version v1.0-mini || echo "WARNING: create_data.py exited non-zero"
+    python /step/make_infos.py --root ./data/nuscenes --version v1.0-mini
   fi
   ls -l data/nuscenes/*.pkl
-  test -s data/nuscenes/nuscenes_infos_val.pkl
   python -c "
 import pickle
 d = pickle.load(open('data/nuscenes/nuscenes_infos_val.pkl', 'rb'))
-print('val infos:', len(d['infos']), 'samples | version', d['metadata']['version'])"
+i = d['infos'][0]
+print('val infos:', len(d['infos']), 'frames | version', d['metadata']['version'])
+print('first frame location:', i['location'], '| lidar sweeps:', len(i['sweeps']), '| cameras:', len(i['cams']))
+assert len(d['infos']) == 81, 'nuScenes-mini has 81 validation frames'
+"
 }
 
 run_eval() {  # run_eval <name> <config> <checkpoint> <metric>
